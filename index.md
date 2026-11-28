@@ -55,9 +55,12 @@ alert("Message: {@message}", "Alert")
 {% assign slowest_ms = benchmarks.sizes | map: "min_ms" | sort | last %}
 {% assign most_actions = benchmarks.sizes | map: "actions" | sort | last %}
 {% capture widest_actions_label %}{% include number_with_commas.html number=most_actions %} actions{% endcapture %}
+
 ## How fast is it?
 
-Cherri {{ benchmarks.cherri.version }} compiles {% include number_with_commas.html number=headline_size.actions %} actions in {% include benchmark_time.html ms=headline_size.min_ms %}, about {{ headline_size.actions | times: 1.0 | divided_by: headline_size.min_ms | round }}k actions per second.
+Cherri {{ benchmarks.cherri.version }} compiles {% include number_with_commas.html number=headline_size.actions %}
+actions in {% include benchmark_time.html ms=headline_size.min_ms %}, about {{ headline_size.actions | times: 1.0 |
+divided_by: headline_size.min_ms | round }}k actions per second.
 
 <figure class="box benchmark-chart">
 <figcaption>Fastest compile time by number of actions</figcaption>
@@ -73,7 +76,11 @@ Cherri {{ benchmarks.cherri.version }} compiles {% include number_with_commas.ht
 </div>
 </figure>
 
-Measured on {{ benchmarks.machine.cpu }}, {{ benchmarks.machine.os }}, {{ benchmarks.machine.go }}, on {{ benchmarks.measured_on }}. Cherri {{ benchmarks.cherri.version }} built from `{{ benchmarks.cherri.ref }}` at commit `{{ benchmarks.cherri.commit }}`. Each time is the fastest wall-clock time of the whole cherri process, with signing skipped, out of {{ benchmarks.method.measured_runs }} runs after {{ benchmarks.method.warmup_runs }} warmup runs. The programs mix variables, constants, math, if/else, repeat and for-each loops.
+Measured on {{ benchmarks.machine.cpu }}, {{ benchmarks.machine.os }}, {{ benchmarks.machine.go }}, on {{
+benchmarks.measured_on }}. Cherri {{ benchmarks.cherri.version }} built from `{{ benchmarks.cherri.ref }}` at commit
+`{{ benchmarks.cherri.commit }}`. Each time is the fastest wall-clock time of the whole cherri process, with signing
+skipped, out of {{ benchmarks.method.measured_runs }} runs after {{ benchmarks.method.warmup_runs }} warmup runs. The
+programs mix variables, constants, math, if/else, repeat and for-each loops.
 {: .benchmark-note }
 
 ## Tools
@@ -102,7 +109,8 @@ Cherri is designed to be easy to learn and use, and is likely similar to a langu
 
 ### 🪄 Magic variables are constants
 
-As Magic Variables cannot be changed, use the typical constant syntax found in many languages to use the output of an action directly.
+As Magic Variables cannot be changed, use the typical constant syntax found in many languages to use the output of an
+action directly.
 
 ```cherri
 const int = 37
@@ -120,6 +128,7 @@ Include multiple files and files within folders, etc., to create and maintain la
 // ...
 #include 'another-file.cherri'
 ```
+
 {: .no-preview }
 
 [Learn more](language/includes){: .btn }
@@ -153,7 +162,8 @@ showConfirm("Are you sure?")
 
 ### 📦 Create packages
 
-Create 3rd party packages to share logic, functions, actions and more. Define 3rd party actions once in a package, and anyone can install it from your Git repo.
+Create 3rd party packages to share logic, functions, actions and more. Define 3rd party actions once in a package, and
+anyone can install it from your Git repo.
 
 ```cherri
 /* main.cherri in @electrikmilk/example */
@@ -163,6 +173,7 @@ function myFunc(text test) {
     output("{@test}")
 }
 ```
+
 {: .no-preview }
 
 ```bash
@@ -174,6 +185,7 @@ cherri --install=@electrikmilk/example
 myCustomAction("Test")
 myFunc("Test")
 ```
+
 {: .no-preview }
 
 [Learn more](language/package-manager){: .btn }
@@ -223,7 +235,8 @@ makeVCard("Title", "Subtitle")
 
 ### 🔢 Type system and type inference
 
-Types are checked to match Shortcuts to ensure the compiled Shortcut will work when run and warn you when your defined types are used incorrectly.
+Types are checked to match Shortcuts to ensure the compiled Shortcut will work when run and warn you when your defined
+types are used incorrectly.
 
 ```cherri
 /* Declared types */
