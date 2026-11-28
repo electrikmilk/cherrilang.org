@@ -47,8 +47,13 @@ h1, h2, h3 {
     }
 }
 
-a code {
-    color: lighten($link-color, 8%);
+// $link-color fails contrast on $code-background-color and the theme's $grey-dk-250 buttons and tables
+a code, td a, th a {
+    color: $link-color-on-surface;
+}
+
+.btn, .btn:hover {
+    color: $link-color-on-surface;
 }
 
 .language-ruby, .language-javascript {
