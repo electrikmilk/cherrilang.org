@@ -32,6 +32,7 @@ window.onload = () => {
     tryMe.target = "_blank";
     tryMe.classList.add("btn", "fs-3");
     tryMe.innerText = "Edit";
+    tryMe.title = "Edit in Playground";
 
     const actions = document.createElement("div");
     actions.className = "code-actions";
