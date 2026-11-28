@@ -15,6 +15,12 @@ html, body, input, textarea, select, button {
     caret-color: $red-100;
 }
 
+a, .btn {
+    transition-property: color, background-color, box-shadow, text-decoration-color;
+    transition-duration: $transition-duration * 0.5;
+    transition-timing-function: ease;
+}
+
 // outline-color doesn't inherit, so it has to target the focused element itself
 :focus-visible {
     outline-color: $red-100;
