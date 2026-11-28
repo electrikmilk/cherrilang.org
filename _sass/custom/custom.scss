@@ -247,29 +247,6 @@ a code, td a, th a {
     }
 }
 
-.feature-cards > ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-    gap: 1rem;
-    padding-left: 0;
-
-    > li {
-        margin: 0;
-        padding: 1rem;
-        border-radius: 0.7rem;
-        background: $grey-dk-250;
-
-        strong {
-            display: block;
-            margin-bottom: 0.25rem;
-        }
-
-        &::before {
-            content: none;
-        }
-    }
-}
-
 .minimal-home {
     order: -1;
     width: 10rem;
