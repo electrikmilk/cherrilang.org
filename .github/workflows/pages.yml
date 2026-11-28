@@ -36,8 +36,7 @@ jobs:
         # https://github.com/ruby/setup-ruby/releases/tag/v1.207.0
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.3' # Not needed with a .ruby-version file
-          bundler: '2.5.18' # Pin Bundler to avoid resolver differences
+          ruby-version: '4.0' # Not needed with a .ruby-version file
           bundler-cache: false # we'll run bundle commands explicitly to enforce lockfile and constraints
       - name: Prepare Bundler (lock platforms + respect constraint)
         run: |

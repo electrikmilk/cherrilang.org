@@ -1,6 +1,8 @@
 source 'https://rubygems.org'
 
 gem "jekyll"
+# Ruby 4 dropped logger from default gems and Jekyll 4.4.1 doesn't declare it
+gem "logger"
 # Pin a stable sass-embedded version to avoid CI install issues with latest releases
 # jekyll-sass-converter (~> 3) depends on sass-embedded, and some newest builds
 # occasionally lack precompiled binaries for GitHub Actions images right after release.
