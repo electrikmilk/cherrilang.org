@@ -439,7 +439,8 @@ thead th {
 }
 
 // Dark text, as white fails contrast on the light end of the gradient
-.label-cherri-3 {
+// :not(g) matches the theme's label selectors so this outranks their white text
+.label-cherri-3:not(g) {
     color: $black-cherri;
     background: linear-gradient(135deg, $red-100, $cherri-purple-300);
 }
