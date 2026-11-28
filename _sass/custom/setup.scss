@@ -1,0 +1,21 @@
+/*!
+ * Copyright (c) Cherri
+ */
+
+$cherri-red: #C43226;
+$cherri-green: #008001;
+$cherri-green-dark-mode: lighten($cherri-green, 5%);
+$light-green: #3B8336;
+$lightest-green: lighten($light-green, 20%);
+$black-cherri: #27262B;
+$black-cherri-deep: darken($black-cherri, 5%);
+
+$red-100: #F96E65;
+
+$cherri-grey-200: lighten($black-cherri, 10%);
+$cherri-grey-300: lighten($black-cherri, 17%);
+$cherri-grey-400: lighten($black-cherri, 30%);
+$cherri-grey-500: lighten($black-cherri, 42%);
+
+$body-line-height: 1.7;
+$body-heading-line-height: 1.2;
