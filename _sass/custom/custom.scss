@@ -60,6 +60,13 @@ a code, td a, th a {
     color: $link-color-on-surface;
 }
 
+// Side-by-side buttons in text are only separated by a space character
+p > .btn + .btn {
+    @include mq(md) {
+        margin-left: 0.5rem;
+    }
+}
+
 .table-wrapper {
     border-radius: 0.7rem;
     border: 0.1rem solid;
