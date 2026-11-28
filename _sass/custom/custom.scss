@@ -234,10 +234,9 @@ a code, td a, th a {
 
 .cherri-3 {
     border-color: transparent;
-    background:
-        radial-gradient(circle at 50% 0, rgba($red-100, 0.25), transparent 22rem) padding-box,
-        linear-gradient($black-cherri-surface, $black-cherri-surface) padding-box,
-        linear-gradient(135deg, $red-100, $cherri-purple-dark-mode 55%, $red-100) border-box;
+    background: radial-gradient(circle at 50% 0, rgba($red-100, 0.25), transparent 22rem) padding-box,
+    linear-gradient(darken($black-cherri, 20%), darken($black-cherri, 20%)) padding-box,
+    linear-gradient(135deg, $red-100, $cherri-purple-dark-mode 55%, $red-100) border-box;
 
     &.hero {
         padding-top: 3rem;

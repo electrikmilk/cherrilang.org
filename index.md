@@ -8,7 +8,7 @@ nav_order: 1
 <div class="box cherri-3 mb-6">
 <div class="intro">
 <img src="/assets/cherri_3_icon.webp" width="64" height="64" alt="">
-<p class="fs-6 fw-700 text-grey-lt-000">Cherri 3</p>
+<p class="fs-6 fw-700 text-grey-lt-000">Cherri 3 is here</p>
 <p class="text-grey-dk-000">Three big upgrades to the language and its tools.</p>
 <a href="/whats-new" class="btn btn-primary fs-5">What's new</a>
 </div>
