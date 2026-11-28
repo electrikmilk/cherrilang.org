@@ -47,12 +47,12 @@ if roll == 6 {
 <div class="box feature-card">
 <svg aria-hidden="true" focusable="false"><use xlink:href="#svg-laptop"></use></svg>
 <h3 id="desktop-development">Desktop development</h3>
-<p>Build your Shortcuts on a laptop or desktop.</p>
+<p>Build Shortcuts on your laptop or desktop with the tools you already know.</p>
 </div>
 <div class="box feature-card">
 <svg aria-hidden="true" focusable="false"><use xlink:href="#svg-layers"></use></svg>
 <h3 id="maintain-large-projects">Maintain large projects</h3>
-<p>File includes and helpful abstractions make large Shortcut projects easy to maintain.</p>
+<p>Includes and functions keep large Shortcut projects easy to maintain.</p>
 </div>
 <div class="box feature-card">
 <svg aria-hidden="true" focusable="false"><use xlink:href="#svg-git-branch"></use></svg>
@@ -62,17 +62,32 @@ if roll == 6 {
 <div class="box feature-card">
 <svg aria-hidden="true" focusable="false"><use xlink:href="#svg-graduation-cap"></use></svg>
 <h3 id="easy-to-learn">Easy to learn</h3>
-<p>Syntax similar to other languages.</p>
+<p>Familiar syntax if you've used another programming language.</p>
+</div>
+<div class="box feature-card">
+<svg aria-hidden="true" focusable="false"><use xlink:href="#svg-type"></use></svg>
+<h3 id="type-checking">Type checking</h3>
+<p>Catch type errors when you compile, not when your Shortcut runs.</p>
 </div>
 <div class="box feature-card">
 <svg aria-hidden="true" focusable="false"><use xlink:href="#svg-bug"></use></svg>
 <h3 id="easier-debugging">Easier debugging</h3>
-<p>Translates 1-1 to Shortcut actions as much as possible.</p>
+<p>Code maps 1-1 to Shortcut actions wherever possible, so each action traces back to your code.</p>
 </div>
 <div class="box feature-card">
 <svg aria-hidden="true" focusable="false"><use xlink:href="#svg-feather"></use></svg>
 <h3 id="small-shortcuts">Small Shortcuts</h3>
-<p>Optimized to create as small as possible Shortcuts and reduce memory usage at runtime.</p>
+<p>Compiles to the smallest Shortcut possible to reduce memory use when it runs.</p>
+</div>
+<div class="box feature-card">
+<svg aria-hidden="true" focusable="false"><use xlink:href="#svg-package"></use></svg>
+<h3 id="packages">Packages</h3>
+<p>Share actions and functions as packages anyone can install from a Git repo.</p>
+</div>
+<div class="box feature-card">
+<svg aria-hidden="true" focusable="false"><use xlink:href="#svg-import"></use></svg>
+<h3 id="import-shortcuts">Import Shortcuts</h3>
+<p>Convert an existing Shortcut to Cherri code from a file or iCloud link.</p>
 </div>
 </div>
 
