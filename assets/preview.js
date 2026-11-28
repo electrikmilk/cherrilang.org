@@ -40,9 +40,9 @@ window.onload = () => {
     // Just the Docs adds this before window.onload, except outside secure contexts where clipboard access is unavailable
     const copyButton = highlight.querySelector(":scope > button");
     if (copyButton) {
-      copyButton.classList.add("btn", "fs-3");
+      copyButton.classList.add("btn", "fs-3", "code-copy");
       copyButton.title = "Copy";
-      actions.append(copyButton);
+      tryMe.before(copyButton);
     }
 
     highlight.prepend(actions);
