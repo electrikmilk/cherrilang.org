@@ -59,6 +59,7 @@ h1, h2, h3 {
 
 // The theme's white text fails contrast on $red-100
 .btn-primary {
+    font-weight: bold;
     @include btn-color($black-cherri, $btn-primary-color);
 }
 
