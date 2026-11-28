@@ -96,7 +96,7 @@ Only two operands will compile to a **Math** action:
 New in Cherri 3
 {: .label .label-green }
 
-In a future release, expressions can contain action calls. See [Operators](/language/operators#action-calls) for expressions used inside other statements.
+Expressions can contain action calls. See [Operators](/language/operators#action-calls) for expressions used inside other statements.
 
 ### Boolean
 
