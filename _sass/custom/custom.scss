@@ -222,10 +222,6 @@ a code {
     gap: 1rem;
     margin: 1rem 0;
 
-    @include mq(lg) {
-        grid-template-columns: repeat(3, 1fr);
-    }
-
     .tool-card {
         display: flex;
         flex-direction: column;
@@ -239,6 +235,23 @@ a code {
         .btn {
             margin-top: auto;
             text-align: center;
+        }
+
+        @include mq(md) {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            column-gap: 1.5rem;
+            align-items: center;
+
+            p {
+                margin-bottom: 0;
+            }
+
+            .btn {
+                grid-column: 2;
+                grid-row: 1 / span 2;
+                margin-top: 0;
+            }
         }
     }
 }
