@@ -91,46 +91,6 @@ if roll == 6 {
 </div>
 </div>
 
-{% assign benchmarks = site.data.benchmarks %}
-{% assign headline_size = benchmarks.sizes | where: "actions", benchmarks.headline.actions | first %}
-{% assign slowest_ms = benchmarks.sizes | map: "min_ms" | sort | last | times: 1.0 %}
-{% assign tick_steps_ms = "1,2,5,10,20,50,100,200,500,1000,2000,5000,10000" | split: "," %}
-{% for tick_step_text in tick_steps_ms %}
-{% assign tick_step_ms = tick_step_text | plus: 0 %}
-{% assign tick_count = slowest_ms | divided_by: tick_step_ms | ceil %}
-{% if tick_count <= 5 %}{% break %}{% endif %}
-{% endfor %}
-{% assign axis_max_ms = tick_count | times: tick_step_ms %}
-
-## How fast is it?
-
-Cherri {{ benchmarks.cherri.version }} compiles {% include number_with_commas.html number=headline_size.actions %}
-actions in {% include benchmark_time.html ms=headline_size.min_ms %}, about {{ headline_size.actions | times: 1.0 |
-divided_by: headline_size.min_ms | round }}k actions per second.
-
-<figure class="box benchmark-chart">
-<figcaption>Fastest compile time by number of actions</figcaption>
-<div class="benchmark-plot" style="--tick-count: {{ tick_count }}">
-{%- for size in benchmarks.sizes %}
-<span class="benchmark-label">{% include number_with_commas.html number=size.actions %} actions</span>
-<div class="benchmark-track"><span class="benchmark-bar" style="width: {{ size.min_ms | times: 100.0 | divided_by: axis_max_ms }}%">{% include benchmark_time.html ms=size.min_ms %}</span></div>
-{%- endfor %}
-<div class="benchmark-axis" aria-hidden="true">
-{%- for tick_index in (0..tick_count) %}
-{%- assign tick_ms = tick_index | times: tick_step_ms %}
-<span style="left: {{ tick_ms | times: 100.0 | divided_by: axis_max_ms }}%">{% include benchmark_time.html ms=tick_ms %}</span>
-{%- endfor %}
-</div>
-</div>
-</figure>
-
-Measured on {{ benchmarks.machine.cpu }}, {{ benchmarks.machine.os }}, {{ benchmarks.machine.go }}, on {{
-benchmarks.measured_on }}. Cherri {{ benchmarks.cherri.version }} built from `{{ benchmarks.cherri.ref }}` at commit
-`{{ benchmarks.cherri.commit }}`. Each time is the fastest wall-clock time of the whole cherri process, with signing
-skipped, out of {{ benchmarks.method.measured_runs }} runs after {{ benchmarks.method.warmup_runs }} warmup runs. The
-programs mix variables, constants, math, if/else, repeat and for-each loops.
-{: .benchmark-note }
-
 ## Tools
 
 <div class="tool-grid">
@@ -359,3 +319,45 @@ makeVCard("Title", "Subtitle")
 ```
 
 [Learn more](language/vcards){: .btn }
+
+{% assign benchmarks = site.data.benchmarks %}
+{% assign headline_size = benchmarks.sizes | where: "actions", benchmarks.headline.actions | first %}
+{% assign slowest_ms = benchmarks.sizes | map: "min_ms" | sort | last | times: 1.0 %}
+{% assign tick_steps_ms = "1,2,5,10,20,50,100,200,500,1000,2000,5000,10000" | split: "," %}
+{% for tick_step_text in tick_steps_ms %}
+{% assign tick_step_ms = tick_step_text | plus: 0 %}
+{% assign tick_count = slowest_ms | divided_by: tick_step_ms | ceil %}
+{% if tick_count <= 5 %}{% break %}{% endif %}
+{% endfor %}
+{% assign axis_max_ms = tick_count | times: tick_step_ms %}
+
+## How fast is it?
+
+Cherri {{ benchmarks.cherri.version }} compiles {% include number_with_commas.html number=headline_size.actions %}
+actions in {% include benchmark_time.html ms=headline_size.min_ms %}, about {{ headline_size.actions | times: 1.0 |
+divided_by: headline_size.min_ms | round }}k actions per second.
+
+<figure class="box benchmark-chart">
+<figcaption>Fastest compile time by number of actions</figcaption>
+<div class="benchmark-plot" style="--tick-count: {{ tick_count }}">
+{%- for size in benchmarks.sizes %}
+<span class="benchmark-label">{% include number_with_commas.html number=size.actions %} actions</span>
+<div class="benchmark-track"><span class="benchmark-bar" style="width: {{ size.min_ms | times: 100.0 | divided_by: axis_max_ms }}%">{% include benchmark_time.html ms=size.min_ms %}</span></div>
+{%- endfor %}
+<div class="benchmark-axis" aria-hidden="true">
+{%- for tick_index in (0..tick_count) %}
+{%- assign tick_ms = tick_index | times: tick_step_ms %}
+<span style="left: {{ tick_ms | times: 100.0 | divided_by: axis_max_ms }}%">{% include benchmark_time.html ms=tick_ms %}</span>
+{%- endfor %}
+</div>
+</div>
+</figure>
+
+<details class="benchmark-note">
+<summary>How these times were measured</summary>
+<p>Measured on {{ benchmarks.machine.cpu }}, {{ benchmarks.machine.os }}, {{ benchmarks.machine.go }}, on {{
+benchmarks.measured_on }}. Cherri {{ benchmarks.cherri.version }} built from <code>{{ benchmarks.cherri.ref }}</code> at
+commit <code>{{ benchmarks.cherri.commit }}</code>. Each time is the fastest wall-clock time of the whole cherri process,
+with signing skipped, out of {{ benchmarks.method.measured_runs }} runs after {{ benchmarks.method.warmup_runs }} warmup
+runs. The programs mix variables, constants, math, if/else, repeat and for-each loops.</p>
+</details>

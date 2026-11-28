@@ -348,6 +348,10 @@ thead th {
     code {
         color: $body-text-color;
     }
+
+    summary {
+        cursor: pointer;
+    }
 }
 
 .benchmark-plot {
