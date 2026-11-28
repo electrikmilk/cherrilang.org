@@ -342,38 +342,62 @@ thead th {
     }
 }
 
-.benchmark-rows {
+.benchmark-plot {
     display: grid;
-    gap: 0.5rem;
-}
-
-.benchmark-row {
-    display: grid;
+    grid-template-columns: max-content 1fr;
+    column-gap: 0.75rem;
     align-items: center;
-    column-gap: 0.5rem;
-    border-left: 1px solid $grey-dk-100;
 }
 
 .benchmark-label {
-    display: grid;
     font-size: 0.875rem;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
+    text-align: right;
     white-space: nowrap;
+}
 
-    > * {
-        grid-area: 1 / 1;
+.benchmark-track {
+    padding: 0.375rem 0;
+    border-left: 1px solid $grey-dk-100;
+    // Each tile draws its line on its right edge, so a line lands on every tick after zero and the last one frames the right side
+    background: linear-gradient(to left, $grey-dk-200 1px, transparent 1px) 0 0 / calc(100% / var(--tick-count)) 100% repeat-x;
+}
+
+.benchmark-label:first-child + .benchmark-track {
+    border-top: 1px solid $grey-dk-200;
+}
+
+.benchmark-axis {
+    grid-column: 2;
+    position: relative;
+    height: 1.5rem;
+    border-top: 1px solid $grey-dk-100;
+    color: $grey-dk-000;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+
+    span {
+        position: absolute;
+        top: 0.25rem;
+        transform: translateX(-50%);
+
+        &:first-child {
+            transform: none;
+        }
+
+        &:last-child {
+            transform: translateX(-100%);
+        }
     }
 }
 
-.benchmark-label-sizer {
-    visibility: hidden;
-}
-
 .benchmark-bar {
+    display: block;
+    min-width: max-content;
     padding: 0.25rem 0.5rem;
-    border-radius: 0 0.3rem 0.3rem 0;
-    background: color-mix(in oklch, $lightest-green, $cherri-green-dark-mode var(--bar-shade));
+    border-radius: 0.3rem;
+    background: linear-gradient(to right, darken($cherri-green, 10%), $lightest-green);
     color: #000;
     font-style: italic;
     text-align: right;
