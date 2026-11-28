@@ -3,7 +3,7 @@
  */
 
 window.onload = () => {
-  const codes = document.querySelectorAll(".language-cherri");
+  const codes = document.querySelectorAll(".language-cherri:not(.no-preview)");
   codes.forEach((highlight) => {
     const encodedSrc = encodeURIComponent(highlight.innerText);
     let frameURL = "https://playground.cherrilang.org/preview?code=" + encodedSrc;
