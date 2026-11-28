@@ -94,6 +94,49 @@ runSSHScript(text script, variable input, text host, text port, text user, SSHSc
 ```
 {: .no-preview }
 
+## VPN
+
+### Find VPNs
+
+Future release
+{: .label .label-purple }
+
+Find VPNs, optionally sorted and limited.
+
+```cherri
+enum vpnSortBy {
+    'Name',
+    'Random',
+    'Server Address',
+}
+
+enum abcSortOrder {
+    'A to Z',
+    'Z to A',
+}
+
+findVPNs(vpnSortBy ?sortBy, abcSortOrder ?orderBy, number ?limit)
+```
+{: .no-preview }
+
+**Requires version 27 or later.**
+
+---
+
+### Get Current VPN
+
+Future release
+{: .label .label-purple }
+
+Get the VPN that is currently connected.
+
+```cherri
+getCurrentVPN()
+```
+{: .no-preview }
+
+**Requires version 27 or later.**
+
 ## Wireless
 
 ### Get Cellular Detail
@@ -112,6 +155,34 @@ enum cellularDetail {
 getCellularDetail(cellularDetail detail)
 ```
 {: .no-preview }
+
+---
+
+### Get Ethernet Detail
+
+Future release
+{: .label .label-purple }
+
+Get a detail of the current Ethernet network.
+
+```cherri
+enum ethernetDetail {
+    'Ethernet Standard',
+    'Hardware MAC Address',
+    'IPv4 Address',
+    'IPv6 Address',
+    'Interface Name',
+    'Is Connected',
+    'Link Speed',
+    'Router IP',
+    'Subnet Mask',
+}
+
+getEthernetDetail(ethernetDetail detail)
+```
+{: .no-preview }
+
+**Requires version 27 or later.**
 
 ---
 

@@ -395,6 +395,20 @@ appendNote(text note, text input)
 
 ---
 
+### Append Note Section
+
+Future release
+{: .label .label-purple }
+
+Append text to the `section` of a note.
+
+```cherri
+appendNoteSection(text note, text section, text input)
+```
+{: .no-preview }
+
+---
+
 ### Filter Notes
 
 Future release
@@ -432,6 +446,20 @@ Open note in the Notes app.
 
 ```cherri
 openNote(variable note)
+```
+{: .no-preview }
+
+---
+
+### Prepend Note Section
+
+Future release
+{: .label .label-purple }
+
+Prepend text to the `section` of a note.
+
+```cherri
+prependNoteSection(text note, text section, text input)
 ```
 {: .no-preview }
 
