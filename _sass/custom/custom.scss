@@ -2,6 +2,10 @@
  * Copyright (c) Cherri
  */
 
+// Defined by the cherri color scheme; this fallback covers the theme's
+// built-in light and dark stylesheets, which also import this file.
+$link-color-on-surface: lighten($link-color, 8%) !default;
+
 ::selection {
     background: rgba($red-100, .5);
 }
