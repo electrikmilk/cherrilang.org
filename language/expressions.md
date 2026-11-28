@@ -101,3 +101,27 @@ const released = currentDate()
 @tags = [@name, "Shortcuts", version]
 @release = {"name": @name, "version": version, "date": released, "tags": @tags}
 ```
+
+## Variables in raw actions
+
+Use a variable or constant directly as a [raw action](/language/raw-actions) parameter value to pass it as a variable value. An inline reference inside a string, like `"{@message}"`, is still inserted as text.
+
+```cherri
+@message = "Hello, world!"
+const notes = "# Notes"
+
+rawAction("is.workflow.actions.notification", {
+    "WFNotificationActionTitle": @message,
+    "WFNotificationActionBody": "Sent from Cherri"
+})
+
+rawAction("is.workflow.actions.downloadurl", {
+    "WFURL": "https://example.com",
+    "WFHTTPMethod": "POST",
+    "WFHTTPBodyType": "File",
+    "WFRequestVariable": notes
+})
+```
+
+{: .note }
+This replaces the `"${@variable}"` syntax for passing a variable value to a raw action.
