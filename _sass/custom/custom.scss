@@ -382,6 +382,14 @@ thead th {
     font-variant-numeric: tabular-nums;
 }
 
+.heading-icon {
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 0.35em;
+    vertical-align: -0.15em;
+    color: $link-color;
+}
+
 .feature-grid {
     display: grid;
     gap: 1rem;
