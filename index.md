@@ -157,7 +157,7 @@ Include multiple files and files within folders, etc., to create and maintain la
 
 ---
 
-### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-square-function"></use></svg> Define Functions {#define-functions}
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-square-function"></use></svg> Define functions {#define-functions}
 
 Functions run within their own scope at the top of the Shortcut, called via the Run Shortcut action.
 
@@ -241,7 +241,7 @@ paste checkConnection
 
 ---
 
-### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-braces"></use></svg> Add Actions Raw into your Shortcut {#add-actions-raw-into-your-shortcut}
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-braces"></use></svg> Add actions raw into your Shortcut {#add-actions-raw-into-your-shortcut}
 
 Add a single custom-implemented or 3rd party action into your Shortcut with a Raw Action.
 
