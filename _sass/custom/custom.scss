@@ -16,7 +16,7 @@ html, body, input, textarea, select, button {
 }
 
 a, .btn {
-    transition-property: color, background-color, box-shadow, text-decoration-color;
+    transition-property: color, background-color, box-shadow, text-decoration-color, filter;
     transition-duration: $transition-duration * 0.5;
     transition-timing-function: ease;
 }
@@ -138,6 +138,13 @@ thead th {
 .btn-primary {
     font-weight: bold;
     @include btn-color($black-cherri, $btn-primary-color);
+
+    // Gradients can't be transitioned, so hover keeps the resting gradient and darkens it with a filter
+    &:hover {
+        background-color: darken($btn-primary-color, 2%);
+        background-image: linear-gradient(lighten($btn-primary-color, 5%), darken($btn-primary-color, 2%));
+        filter: brightness(0.92);
+    }
 }
 
 // Replaces every state of the theme's hard-coded rgba(blue, 0.25) focus ring
