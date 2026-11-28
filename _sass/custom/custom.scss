@@ -93,6 +93,8 @@ a code {
     animation: aurora 10s ease-in-out infinite;
 
     @include mq(md) {
+        margin-right: 0;
+        margin-left: 0;
         border-radius: 0.7rem;
     }
 }
