@@ -6,7 +6,7 @@ nav_order: 1
 ---
 
 <div class="hero" markdown="1">
-<img src="/assets/cherri_3_icon.webp" width="160" height="160" alt="Cherri 3 icon">
+<img src="/assets/cherri_3_icon.webp" width="208" height="208" alt="Cherri 3 icon">
 
 ## Cherri 3
 {: .fs-8 }
