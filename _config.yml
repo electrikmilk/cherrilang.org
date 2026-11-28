@@ -30,7 +30,7 @@ aux_links_new_tab: true
 # `pages` are source paths of top-level pages; order within a group follows nav_order.
 # `links` are external links, which open in a new tab.
 nav_groups:
-  - name: Get started
+  - name: Start here
     pages: [install.md, getting-started.md, whats-new.md, faq.md]
   - name: Language
     pages: [language/index.md, compiler/index.md]
