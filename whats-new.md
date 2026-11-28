@@ -6,26 +6,93 @@ nav_order: 7
 
 # What's New?
 
-## 🚀 New Release
+## 🍒 Cherri 3
 
-v2.4.0 is now out! This version primarily introduces Apple platform version 27 support.
+Cherri 3 brings three big upgrades to the language and its tools: inline support, more actions and automation triggers, and native else if.
 
-[Learn more](https://github.com/electrikmilk/cherri/releases/tag/v2.4.0){: .btn }
-
----
-
-## ⚙️ Automations
-
-Cherri now has support for inline automations added in Apple platform version 27.
-
-[Learn more](language/automations){: .btn }
-
-There are some limitations, and some automations have yet to be implemented due to their device-specific nature or complexity.
+[Releases on GitHub](https://github.com/electrikmilk/cherri/releases){: .btn }
 
 ---
 
-## 📂 Content References
+## ✨ Inline support
 
-Include device-specific references to files or music.
+- Expressions work almost anywhere. An expression can start with a variable, a constant or an action call, and compound assignment like `+=` accepts variables, expressions and action calls.
+- Actions can be called inline inside arguments, arrays and dictionaries, and Cherri creates the output variable for you.
+- Variables can be used inside arrays and dictionaries.
 
-[Learn more](language/references){: .btn }
+---
+
+## 🧩 More actions and automation triggers
+
+New actions:
+
+- **Clock** - Alarms, timers, the stopwatch, world clocks and toggling the sleep alarm.
+- **Photos** - Favorite, hide, enhance, albums and open.
+- **Reminders** - Groups and sections.
+- **Notes** - Filter notes and note sections.
+- **Network and device** - Ethernet details, VPN, alert volumes, home and work locations, travel time, selected text, list items and the current app.
+- **Sharing** - Scan a QR code or barcode.
+- **Dropbox** - Append, prepend, get and select files.
+- **Other** - A dictionary action, files in form request bodies and a line break mode for `base64Encode`.
+
+New automation triggers for keyboard, CarPlay, Airplane Mode, Low Power Mode, iPhone Duo opened or closed, and battery level above or below a value. Apple platform version 27.2 is now the default.
+
+[Actions](/language/actions){: .btn }
+[Automations](/language/automations){: .btn }
+
+---
+
+## 🔀 Native else if
+
+`else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs. Requires iOS 27 or later.
+
+[Learn more](/language/control-flow#else-if){: .btn }
+
+---
+
+## 📥 Import signed Shortcuts
+
+Import a signed Shortcut file straight into Cherri. Import questions, including ones with dictionary default values, and menus that mix fixed and variable options now import correctly too.
+
+[Learn more](/decompilation){: .btn }
+
+---
+
+## 📂 Better includes
+
+Include paths resolve relative to the file that includes them, and includes are faster.
+
+[Learn more](/language/includes){: .btn }
+
+---
+
+## 📦 Package fixes and improvements
+
+Installing a package also installs its dependencies, and a package's files and includes stay inside its own folder.
+
+[Learn more](/language/package-manager){: .btn }
+
+---
+
+## 🛠️ More improvements
+
+- **Clearer errors** - Errors point at the right file and line, even inside includes, and error markers line up correctly with tabs and wide line numbers.
+- **Unclosed blocks are errors** - A statement left open at the end of a file, or an `else if` after an unclosed `if`, now gives an error.
+- **Loop variables are constants** - `repeat` and `for` variables are referenced without `@`.
+- **Import questions** - Import questions can have dictionary default values, and Cherri warns about questions that aren't linked to anything.
+- **Defining actions** - Declare apps and their intents, use variadic parameters and add warning doc comments. Many built-in actions are now defined in Cherri, so action search lists every action.
+- **Signing** - Signing failures exit with an error code, and no unsigned file is left behind when signing to an `-o` path.
+
+---
+
+## ⚠️ Breaking changes
+
+- The `open` argument of Clock actions is now `showWhenRun`, and `getCityTime` was renamed.
+- `multiline` in `prompt()` is now a boolean.
+- `repeat` and `for` variables are referenced without `@`.
+- `formRequest` no longer has a special file item syntax, so pass variables directly.
+- The `charging` battery automation trigger is now `charger`.
+- `flashlightOn` no longer has a `state` argument.
+- Actions that rely on compiler logic now need their include.
+- HubSign now requires a RoutineHub API key.
+- Building from source needs Go 1.27.
