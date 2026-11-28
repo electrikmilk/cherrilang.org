@@ -99,22 +99,14 @@ a code, td a, th a {
     padding: 2rem 1.25rem;
     text-align: center;
     margin: -1rem -1rem 2rem -1rem;
-    border: 0.1rem solid transparent;
-    background:
-        radial-gradient(circle at 50% 0, rgba($red-100, 0.25), transparent 22rem) padding-box,
-        linear-gradient($black-cherri-deep, $black-cherri-deep) padding-box,
-        linear-gradient(135deg, $red-100, $cherri-purple-dark-mode 55%, $red-100) border-box;
+    border: 0.1rem solid;
+    border-color: $grey-dk-100 $grey-dk-200 $grey-dk-250;
     animation: aurora 10s ease-in-out infinite;
 
     @include mq(md) {
         margin-right: 0;
         margin-left: 0;
         border-radius: 0.7rem;
-    }
-
-    img {
-        filter: drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.5)) drop-shadow(0 0 2.5rem rgba($red-100, 0.35));
-        animation: float 7s ease-in-out infinite;
     }
 
     ul, h3 {
@@ -132,7 +124,7 @@ a code, td a, th a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero, .hero img {
+    .hero, .cherri-3.hero img {
         animation: none;
     }
 }
@@ -206,6 +198,19 @@ a code, td a, th a {
 
     ul {
         margin-top: 2rem;
+    }
+}
+
+.cherri-3 {
+    border-color: transparent;
+    background:
+        radial-gradient(circle at 50% 0, rgba($red-100, 0.25), transparent 22rem) padding-box,
+        linear-gradient($black-cherri-deep, $black-cherri-deep) padding-box,
+        linear-gradient(135deg, $red-100, $cherri-purple-dark-mode 55%, $red-100) border-box;
+
+    &.hero img {
+        filter: drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.5)) drop-shadow(0 0 2.5rem rgba($red-100, 0.35));
+        animation: float 7s ease-in-out infinite;
     }
 }
 

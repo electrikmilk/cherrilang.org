@@ -5,34 +5,22 @@ layout: home
 nav_order: 1
 ---
 
-<div class="hero" markdown="1">
-<img src="/assets/cherri_3_icon.webp" width="208" height="208" alt="Cherri 3 icon">
-
-## Cherri 3
-{: .fs-8 }
-
-Three big upgrades to the language and its tools.
-
-- **Inline support** - Expressions work almost anywhere, actions can be called inline inside arguments, arrays and dictionaries, and variables can be used inside arrays and dictionaries.
-- **More actions and automation triggers** - New actions for Clock, Photos, Reminders, Notes and more, plus new automation triggers like keyboard, CarPlay, Airplane Mode and Low Power Mode.
-- **Native else if** - `else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs. Requires iOS 27 or later.
-
-### Also in Cherri 3
-
-- **Import signed Shortcuts** - Import a signed Shortcut file straight into Cherri.
-- **Better includes** - Include paths resolve relative to the file that includes them, and includes are faster.
-- **Package fixes and improvements** - Installing a package also installs its dependencies, and a package's files and includes stay inside its own folder.
-
-[What's new](/whats-new){: .btn .btn-primary .hero-button }
-{: .fs-5 }
+<div class="box cherri-3 mb-6">
+<div class="intro">
+<img src="/assets/cherri_3_icon.webp" width="64" height="64" alt="">
+<p class="fs-6 fw-700 text-grey-lt-000">Cherri 3</p>
+<p class="text-grey-dk-000">Three big upgrades to the language and its tools.</p>
+<a href="/whats-new" class="btn btn-primary fs-5">What's new</a>
+</div>
 </div>
 
-<div class="box" markdown="1">
-<div class="intro" markdown="0">
-<img src="/assets/cherri_icon.png" width="64" height="64" alt="">
-<h1 class="fs-6">Scale your Shortcut projects and maintain them long-term.</h1>
-<p class="text-grey-dk-000"><strong>Cherri</strong> (pronounced cherry) is a <a href="https://apps.apple.com/us/app/shortcuts/id1462947752" rel="noreferrer noopener" target="_blank">Siri Shortcuts</a> programming language that compiles directly to a signed Shortcut you can then run on your Apple devices.</p>
-<a href="https://playground.cherrilang.org" target="_blank" class="btn btn-primary fs-5">Try Cherri</a>
+<div class="hero">
+    <img src="/assets/cherri_icon.png" width="96" height="96" alt="Cherri Hero Image"/>
+    <h1>Scale your Shortcut projects and maintain them long-term.</h1>
+    <p class="text-grey-dk-000"><strong>Cherri</strong> (pronounced cherry) is a <a href="https://apps.apple.com/us/app/shortcuts/id1462947752" rel="noreferrer noopener" target="_blank">Siri Shortcuts</a> programming language that compiles directly to a signed Shortcut you can then run on your Apple devices.</p>
+    <span class="fs-6">
+    <a href="https://playground.cherrilang.org" target="_blank" class="btn btn-primary hero-button">Try Cherri</a>
+    </span>
 </div>
 
 ```ruby
@@ -44,7 +32,6 @@ Three big upgrades to the language and its tools.
 @message = "Hello!"
 alert("Message: {@message}", "Alert")
 ```
-</div>
 
 ## Why Cherri?
 
