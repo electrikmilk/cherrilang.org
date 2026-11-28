@@ -139,7 +139,7 @@ function myFunc(text test) {
 ```
 {: .no-preview }
 
-```console
+```bash
 cherri --install=@electrikmilk/example
 ```
 

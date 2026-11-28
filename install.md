@@ -18,13 +18,13 @@ The latest release may not include everything in the newest documentation, and y
 
 **Add Tap:**
 
-```console
+```bash
 brew tap electrikmilk/cherri
 ```
 
 **Install:**
 
-```console
+```bash
 brew install electrikmilk/cherri/cherri
 ```
 
@@ -92,7 +92,7 @@ Building from source may be unstable, and some features may change unexpectedly.
 
 Clone the source tree from GitHub: 
 
-```console
+```bash
 git clone https://github.com/electrikmilk/cherri.git
 ```
 
@@ -106,18 +106,18 @@ cd /path/to/cherri
 
 Compile the Cherri binary.
 
-```console
+```bash
 go build
 ```
 
 Run the Cherri binary to confirm it works.
 
-```console
+```bash
 ./cherri
 ```
 
 To run this binary from anywhere, you could optionally move it to your user binaries.
 
-```console
+```bash
 sudo mv cherri /usr/local/bin
 ```

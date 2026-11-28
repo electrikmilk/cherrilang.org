@@ -81,7 +81,7 @@ Mutable variables use `@variable` syntax, which creates a Set Variable action in
 
 ### Step 2: Compile
 
-```console
+```bash
 cherri hello.cherri
 ```
 
@@ -169,7 +169,7 @@ Functions run in an isolated Shortcut instance via `runSelf()` — see [Isolated
 
 ### Use Debug Mode
 
-```console
+```bash
 cherri hello.cherri --debug
 ```
 
