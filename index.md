@@ -91,26 +91,6 @@ if roll == 6 {
 </div>
 </div>
 
-## Tools
-
-<div class="tool-grid">
-<div class="box tool-card">
-<h3 id="vs-code-extension">VS Code extension</h3>
-<p>Provides syntax highlighting and file icon.</p>
-<a href="https://marketplace.visualstudio.com/items?itemName=electrikmilk.cherri-vscode-extension" target="_blank" class="btn btn-primary">Install VS Code Extension</a>
-</div>
-<div class="box tool-card">
-<h3 id="macos-app">macOS app</h3>
-<p>You can build and run the Xcode project locally.</p>
-<a href="https://github.com/electrikmilk/cherri-macos-app" target="_blank" class="btn btn-primary">View Source on GitHub</a>
-</div>
-<div class="box tool-card">
-<h3 id="glyphs-search">Glyphs search</h3>
-<p>Use the glyphs search site to easily generate a Shortcut icon for Cherri outside of Shortcuts.</p>
-<a href="https://glyphs.cherrilang.org" target="_blank" class="btn btn-primary">Generate Your Shortcut Icon</a>
-</div>
-</div>
-
 ## Language features
 
 [Read documentation](/language){: .btn }
@@ -361,3 +341,28 @@ commit <code>{{ benchmarks.cherri.commit }}</code>. Each time is the fastest wal
 with signing skipped, out of {{ benchmarks.method.measured_runs }} runs after {{ benchmarks.method.warmup_runs }} warmup
 runs. The programs mix variables, constants, math, if/else, repeat and for-each loops.</p>
 </details>
+
+## Tools
+
+<div class="tool-grid">
+<div class="box tool-card">
+<h3 id="playground">Playground</h3>
+<p>Try Cherri in your browser without installing anything.</p>
+<a href="https://playground.cherrilang.org" target="_blank" class="btn btn-primary">Open playground</a>
+</div>
+<div class="box tool-card">
+<h3 id="macos-app">macOS app</h3>
+<p>Write, build and run Cherri on your Mac, with action search and Shortcut import.</p>
+<a href="https://github.com/electrikmilk/cherri-macos-app/releases/latest" target="_blank" class="btn btn-primary">Download for macOS</a>
+</div>
+<div class="box tool-card">
+<h3 id="vs-code-extension">VS Code extension</h3>
+<p>Syntax highlighting and file icons for Cherri files.</p>
+<a href="https://marketplace.visualstudio.com/items?itemName=electrikmilk.cherri-vscode-extension" target="_blank" class="btn btn-primary">Install extension</a>
+</div>
+<div class="box tool-card">
+<h3 id="glyphs-search">Glyphs search</h3>
+<p>Generate a Shortcut icon for Cherri outside of Shortcuts.</p>
+<a href="https://glyphs.cherrilang.org" target="_blank" class="btn btn-primary">Generate an icon</a>
+</div>
+</div>
