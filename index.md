@@ -5,33 +5,13 @@ layout: home
 nav_order: 1
 ---
 
-<div class="hero">
-    <img src="/assets/cherri_icon.png" width="96" height="96" alt="Cherri Hero Image"/>
-    <h1>Scale your Shortcut projects and maintain them long-term.</h1>
-    <p class="text-grey-dk-000"><strong>Cherri</strong> (pronounced cherry) is a <a href="https://apps.apple.com/us/app/shortcuts/id1462947752" ref="noreferrer noopener" target="_blank">Siri Shortcuts</a> programming language that compiles directly to a signed Shortcut you can then run on your Apple devices.</p>
-    <span class="fs-6">
-    <a href="https://playground.cherrilang.org" target="_blank" class="btn btn-primary hero-button">Try Cherri</a>
-    </span>
-</div>
-
-```ruby
-/* Hello, Cherri! */
-
-#define glyph smileyFace
-#define color yellow
-
-@message = "Hello!"
-alert("Message: {@message}", "Alert")
-```
-
-<div class="box cherri-3" markdown="1">
-<p class="text-center"><img src="/assets/cherri_3_icon.webp" width="160" height="160" alt="Cherri 3 icon"></p>
+<div class="hero" markdown="1">
+<img src="/assets/cherri_3_icon.webp" width="160" height="160" alt="Cherri 3 icon">
 
 ## Cherri 3
-{: .text-center .fs-7 }
+{: .fs-8 }
 
 Three big upgrades to the language and its tools.
-{: .text-center }
 
 - **Inline support** - Expressions work almost anywhere, actions can be called inline inside arguments, arrays and dictionaries, and variables can be used inside arrays and dictionaries.
 - **More actions and automation triggers** - New actions for Clock, Photos, Reminders, Notes and more, plus new automation triggers like keyboard, CarPlay, Airplane Mode and Low Power Mode.
@@ -44,7 +24,26 @@ Three big upgrades to the language and its tools.
 - **Package fixes and improvements** - Installing a package also installs its dependencies, and a package's files and includes stay inside its own folder.
 
 [What's new](/whats-new){: .btn .btn-primary .hero-button }
-{: .text-center .fs-5 }
+{: .fs-5 }
+</div>
+
+<div class="box" markdown="1">
+<div class="intro" markdown="0">
+<img src="/assets/cherri_icon.png" width="64" height="64" alt="">
+<h1 class="fs-6">Scale your Shortcut projects and maintain them long-term.</h1>
+<p class="text-grey-dk-000"><strong>Cherri</strong> (pronounced cherry) is a <a href="https://apps.apple.com/us/app/shortcuts/id1462947752" rel="noreferrer noopener" target="_blank">Siri Shortcuts</a> programming language that compiles directly to a signed Shortcut you can then run on your Apple devices.</p>
+<a href="https://playground.cherrilang.org" target="_blank" class="btn btn-primary fs-5">Try Cherri</a>
+</div>
+
+```ruby
+/* Hello, Cherri! */
+
+#define glyph smileyFace
+#define color yellow
+
+@message = "Hello!"
+alert("Message: {@message}", "Alert")
+```
 </div>
 
 ## Why Cherri?
