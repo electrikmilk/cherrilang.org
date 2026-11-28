@@ -127,18 +127,18 @@ formRequest(text url, HTTPMethod ?method, dictionary! ?body, dictionary! ?header
 New in Cherri 3
 {: .label .label-green }
 
-A `body` value that is only a variable reference prefixed with `$` is sent as a file instead of text. This is the same `$` syntax [raw actions](/language/raw-actions#variable-values) use for variable values.
+A `body` value that is a variable or constant on its own is sent as a file instead of text. This works the same way as [variable values in raw actions](/language/raw-actions#variable-values).
 
 ```cherri
 @file = ShortcutInput
 formRequest("https://example.com/upload", "POST", {
-    "file": "${@file}",
+    "file": @file,
     "title": "Photo"
 })
 ```
 {: .no-preview }
 
-Use `{@file}` instead to send the variable as text. File fields are only supported at the top level of `body`, and a value that starts with `${` but is not a single variable reference is an error.
+Use `"{@file}"` instead to send the variable as text.
 
 ---
 
