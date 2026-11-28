@@ -33,9 +33,9 @@ alert("Message: {@message}", "Alert")
 Three big upgrades to the language and its tools.
 {: .text-center }
 
-- **More actions than ever** - New actions for Clock alarms, timers and world clocks, Photos, Notes, Reminders groups, Image Playground, VPN and focus modes, and everything new in the latest Apple releases.
-- **A smarter compiler** - Expressions now work almost anywhere a value does, and you can call actions inline, right inside an expression, an array, a dictionary or an append. Chain else if, too.
-- **Easier imports, clearer errors** - Import signed Shortcuts straight into Cherri, and get errors that point at the right file and line, even inside includes.
+- **Inline support** - Expressions work almost anywhere, actions can be called inline inside arguments, arrays and dictionaries, and variables can be used inside arrays and dictionaries.
+- **More actions and automation triggers** - New actions for Clock, Photos, Reminders, Notes and more, plus new automation triggers like keyboard, CarPlay, Airplane Mode and Low Power Mode.
+- **Native else if** - `else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs.
 
 [What's new](/whats-new){: .btn .btn-primary .hero-button }
 {: .text-center .fs-5 }
