@@ -77,7 +77,7 @@ if roll == 6 {
 <div class="box feature-card">
 <svg aria-hidden="true" focusable="false"><use xlink:href="#svg-feather"></use></svg>
 <h3 id="small-shortcuts">Small Shortcuts</h3>
-<p>Compiles to the smallest Shortcut possible to reduce memory use when it runs.</p>
+<p>Compiles to the smallest Shortcut possible and reduces memory use when it runs.</p>
 </div>
 <div class="box feature-card">
 <svg aria-hidden="true" focusable="false"><use xlink:href="#svg-package"></use></svg>
