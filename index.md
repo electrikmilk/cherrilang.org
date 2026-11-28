@@ -32,7 +32,6 @@ nav_order: 1
 @message = "Hello!"
 alert("Message: {@message}", "Alert")
 ```
-{: .preview-header }
 
 ## Why Cherri?
 
