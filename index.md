@@ -37,7 +37,8 @@ Three big upgrades to the language and its tools.
 - **A smarter compiler** - Expressions now work almost anywhere a value does, and you can call actions inline, right inside an expression, an array, a dictionary or an append. Chain else if, too.
 - **Easier imports, clearer errors** - Import signed Shortcuts straight into Cherri, and get errors that point at the right file and line, even inside includes.
 
-[What's new](/whats-new){: .btn }
+[What's new](/whats-new){: .btn .btn-primary .hero-button }
+{: .text-center .fs-5 }
 </div>
 
 ## Why Cherri?
