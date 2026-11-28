@@ -20,7 +20,6 @@ Three big upgrades to the language and its tools.
 </div>
 </div>
 
-<div class="box" markdown="1">
 ## Inline support
 
 Expressions now work wherever you need a value, including action arguments, conditions, repeat counts, arrays and dictionaries. Actions can be called inline, and variables can be used inside arrays and dictionaries.
@@ -57,9 +56,9 @@ const nextCount = count(@words) + 1
 ```
 
 [Learn more](/language/expressions){: .btn }
-</div>
 
-<div class="box" markdown="1">
+---
+
 ## Native else if
 
 `else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs. Requires iOS 27 or later.
@@ -77,16 +76,17 @@ if @step == 1 {
 ```
 
 [Learn more](/language/control-flow#else-if){: .btn }
-</div>
 
-<div class="box" markdown="1">
+---
+
 ## More actions and automation triggers
 
 New actions for Clock, Photos, Reminders, Notes and more, plus new automation triggers like keyboard, CarPlay, Airplane Mode and Low Power Mode.
 
 [Learn more about actions](/language/actions){: .btn }
 [Learn more about automations](/language/automations){: .btn }
-</div>
+
+---
 
 ## Also in Cherri 3
 
