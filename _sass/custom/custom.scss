@@ -247,6 +247,12 @@ a code, td a, th a {
     }
 }
 
+.nav-category {
+    color: $grey-dk-000;
+    letter-spacing: 0.1em;
+    border-bottom: 0;
+}
+
 .minimal-home {
     order: -1;
     width: 10rem;
