@@ -13,6 +13,10 @@ $link-color-on-surface: lighten($link-color, 8%) !default;
 html, body, input, textarea, select, button {
     accent-color: $red-100;
     caret-color: $red-100;
+}
+
+// outline-color doesn't inherit, so it has to target the focused element itself
+:focus-visible {
     outline-color: $red-100;
 }
 
@@ -87,7 +91,8 @@ a code, td a, th a {
     @include btn-color($black-cherri, $btn-primary-color);
 }
 
-.btn:focus {
+// Replaces every state of the theme's hard-coded rgba(blue, 0.25) focus ring
+.btn:focus, .btn:focus:hover, .btn.selected:focus {
     box-shadow: 0 0 0.5rem $cherri-red;
 }
 
