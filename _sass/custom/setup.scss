@@ -10,7 +10,6 @@ $lightest-green: lighten($light-green, 20%);
 $cherri-purple: #8E3B8F;
 $cherri-purple-dark-mode: #A24CA3;
 $black-cherri: #27262B;
-$cherri-purple-gray: change-color(adjust-hue($cherri-purple-dark-mode, -30deg), $saturation: 10%, $lightness: lightness(lighten($black-cherri, 6%)));
 $black-cherri-deep: darken($black-cherri, 5%);
 
 $red-100: #F96E65;
