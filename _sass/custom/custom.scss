@@ -108,10 +108,6 @@ a code, td a, th a {
         margin-left: 0;
         border-radius: 0.7rem;
     }
-
-    ul, h3 {
-        text-align: start;
-    }
 }
 
 @keyframes float {
@@ -208,10 +204,68 @@ a code, td a, th a {
         linear-gradient($black-cherri-deep, $black-cherri-deep) padding-box,
         linear-gradient(135deg, $red-100, $cherri-purple-dark-mode 55%, $red-100) border-box;
 
-    &.hero img {
-        filter: drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.5)) drop-shadow(0 0 2.5rem rgba($red-100, 0.35));
-        animation: float 7s ease-in-out infinite;
+    &.hero {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+
+        img {
+            filter: drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.5)) drop-shadow(0 0 2.5rem rgba($red-100, 0.35));
+            animation: float 7s ease-in-out infinite;
+        }
+
+        > div > :last-child {
+            margin-bottom: 0;
+        }
+
+        h1 {
+            margin-top: 0;
+            background: linear-gradient(135deg, $red-100, $cherri-purple-000);
+            background-clip: text;
+            color: transparent;
+        }
+
+        @include mq(md) {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+            text-align: start;
+
+            img {
+                width: 13rem;
+                height: auto;
+            }
+        }
     }
+}
+
+.feature-cards > ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+    padding-left: 0;
+
+    > li {
+        margin: 0;
+        padding: 1rem;
+        border-radius: 0.7rem;
+        background: $grey-dk-250;
+
+        strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        &::before {
+            content: none;
+        }
+    }
+}
+
+.minimal-home {
+    order: -1;
+    width: 10rem;
+    height: $header-height;
 }
 
 .hero ~ h2 {
