@@ -1,30 +1,36 @@
 ---
 title: What's New?
-layout: default
+layout: minimal
 nav_order: 7
 ---
 
 <div class="hero cherri-3" markdown="1">
-<img src="/assets/cherri_3_icon.webp" width="208" height="208" alt="Cherri 3 icon">
+<img src="/assets/cherri_3_icon.webp" width="288" height="288" alt="Cherri 3 icon">
 
+<div markdown="1">
 # Cherri 3
-{: .fs-8 }
+{: .fs-10 }
 
 Three big upgrades to the language and its tools.
 
-- **Inline support** - Expressions work almost anywhere, actions can be called inline inside arguments, arrays and dictionaries, and variables can be used inside arrays and dictionaries.
-- **More actions and automation triggers** - New actions for Clock, Photos, Reminders, Notes and more, plus new automation triggers like keyboard, CarPlay, Airplane Mode and Low Power Mode.
-- **Native else if** - `else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs. Requires iOS 27 or later.
+[Releases on GitHub](https://github.com/electrikmilk/cherri/releases){: .btn .btn-primary .hero-button }
+{: .fs-5 }
+</div>
+</div>
 
-### Also in Cherri 3
+<div class="feature-cards" markdown="1">
+- **Inline support** Expressions work almost anywhere, actions can be called inline inside arguments, arrays and dictionaries, and variables can be used inside arrays and dictionaries.
+- **More actions and automation triggers** New actions for Clock, Photos, Reminders, Notes and more, plus new automation triggers like keyboard, CarPlay, Airplane Mode and Low Power Mode.
+- **Native else if** `else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs. Requires iOS 27 or later.
+</div>
+
+## Also in Cherri 3
 
 - **Import signed Shortcuts** - Import a signed Shortcut file straight into Cherri.
 - **Better includes** - Include paths resolve relative to the file that includes them, and includes are faster.
 - **Package fixes and improvements** - Installing a package also installs its dependencies, and a package's files and includes stay inside its own folder.
 
-[Releases on GitHub](https://github.com/electrikmilk/cherri/releases){: .btn .btn-primary .hero-button }
-{: .fs-5 }
-</div>
+---
 
 ## ✨ Inline support
 
