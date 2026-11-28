@@ -24,6 +24,22 @@ nav_order: 1
 alert("Message: {@message}", "Alert")
 ```
 
+<div class="box" markdown="1">
+<p class="text-center"><img src="/assets/cherri_3_icon.webp" width="160" height="160" alt="Cherri 3 icon"></p>
+
+## Cherri 3
+{: .text-center }
+
+Three big upgrades to the language and its tools.
+{: .text-center }
+
+- **More actions than ever** - New actions for Clock alarms, timers and world clocks, Photos, Notes, Reminders groups, Image Playground, VPN and focus modes, and everything new in the latest Apple releases.
+- **A smarter compiler** - Expressions now work almost anywhere a value does, and you can call actions inline, right inside an expression, an array, a dictionary or an append. Chain else if, too.
+- **Easier imports, clearer errors** - Import signed Shortcuts straight into Cherri, and get errors that point at the right file and line, even inside includes.
+
+[What's new](/whats-new){: .btn }
+</div>
+
 ## Why Cherri?
 
 <div class="box" markdown="1">
