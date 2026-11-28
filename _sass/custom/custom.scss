@@ -382,6 +382,39 @@ thead th {
     font-variant-numeric: tabular-nums;
 }
 
+.feature-grid {
+    display: grid;
+    gap: 1rem;
+    margin: 1rem 0;
+
+    @include mq(sm) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq(lg) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature-card {
+        margin: 0;
+        padding: 1rem;
+
+        svg {
+            width: 1.75rem;
+            height: 1.75rem;
+            color: $link-color-on-surface;
+        }
+
+        h3 {
+            margin: 0.5rem 0 0.25rem;
+        }
+
+        p {
+            margin: 0;
+        }
+    }
+}
+
 .tool-grid {
     display: grid;
     gap: 1rem;
