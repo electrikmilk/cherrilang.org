@@ -1,7 +1,7 @@
 ---
 title: What's New?
 layout: default
-nav_order: 1
+nav_order: 7
 ---
 
 # What's New?

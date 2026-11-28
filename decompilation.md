@@ -1,7 +1,7 @@
 ---
 title: Import Shortcut
 layout: default
-nav_order: 5
+nav_order: 4
 ---
 
 # Convert Shortcut to Cherri

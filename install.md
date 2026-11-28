@@ -2,7 +2,7 @@
 title: Install
 layout: default
 has_children: false
-nav_order: 2
+nav_order: 1
 ---
 
 # Install

@@ -1,7 +1,7 @@
 ---
 title: Distribution
 layout: default
-nav_order: 11
+nav_order: 5
 ---
 
 # Cherri Code Distribution
