@@ -128,7 +128,6 @@ Include multiple files and files within folders, etc., to create and maintain la
 // ...
 #include 'another-file.cherri'
 ```
-
 {: .no-preview }
 
 [Learn more](language/includes){: .btn }
@@ -173,7 +172,6 @@ function myFunc(text test) {
     output("{@test}")
 }
 ```
-
 {: .no-preview }
 
 ```bash
@@ -185,7 +183,6 @@ cherri --install=@electrikmilk/example
 myCustomAction("Test")
 myFunc("Test")
 ```
-
 {: .no-preview }
 
 [Learn more](language/package-manager){: .btn }
