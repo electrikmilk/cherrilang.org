@@ -41,7 +41,7 @@ By default, every compilation assigns random UUIDs to each action inside the `.s
 
 Pass `--derive-uuids` to make those UUIDs deterministic. They are derived from the workflow name and action salt using a content hash, so the same source always produces the same output.
 
-```console
+```bash
 cherri --derive-uuids main.cherri
 ```
 

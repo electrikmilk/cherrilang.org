@@ -64,7 +64,7 @@ GitHub is assumed as the host if the package is not initialized with one. To add
 
 ### Initialize a Package
 
-```console
+```bash
 cherri --init=@{package_author}/{package_name}
 ```
 
@@ -72,7 +72,7 @@ Creates an `info.plist` in the current directory. You can initialize without pub
 
 ### Install a Package
 
-```console
+```bash
 cherri --install=@{package_author}/{package_name}
 ```
 
@@ -80,14 +80,14 @@ The first time you install a package you'll be prompted to trust it. Once truste
 
 ### List Packages
 
-```console
+```bash
 cherri --package    # current package and its direct dependencies
 cherri --packages   # all installed packages
 ```
 
 ### Remove a Package
 
-```console
+```bash
 cherri --remove=@{package_author}/{package_name}
 ```
 
@@ -95,7 +95,7 @@ Removes the package directory and updates `info.plist`.
 
 ### Tidy Packages
 
-```console
+```bash
 cherri --tidy
 ```
 

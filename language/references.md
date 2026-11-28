@@ -34,7 +34,7 @@ Export or save the Shortcut so it is accessible as an iCloud link or a local uns
 
 Run the `--refs=` argument with the iCloud link or path to the unsigned Shortcut file:
 
-```console
+```bash
 cherri --refs={URL or PATH}
 ```
 

@@ -34,7 +34,7 @@ Beta
 
 Use `--import` with the iCloud URL or a local unsigned `.shortcut` file path:
 
-```console
+```bash
 cherri --import=https://www.icloud.com/shortcuts/abc123def456
 ```
 
@@ -235,7 +235,7 @@ nothing()
 
 ### Compile
 
-```console
+```bash
 cherri my-shortcut.cherri
 ```
 
@@ -245,7 +245,7 @@ Fix any compilation errors before testing on device.
 
 Compile with `--debug` to generate a `.plist` file you can diff against the original:
 
-```console
+```bash
 cherri my-shortcut.cherri --debug
 ```
 
@@ -282,7 +282,7 @@ Add explicit type annotations:
 
 Ensure the Shortcut is signed. On non-macOS platforms, add `--hubsign`:
 
-```console
+```bash
 cherri my-shortcut.cherri --hubsign
 ```
 
