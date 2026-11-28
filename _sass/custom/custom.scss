@@ -17,6 +17,8 @@ html, body, input, textarea, select, button {
 }
 
 body {
+    // Keeps full-bleed sections from adding a horizontal scrollbar where 100vw includes the vertical one
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-size: 16px;
@@ -239,6 +241,11 @@ a code, td a, th a {
             justify-content: center;
             gap: 2.5rem;
             text-align: start;
+            margin-inline: calc(50% - 50vw);
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+            border-inline: 0;
+            border-radius: 0;
 
             img {
                 width: 13rem;
