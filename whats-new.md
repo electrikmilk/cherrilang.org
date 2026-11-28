@@ -74,7 +74,10 @@ const version = 3
 
 ## Native else if
 
-`else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs. Requires iOS 27 or later.
+`else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs.
+
+Requires iOS 27 or later.
+{: .text-grey-dk-000 .fs-3 }
 
 ```ruby
 const roll = randomNumber(1, 6)
