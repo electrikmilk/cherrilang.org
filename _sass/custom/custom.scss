@@ -387,7 +387,7 @@ figure.highlight pre {
 // applied to the tokens of the Cherri lexer in _plugins/cherri_lexer.rb.
 // Comments are lightened slightly to pass 4.5:1 contrast on the code background.
 $syntax-text: #dedee0;
-$syntax-comment: lighten(#828c96, 5%);
+$syntax-comment: lighten(#828c96, 3%);
 $syntax-variable: #f96e65;
 $syntax-function: #47c2e6;
 $syntax-keyword: #cc85cf;
