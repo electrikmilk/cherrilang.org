@@ -13,7 +13,7 @@ nav_order: 7
 
 Three big upgrades to the language and its tools.
 
-[Try Cherri](https://playground.cherrilang.org){: .btn .btn-primary .hero-button target="_blank" }
+[Try Cherri 3](https://playground.cherrilang.org){: .btn .btn-primary .hero-button target="_blank" }
 [Install](/install){: .btn .hero-button }
 {: .fs-5 }
 </div>
