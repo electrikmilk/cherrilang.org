@@ -82,7 +82,7 @@ p.note::before, blockquote.note::before {
     text-align: center;
     margin: -1rem -1rem 2rem -1rem;
     border: 0.1rem solid;
-    border-color: $cherri-grey-400 $cherri-grey-300 $cherri-grey-200;
+    border-color: $grey-dk-100 $grey-dk-200 $grey-dk-250;
     animation: aurora 10s ease-in-out infinite;
 
     @include mq(md) {
@@ -131,7 +131,7 @@ p.note::before, blockquote.note::before {
     margin: 1rem 0;
     padding: 0.1rem 1rem;
     border: 0.1rem solid;
-    border-color: $cherri-grey-400 $cherri-grey-300 $cherri-grey-200;
+    border-color: $grey-dk-100 $grey-dk-200 $grey-dk-250;
 
     ul {
         margin-top: 2rem;
@@ -159,13 +159,13 @@ p.note::before, blockquote.note::before {
     padding: 1rem;
 
     figcaption {
-        color: $cherri-grey-500;
+        color: $grey-dk-000;
         margin-bottom: 0.5rem;
     }
 }
 
 .benchmark-note {
-    color: $cherri-grey-500;
+    color: $grey-dk-000;
     font-size: 0.8125rem;
     line-height: 1.5;
 }
@@ -179,7 +179,7 @@ p.note::before, blockquote.note::before {
     display: grid;
     align-items: center;
     column-gap: 0.5rem;
-    border-left: 1px solid $cherri-grey-400;
+    border-left: 1px solid $grey-dk-100;
 }
 
 .benchmark-label {

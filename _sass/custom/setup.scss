@@ -12,10 +12,11 @@ $black-cherri-deep: darken($black-cherri, 5%);
 
 $red-100: #F96E65;
 
-$cherri-grey-200: lighten($black-cherri, 10%);
-$cherri-grey-300: lighten($black-cherri, 17%);
-$cherri-grey-400: lighten($black-cherri, 30%);
-$cherri-grey-500: lighten($black-cherri, 42%);
+$grey-dk-000: lighten($black-cherri, 42%);
+$grey-dk-100: lighten($black-cherri, 30%);
+$grey-dk-200: lighten($black-cherri, 17%);
+$grey-dk-250: lighten($black-cherri, 10%);
+$grey-dk-300: $black-cherri;
 
 $body-line-height: 1.7;
 $body-heading-line-height: 1.2;
