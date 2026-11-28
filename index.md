@@ -44,39 +44,48 @@ alert("Message: {@message}", "Alert")
 </span>
 </div>
 
-<div class="box" markdown="1">
-    
-## VS Code Extension
-Provides syntax highlighting and file icon.
+{% assign benchmarks = site.data.benchmarks %}
+{% assign headline_size = benchmarks.sizes | where: "actions", benchmarks.headline.actions | first %}
+{% assign slowest_ms = benchmarks.sizes | map: "min_ms" | sort | last %}
+## How fast is it?
 
-<br/>
+Variables, constants and control flow all compile to Shortcut actions, so benchmarks count the actions in the compiled Shortcut. Cherri {{ benchmarks.cherri.version }} compiled {% include number_with_commas.html number=headline_size.actions %} actions in {% include benchmark_time.html ms=headline_size.min_ms %}, about {{ headline_size.actions | times: 1.0 | divided_by: headline_size.min_ms | round }}k actions per second.
 
+<figure class="box benchmark-chart">
+<figcaption>Fastest compile time by number of actions</figcaption>
+<div class="benchmark-columns">
+{%- for size in benchmarks.sizes %}
+<div class="benchmark-column">
+<div class="benchmark-plot">
+<span class="benchmark-bar" style="height: {{ size.min_ms | times: 100.0 | divided_by: slowest_ms }}%"><span class="benchmark-value">{% include benchmark_time.html ms=size.min_ms %}</span></span>
+</div>
+<span class="benchmark-label">{% include number_with_commas.html number=size.actions %}</span>
+</div>
+{%- endfor %}
+</div>
+</figure>
+
+<sub>Measured on {{ benchmarks.machine.cpu }}, {{ benchmarks.machine.os }}, {{ benchmarks.machine.go }}, on {{ benchmarks.measured_on }}. Cherri {{ benchmarks.cherri.version }} built from `{{ benchmarks.cherri.ref }}` at commit `{{ benchmarks.cherri.commit }}`. Each time is the fastest wall-clock time of the whole cherri process, with signing skipped, out of {{ benchmarks.method.measured_runs }} runs after {{ benchmarks.method.warmup_runs }} warmup runs. The programs mix variables, constants, math, if/else, repeat and for-each loops.</sub>
+{: .benchmark-note }
+
+## Tools
+
+<div class="tool-grid">
+<div class="box tool-card">
+<h3 id="vs-code-extension">VS Code extension</h3>
+<p>Provides syntax highlighting and file icon.</p>
 <a href="https://marketplace.visualstudio.com/items?itemName=electrikmilk.cherri-vscode-extension" target="_blank" class="btn btn-red">Install VS Code Extension</a>
-
 </div>
-
-<div class="box" markdown="1">
-
-## macOS App
-
-You can build and run the Xcode project locally.
-
-<br/>
-
+<div class="box tool-card">
+<h3 id="macos-app">macOS app</h3>
+<p>You can build and run the Xcode project locally.</p>
 <a href="https://github.com/electrikmilk/cherri-macos-app" target="_blank" class="btn btn-red">View Source on GitHub</a>
-
 </div>
-
-<div class="box" markdown="1">
-
-## Glyphs Search
-
-Use the glyphs search site to easily generate a Shortcut icon for Cherri outside of Shortcuts.
-
-<br/>
-
+<div class="box tool-card">
+<h3 id="glyphs-search">Glyphs search</h3>
+<p>Use the glyphs search site to easily generate a Shortcut icon for Cherri outside of Shortcuts.</p>
 <a href="https://glyphs.cherrilang.org" target="_blank" class="btn btn-red">Generate Your Shortcut Icon</a>
-
+</div>
 </div>
 
 ## How does it work?

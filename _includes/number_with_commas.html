@@ -1,0 +1,1 @@
+{%- if include.number >= 1000 -%}{{ include.number | divided_by: 1000 }},{{ include.number | modulo: 1000 | prepend: "000" | slice: -3, 3 }}{%- else -%}{{ include.number }}{%- endif -%}
