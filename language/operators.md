@@ -46,6 +46,8 @@ Both operands can be variables:
 const result = @a % @b
 ```
 
+### Using expressions
+
 New in Cherri 3
 {: .label .label-green }
 
@@ -118,6 +120,8 @@ Assignment operators modify a variable in place.
 @n *= 3
 @n /= 2
 ```
+
+### Assigning variables and expressions
 
 New in Cherri 3
 {: .label .label-green }
