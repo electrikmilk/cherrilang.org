@@ -128,7 +128,7 @@ Cherri is designed to be easy to learn and use, and is likely similar to a langu
 
 [Read Documentation](/language){: .btn }
 
-### 🪄 Magic variables are constants
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-wand-sparkles"></use></svg> Magic variables are constants {#magic-variables-are-constants}
 
 As Magic Variables cannot be changed, use the typical constant syntax found in many languages to use the output of an
 action directly.
@@ -140,7 +140,9 @@ show("{int}")
 
 [Learn more](language/variables-constants-globals#constants){: .btn }
 
-### #️⃣ Includes
+---
+
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-files"></use></svg> Includes {#includes}
 
 Include multiple files and files within folders, etc., to create and maintain large Shortcut projects.
 
@@ -153,7 +155,9 @@ Include multiple files and files within folders, etc., to create and maintain la
 
 [Learn more](language/includes){: .btn }
 
-### 🔄 Define Functions
+---
+
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-square-function"></use></svg> Define Functions {#define-functions}
 
 Functions run within their own scope at the top of the Shortcut, called via the Run Shortcut action.
 
@@ -168,7 +172,9 @@ show("{@result}")
 
 [Learn more](language/functions){: .btn }
 
-### 🔧 Define actions
+---
+
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-wrench"></use></svg> Define actions {#define-actions}
 
 Define your own version of Standard actions or 3rd party actions.
 
@@ -180,7 +186,9 @@ showConfirm("Are you sure?")
 
 [Learn more](language/action-definitions){: .btn }
 
-### 📦 Create packages
+---
+
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-package"></use></svg> Create packages {#create-packages}
 
 Create 3rd party packages to share logic, functions, actions and more. Define 3rd party actions once in a package, and
 anyone can install it from your Git repo.
@@ -208,7 +216,9 @@ myFunc("Test")
 
 [Learn more](language/package-manager){: .btn }
 
-### 📋 Copy-paste automatically
+---
+
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-clipboard-copy"></use></svg> Copy-paste automatically {#copy-paste-automatically}
 
 Macros exist to copy and paste code automatically at compile-time.
 
@@ -229,7 +239,9 @@ paste checkConnection
 
 [Learn more](language/copy-paste){: .btn }
 
-### 🥩 Add Actions Raw into your Shortcut
+---
+
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-braces"></use></svg> Add Actions Raw into your Shortcut {#add-actions-raw-into-your-shortcut}
 
 Add a single custom-implemented or 3rd party action into your Shortcut with a Raw Action.
 
@@ -241,7 +253,9 @@ rawAction("is.workflow.actions.gettext", {
 
 [Learn more](language/raw-actions){: .btn }
 
-### 📇 Generate VCards for menus
+---
+
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-contact"></use></svg> Generate VCards for menus {#generate-vcards-for-menus}
 
 Creates a text action in the VCard format based on the arguments. It also supports images.
 
@@ -251,7 +265,9 @@ makeVCard("Title", "Subtitle")
 
 [Learn more](language/vcards){: .btn }
 
-### 🔢 Type system and type inference
+---
+
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-type"></use></svg> Type system and type inference {#type-system-and-type-inference}
 
 Types are checked to match Shortcuts to ensure the compiled Shortcut will work when run and warn you when your defined
 types are used incorrectly.
