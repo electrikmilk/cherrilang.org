@@ -35,7 +35,7 @@ Three big upgrades to the language and its tools.
 
 - **Inline support** - Expressions work almost anywhere, actions can be called inline inside arguments, arrays and dictionaries, and variables can be used inside arrays and dictionaries.
 - **More actions and automation triggers** - New actions for Clock, Photos, Reminders, Notes and more, plus new automation triggers like keyboard, CarPlay, Airplane Mode and Low Power Mode.
-- **Native else if** - `else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs.
+- **Native else if** - `else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs. Requires iOS 27 or later.
 
 ### Also in Cherri 3
 
