@@ -8,13 +8,13 @@ callouts_level: loud
 callouts:
   warning:
     title: Warning
-    color: yellow
+    color: cherri-yellow
   note:
     title: Note
-    color: note
+    color: cherri-purple
   important:
     title: Important
-    color: red
+    color: cherri-red
 
 mermaid:
   # Version of mermaid library
