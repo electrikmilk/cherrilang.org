@@ -9,5 +9,4 @@ $purple-100: $cherri-purple-dark-mode;
 $link-color: $red-100;
 $link-color-on-surface: lighten($link-color, 8%);
 $btn-primary-color: $red-100;
-// Dark enough for the Cherri app's syntax colors to pass 4.5:1 contrast unchanged
-$code-background-color: $black-cherri-deep;
+$code-background-color: $black-cherri-surface;
