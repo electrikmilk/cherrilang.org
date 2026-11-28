@@ -4,13 +4,14 @@ theme: just-the-docs
 logo: "/assets/cherri_logo.png"
 favicon_ico: "/assets/cherri_icon.png"
 color_scheme: cherri
+callouts_level: loud
 callouts:
   warning:
     title: Warning
     color: yellow
   note:
     title: Note
-    color: purple
+    color: note
   important:
     title: Important
     color: red

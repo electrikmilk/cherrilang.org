@@ -18,5 +18,9 @@ $grey-dk-200: lighten($black-cherri, 17%);
 $grey-dk-250: lighten($black-cherri, 10%);
 $grey-dk-300: $black-cherri;
 
+// Palette for the "note" callout color in _config.yml
+$note-000: #7597ff;
+$note-300: $purple-300;
+
 $body-line-height: 1.7;
 $body-heading-line-height: 1.2;
