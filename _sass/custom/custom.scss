@@ -193,7 +193,7 @@ a code, td a, th a {
 }
 
 .box {
-    background: $black-cherri-deep;
+    background: $black-cherri-surface;
     border-radius: 0.7rem;
     margin: 1rem 0;
     padding: 0.1rem 1rem;
@@ -209,7 +209,7 @@ a code, td a, th a {
     border-color: transparent;
     background:
         radial-gradient(circle at 50% 0, rgba($red-100, 0.25), transparent 22rem) padding-box,
-        linear-gradient($black-cherri-deep, $black-cherri-deep) padding-box,
+        linear-gradient($black-cherri-surface, $black-cherri-surface) padding-box,
         linear-gradient(135deg, $red-100, $cherri-purple-dark-mode 55%, $red-100) border-box;
 
     &.hero {
@@ -385,8 +385,9 @@ figure.highlight pre {
 
 // Syntax colors from the dark editor theme of the Cherri macOS app (CodeTheme.swift),
 // applied to the tokens of the Cherri lexer in _plugins/cherri_lexer.rb.
+// Comments are lightened slightly to pass 4.5:1 contrast on the code background.
 $syntax-text: #dedee0;
-$syntax-comment: #828c96;
+$syntax-comment: lighten(#828c96, 5%);
 $syntax-variable: #f96e65;
 $syntax-function: #47c2e6;
 $syntax-keyword: #cc85cf;
