@@ -103,7 +103,7 @@ a code, td a, th a {
     margin: -1rem -1rem 2rem -1rem;
     border: 0.1rem solid;
     border-color: $grey-dk-100 $grey-dk-200 $grey-dk-250;
-    animation: aurora 10s ease-in-out infinite;
+    animation: aurora 20s ease-in-out infinite;
 
     @include mq(md) {
         margin-right: 0;
@@ -178,20 +178,24 @@ a code, td a, th a {
 
 @keyframes aurora {
     0%, 100% {
-        box-shadow: -2rem 0 150px rgba($red-100, 0.45),
+        box-shadow: -2rem 0 150px rgba($red-100, 0.5),
         2rem 0 150px rgba($cherri-purple-300, 0.45);
     }
-    25% {
-        box-shadow: -1rem 1.5rem 150px rgba($cherri-red, 0.55),
-        1rem -1.5rem 150px rgba($cherri-purple-dark-mode, 0.6);
+    20% {
+        box-shadow: -1rem 1.5rem 150px rgba($cherri-yellow-300, 0.4),
+        1rem -1.5rem 150px rgba($red-100, 0.5);
     }
-    50% {
-        box-shadow: 2rem 0 150px rgba($red-100, 0.45),
-        -2rem 0 150px rgba($cherri-purple-300, 0.45);
+    40% {
+        box-shadow: 1.5rem 1rem 150px rgba($lightest-green, 0.4),
+        -1.5rem -1rem 150px rgba($cherri-yellow-300, 0.4);
     }
-    75% {
-        box-shadow: 1rem -1.5rem 150px rgba($cherri-red, 0.55),
-        -1rem 1.5rem 150px rgba($cherri-purple-dark-mode, 0.6);
+    60% {
+        box-shadow: 2rem -1rem 150px rgba($cherri-blue-300, 0.45),
+        -2rem 1rem 150px rgba($lightest-green, 0.4);
+    }
+    80% {
+        box-shadow: 0 -1.5rem 150px rgba($cherri-purple-300, 0.45),
+        0 1.5rem 150px rgba($cherri-blue-300, 0.45);
     }
 }
 

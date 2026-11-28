@@ -30,6 +30,8 @@ $cherri-purple-000: $cherri-purple;
 // The brand palette has no yellow
 $cherri-yellow-300: adjust-hue($red-100, 45deg);
 $cherri-yellow-000: adjust-hue($cherri-red, 45deg);
+// The brand palette has no blue
+$cherri-blue-300: saturate(lighten(adjust-hue($cherri-purple-dark-mode, -70deg), 10%), 25%);
 
 $body-line-height: 1.7;
 $body-heading-line-height: 1.2;
