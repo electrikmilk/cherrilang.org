@@ -35,20 +35,43 @@ alert("Message: {@message}", "Alert")
 
 ## Why Cherri?
 
-<div class="box" markdown="1">
-- 🖥️ Laptop/Desktop based development
-- 🚧 Easily maintain large Shortcut tool projects with file includes and helpful abstractions.
-- 🗂️ Version control your project and never lose work again!
-- 📦 Remote Git repo-based package manager built in, allowing for automatic inclusion and updates.
-- 🎓 Easy to learn and syntax similar to other languages.
-- 🐞 1-1 translation to Shortcut actions as much as possible to make debugging easier.
-- 🪶 Optimized to create as small as possible Shortcuts and reduces memory usage at runtime.
+<div class="feature-grid">
+<div class="box feature-card">
+<svg aria-hidden="true" focusable="false"><use xlink:href="#svg-laptop"></use></svg>
+<h3 id="desktop-development">Desktop development</h3>
+<p>Build your Shortcuts on a laptop or desktop.</p>
+</div>
+<div class="box feature-card">
+<svg aria-hidden="true" focusable="false"><use xlink:href="#svg-layers"></use></svg>
+<h3 id="maintain-large-projects">Maintain large projects</h3>
+<p>File includes and helpful abstractions make large Shortcut projects easy to maintain.</p>
+</div>
+<div class="box feature-card">
+<svg aria-hidden="true" focusable="false"><use xlink:href="#svg-git-branch"></use></svg>
+<h3 id="version-control">Version control</h3>
+<p>Version control your project and never lose work again.</p>
+</div>
+<div class="box feature-card">
+<svg aria-hidden="true" focusable="false"><use xlink:href="#svg-graduation-cap"></use></svg>
+<h3 id="easy-to-learn">Easy to learn</h3>
+<p>Syntax similar to other languages.</p>
+</div>
+<div class="box feature-card">
+<svg aria-hidden="true" focusable="false"><use xlink:href="#svg-bug"></use></svg>
+<h3 id="easier-debugging">Easier debugging</h3>
+<p>Translates 1-1 to Shortcut actions as much as possible.</p>
+</div>
+<div class="box feature-card">
+<svg aria-hidden="true" focusable="false"><use xlink:href="#svg-feather"></use></svg>
+<h3 id="small-shortcuts">Small Shortcuts</h3>
+<p>Optimized to create as small as possible Shortcuts and reduce memory usage at runtime.</p>
+</div>
+</div>
 
 <span class="fs-5">
 [Read Documentation](/language){: .btn }
 [Install](/install){: .btn .btn-primary }
 </span>
-</div>
 
 {% assign benchmarks = site.data.benchmarks %}
 {% assign headline_size = benchmarks.sizes | where: "actions", benchmarks.headline.actions | first %}
