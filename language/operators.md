@@ -49,7 +49,7 @@ const result = @a % @b
 ### Using expressions
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 An expression can start with a variable or a constant, no parentheses needed:
 
@@ -95,7 +95,7 @@ if @a + 1 > 10 {
 ### Action calls
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 An action call can be used as an operand. The action runs first and its output is used in the expression:
 
@@ -127,7 +127,7 @@ Assignment operators modify a variable in place.
 ### Assigning variables and expressions
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 The value can also be a variable, an expression, or an action call:
 

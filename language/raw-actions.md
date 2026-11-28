@@ -63,7 +63,7 @@ This replaces the `"${@variable}"` syntax for passing a variable value to a raw 
 ### Form request file fields
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 The `formRequest()` action also sends a bare variable in its `body` as a file.
 See [file fields](/language/standard/web#file-fields).

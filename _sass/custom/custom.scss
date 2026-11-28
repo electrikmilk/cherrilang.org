@@ -438,6 +438,12 @@ thead th {
     font-weight: bold;
 }
 
+// Dark text, as white fails contrast on the light end of the gradient
+.label-cherri-3 {
+    color: $black-cherri;
+    background: linear-gradient(135deg, $red-100, $cherri-purple-300);
+}
+
 div.highlighter-rouge div.highlight,
 figure.highlight pre {
     border-color: $border-color;

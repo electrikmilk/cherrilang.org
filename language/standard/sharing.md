@@ -143,7 +143,7 @@ sendMessage(variable contact, text message, bool ?prompt = true)
 ### Make QR Code
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 ```cherri
 enum QRCodeErrorCorrection {
@@ -162,7 +162,7 @@ makeQRCode(text input, QRCodeErrorCorrection ?errorCorrection = "Medium", color 
 ### Scan QR or Barcode
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 Scan a QR code or barcode using the camera.
 
@@ -176,7 +176,7 @@ scanCode(): variable
 ### Scan QR or Barcode in Image
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 Scan a QR code or barcode in `image`.
 

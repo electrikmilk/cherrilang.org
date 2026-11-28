@@ -99,7 +99,7 @@ runSSHScript(text script, variable input, text host, text port, text user, SSHSc
 ### Find VPNs
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 Find VPNs, optionally sorted and limited.
 
@@ -126,7 +126,7 @@ findVPNs(vpnSortBy ?sortBy, abcSortOrder ?orderBy, number ?limit)
 ### Get Current VPN
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 Get the VPN that is currently connected.
 
@@ -161,7 +161,7 @@ getCellularDetail(cellularDetail detail)
 ### Get Ethernet Detail
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 Get a detail of the current Ethernet network.
 

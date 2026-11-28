@@ -9,7 +9,7 @@ nav_order: 6
 {: .no_toc }
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 Use expressions, action calls and variables wherever you need a value.
 

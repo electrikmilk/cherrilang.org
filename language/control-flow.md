@@ -35,7 +35,7 @@ The first operand of the if statement must be a variable. The second can optiona
 ### Else if
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 Chain conditions with `else if`, which compiles to the Otherwise If conditional in Shortcuts.
 
