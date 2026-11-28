@@ -397,8 +397,8 @@ appendNote(text note, text input)
 
 ### Append Note Section
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Append text to the `section` of a note.
 
@@ -411,8 +411,8 @@ appendNoteSection(text note, text section, text input)
 
 ### Filter Notes
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Get notes from the Notes library, sorted by `sortBy` in `orderBy` order, up to `limit` notes.
 
@@ -453,8 +453,8 @@ openNote(variable note)
 
 ### Prepend Note Section
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Prepend text to the `section` of a note.
 

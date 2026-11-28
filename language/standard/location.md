@@ -72,8 +72,8 @@ getLocationDetail(variable location, locationDetail detail)
 
 ### Get Travel Time
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Get the travel time to `destination` using `mode`, starting at `start` or the current location. Avoiding tolls and highways are new in version 27.
 
@@ -93,8 +93,8 @@ getTravelTime(travelMode mode, variable destination, variable ?start, bool ?avoi
 
 ### Home Location
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Get the home location of whoever runs the shortcut.
 
@@ -262,8 +262,8 @@ removeWeatherLocation(variable location)
 
 ### Work Location
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Get the work location of whoever runs the shortcut.
 

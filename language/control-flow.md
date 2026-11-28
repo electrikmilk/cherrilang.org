@@ -34,8 +34,8 @@ The first operand of the if statement must be a variable. The second can optiona
 
 ### Else if
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Chain conditions with `else if`, which compiles to the Otherwise If conditional in Shortcuts.
 

@@ -124,8 +124,8 @@ formRequest(text url, HTTPMethod ?method, dictionary! ?body, dictionary! ?header
 
 #### File fields
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 A `body` value that is only a variable reference prefixed with `$` is sent as a file instead of text. This is the same `$` syntax [raw actions](/language/raw-actions#variable-values) use for variable values.
 
