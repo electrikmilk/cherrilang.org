@@ -46,8 +46,8 @@ Both operands can be variables:
 const result = @a % @b
 ```
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 An expression can start with a variable or a constant, no parentheses needed:
 
@@ -89,8 +89,8 @@ if @a + 1 > 10 {
 
 ### Action calls
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 In a future release, an action call can be used as an operand. The action runs first and its output is used in the expression:
 
@@ -119,8 +119,8 @@ Assignment operators modify a variable in place.
 @n /= 2
 ```
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 The value can also be a variable, an expression, or an action call:
 

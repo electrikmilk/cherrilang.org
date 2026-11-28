@@ -72,8 +72,8 @@ getOrientation(): text
 
 ### Get Selected Text
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Get the text currently selected.
 
@@ -167,8 +167,8 @@ showControlCenter()
 
 ### Set Alarm Volume
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Set the volume of alarms and timers.
 
@@ -185,8 +185,8 @@ setAlarmVolume(float volume)
 
 ### Set Alert Volume
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Set the volume of alerts and system sounds.
 
@@ -203,8 +203,8 @@ setAlertVolume(float volume)
 
 ### Set Ringtone Volume
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 ```cherri
 setRingtoneVolume(float volume)

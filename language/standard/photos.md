@@ -35,8 +35,8 @@ createAlbum(text name, variable ?images)
 
 ### Delete Albums
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Delete albums.
 
@@ -60,8 +60,8 @@ deletePhotos(variable photos)
 
 ### Enhance Photos
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Auto enhance photos.
 
@@ -76,8 +76,8 @@ enhancePhotos(variable photos)
 
 ### Favorite Photos
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Add photos to Favorites.
 
@@ -92,8 +92,8 @@ favoritePhotos(variable photos)
 
 ### Find Albums
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Find albums, optionally ordered by creation date and limited.
 
@@ -167,8 +167,8 @@ getLatestVideos(number count)
 
 ### Hide Photos
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Hide photos.
 
@@ -183,8 +183,8 @@ hidePhotos(variable photos)
 
 ### Open Photo
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Open a photo in the Photos app.
 
@@ -246,8 +246,8 @@ selectPhotos(bool ?selectMultiple = false)
 
 ### Unenhance Photos
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Remove the auto enhancement from photos.
 
@@ -262,8 +262,8 @@ unenhancePhotos(variable photos)
 
 ### Unfavorite Photos
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Remove photos from Favorites.
 
@@ -278,8 +278,8 @@ unfavoritePhotos(variable photos)
 
 ### Unhide Photos
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Unhide photos.
 

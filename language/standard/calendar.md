@@ -400,8 +400,8 @@ addQuickReminder()
 
 ### Delete Reminders Groups
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Delete groups of reminders lists. Delete sublists also deletes the lists inside the groups.
 
@@ -416,8 +416,8 @@ deleteRemindersGroups(variable groups, bool ?deleteSublists)
 
 ### Delete Reminders Sections
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Delete sections of a reminders list. Delete reminders also deletes the reminders inside the sections.
 
@@ -432,8 +432,8 @@ deleteRemindersSections(variable sections, bool ?deleteReminders)
 
 ### Make Reminders Group
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Make a group of reminders lists named `name`, optionally containing `lists`.
 
@@ -448,8 +448,8 @@ makeRemindersGroup(text name, variable ?lists)
 
 ### Make Reminders Section
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Make a section named `name`, optionally in `list`.
 

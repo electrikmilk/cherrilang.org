@@ -334,8 +334,8 @@ setName(variable item, text name, bool ?includeFileExtension = false)
 
 ### Add List Item
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Add `item` to the end of `list`.
 
@@ -416,8 +416,8 @@ getRandomItem(variable list): variable
 
 ### Insert List Item
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Add `item` to `list` at `index`. Keep in mind Shortcuts starts counting indexes at 1.
 
@@ -443,8 +443,8 @@ list(text ...listItem)
 
 ### Prepend List Item
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Add `item` to the beginning of `list`.
 

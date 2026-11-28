@@ -93,8 +93,8 @@ Only two operands will compile to a **Math** action:
 
 #### Action calls
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 In a future release, expressions can contain action calls. See [Operators](/language/operators#action-calls) for expressions used inside other statements.
 

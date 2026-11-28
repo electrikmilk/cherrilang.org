@@ -140,8 +140,8 @@ alert("Started charging")
 
 ### Keyboard
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Fires when a keyboard connects or disconnects. `value` is one of:
 
@@ -157,8 +157,8 @@ alert("Keyboard connected")
 
 ### CarPlay
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Fires when CarPlay connects or disconnects. `value` is one of:
 
@@ -174,8 +174,8 @@ alert("CarPlay connected")
 
 ### Airplane mode
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Fires when Airplane Mode is turned on or off. `value` is one of:
 
@@ -191,8 +191,8 @@ alert("Airplane Mode turned on")
 
 ### Low power mode
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-green }
 
 Fires when Low Power Mode is turned on or off. `value` is one of:
 
