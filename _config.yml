@@ -26,23 +26,29 @@ aux_links:
     - "//github.com/electrikmilk/cherri"
 aux_links_new_tab: true
 
-nav_external_links:
-  - title: VS Code Extension
-    url: https://marketplace.visualstudio.com/items?itemName=electrikmilk.cherri-vscode-extension
-    hide_icon: false
-    opens_in_new_tab: true
-  - title: macOS App
-    url: https://github.com/electrikmilk/cherri-macos-app
-    hide_icon: false
-    opens_in_new_tab: true
-  - title: Glyphs
-    url: https://glyphs.cherrilang.org/
-    hide_icon: false
-    opens_in_new_tab: true
-  - title: Merch
-    url: https://cherrilang.redbubble.com/
-    hide_icon: false
-    opens_in_new_tab: true
+# Sidebar groups, rendered by _includes/components/site_nav.html.
+# `pages` are source paths of top-level pages; order within a group follows nav_order.
+# `links` are external links, which open in a new tab.
+nav_groups:
+  - name: Get started
+    pages: [install.md, getting-started.md, migration.md, whats-new.md, faq.md]
+  - name: Language
+    pages: [language/index.md]
+  - name: Guides
+    pages: [decompilation.md, distribution.md]
+  - name: Tools
+    links:
+      - title: VS Code Extension
+        url: https://marketplace.visualstudio.com/items?itemName=electrikmilk.cherri-vscode-extension
+      - title: macOS App
+        url: https://github.com/electrikmilk/cherri-macos-app
+      - title: Glyphs
+        url: https://glyphs.cherrilang.org/
+  - name: Community
+    pages: [compiler/index.md, brand.md, donate.md]
+    links:
+      - title: Merch
+        url: https://cherrilang.redbubble.com/
 
 footer_content: "Copyright &copy;. Distributed under the <a href=\"https://github.com/electrikmilk/cherri/blob/main/LICENSE\">GPL-2.0 License.</a> Siri Shortcuts and Mac are registered trademarks of Apple Inc. Apple is not involved in this project in any way. Do not contact Apple Support unless you are having an issue with the Shortcuts app itself."
 

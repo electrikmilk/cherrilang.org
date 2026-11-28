@@ -1,0 +1,57 @@
+{%- comment -%}
+  Overrides the theme's site_nav.html to split the top-level navigation into
+  headed groups defined by `nav_groups` in _config.yml. Each group lists the
+  source paths of its top-level pages and any external links. Top-level pages
+  not in a group are listed first without a heading.
+
+  The markup mirrors the theme's non-folded collections (a .nav-category
+  heading followed by a .nav-list) so the theme's active-link CSS,
+  breadcrumbs and child navigation keep parsing it correctly.
+{%- endcomment -%}
+
+<nav aria-label="Main" id="site-nav" class="site-nav">
+  {%- assign nav_grouped_paths = site.nav_groups | map: "pages" | join: "," | split: "," -%}
+  {%- assign nav_child_pages = site.html_pages | where_exp: "item", "item.parent != nil" -%}
+
+  {%- assign nav_ungrouped_pages = "" | split: "" -%}
+  {%- for item in site.html_pages -%}
+    {%- unless nav_grouped_paths contains item.path -%}
+      {%- assign nav_ungrouped_pages = nav_ungrouped_pages | push: item -%}
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- assign nav_ungrouped_top_size = nav_ungrouped_pages
+        | where_exp: "item", "item.title != nil"
+        | where_exp: "item", "item.parent == nil"
+        | where_exp: "item", "item.nav_exclude != true"
+        | size -%}
+  {%- if nav_ungrouped_top_size > 0 -%}
+    {% include components/nav/pages.html pages=nav_ungrouped_pages all=include.all %}
+  {%- endif -%}
+
+  {%- for group in site.nav_groups -%}
+    {%- assign nav_group_pages = site.html_pages | where_exp: "item", "group.pages contains item.path" -%}
+    {%- if nav_group_pages.size > 0 or group.links -%}
+      <div class="nav-category">{{ group.name }}</div>
+    {%- endif -%}
+    {%- if nav_group_pages.size > 0 -%}
+      {%- assign nav_group_pages = nav_group_pages | concat: nav_child_pages -%}
+      {% include components/nav/pages.html pages=nav_group_pages all=include.all %}
+    {%- endif -%}
+    {%- if group.links -%}
+      <ul class="nav-list">
+        {%- for node in group.links -%}
+          <li class="nav-list-item external">
+            <a href="{{ node.url | absolute_url }}" class="nav-list-link external" target="_blank" rel="noopener noreferrer">
+              {{ node.title }}
+              <svg viewBox="0 0 24 24" aria-labelledby="svg-external-link-title"><use xlink:href="#svg-external-link"></use></svg>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  {%- endfor -%}
+</nav>
+
+{% if site.nav_error_report %}
+{{ nav_error_report }}
+{%- endif %}
