@@ -338,6 +338,12 @@ thead th {
     h2 {
         margin-top: 0;
     }
+
+    p:first-of-type {
+        max-width: 36rem;
+        margin-inline: auto;
+        text-wrap: balance;
+    }
 }
 
 .benchmark-chart {
