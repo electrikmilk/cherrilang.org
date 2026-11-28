@@ -33,7 +33,7 @@ nav_groups:
   - name: Get started
     pages: [install.md, getting-started.md, whats-new.md, faq.md]
   - name: Language
-    pages: [language/index.md]
+    pages: [language/index.md, compiler/index.md]
   - name: Guides
     pages: [decompilation.md, migration.md, distribution.md]
   - name: Tools
@@ -45,7 +45,7 @@ nav_groups:
       - title: Glyphs
         url: https://glyphs.cherrilang.org/
   - name: Community
-    pages: [compiler/index.md, brand.md, donate.md]
+    pages: [brand.md, donate.md]
     links:
       - title: Merch
         url: https://cherrilang.redbubble.com/
