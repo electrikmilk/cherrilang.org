@@ -50,6 +50,8 @@ Again, just like with the `alert()` action, there is already a `saveFile()` acti
 
 Only a single variable is allowed; if this is not detected, the compiler treats the value as a string with inline variable references.
 
+### Form request file fields
+
 New in Cherri 3
 {: .label .label-green }
 
