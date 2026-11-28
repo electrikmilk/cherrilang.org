@@ -219,7 +219,7 @@ HubSign.
 Add the appropriate `#include` at the top of your file:
 
 ```cherri
-#include 'actions/network'  // For web requests
+#include 'actions/web'  // For web requests
 ```
 {: .no-preview }
 
