@@ -396,7 +396,7 @@ thead th {
     display: block;
     min-width: max-content;
     padding: 0.25rem 0.5rem;
-    border-radius: 0.3rem;
+    border-radius: 0 0.3rem 0.3rem 0;
     background: linear-gradient(to right, darken($cherri-green, 10%), $lightest-green);
     color: #000;
     font-style: italic;
@@ -409,11 +409,11 @@ thead th {
 // clip-path instead of scale so the reveal doesn't squash the label or the rounded ends
 @keyframes benchmark-bar-grow {
     from {
-        clip-path: inset(0 100% 0 0 round 0.3rem);
+        clip-path: inset(0 100% 0 0 round 0 0.3rem 0.3rem 0);
     }
 
     to {
-        clip-path: inset(0 0 0 0 round 0.3rem);
+        clip-path: inset(0 0 0 0 round 0 0.3rem 0.3rem 0);
     }
 }
 
