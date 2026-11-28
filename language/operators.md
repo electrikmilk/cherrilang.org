@@ -92,7 +92,7 @@ if @a + 1 > 10 {
 New in Cherri 3
 {: .label .label-green }
 
-In a future release, an action call can be used as an operand. The action runs first and its output is used in the expression:
+An action call can be used as an operand. The action runs first and its output is used in the expression:
 
 ```cherri
 @items = list("a", "b", "c")
