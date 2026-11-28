@@ -36,6 +36,15 @@ window.onload = () => {
     const actions = document.createElement("div");
     actions.className = "code-actions";
     actions.append(showPreview, tryMe);
+
+    // Just the Docs adds this before window.onload, except outside secure contexts where clipboard access is unavailable
+    const copyButton = highlight.querySelector(":scope > button");
+    if (copyButton) {
+      copyButton.classList.add("btn", "fs-3");
+      copyButton.title = "Copy";
+      actions.append(copyButton);
+    }
+
     highlight.prepend(actions);
   });
 };
