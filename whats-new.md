@@ -1,6 +1,6 @@
 ---
 title: What's New?
-layout: minimal
+layout: default
 nav_order: 7
 ---
 

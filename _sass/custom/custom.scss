@@ -21,8 +21,6 @@ html, body, input, textarea, select, button {
 }
 
 body {
-    // Keeps full-bleed sections from adding a horizontal scrollbar where 100vw includes the vertical one
-    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-size: 16px;
@@ -287,11 +285,6 @@ thead th {
             justify-content: center;
             gap: 2.5rem;
             text-align: start;
-            margin-inline: calc(50% - 50vw);
-            padding-top: 5rem;
-            padding-bottom: 5rem;
-            border-inline: 0;
-            border-radius: 0;
 
             img {
                 width: 13rem;
@@ -311,12 +304,6 @@ thead th {
     color: $grey-dk-000;
     letter-spacing: 0.1em;
     border-bottom: 0;
-}
-
-.minimal-home {
-    order: -1;
-    width: 10rem;
-    height: $header-height;
 }
 
 .hero ~ h2 {
