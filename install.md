@@ -57,7 +57,7 @@ Then run `direnv allow` in the directory with the `flake.nix` file.
 
 ### Binaries
 
-<a href="https://github.com/electrikmilk/cherri/releases" class="btn btn-red" target="_blank">Download the Latest Release</a>
+<a href="https://github.com/electrikmilk/cherri/releases" class="btn btn-primary" target="_blank">Download the Latest Release</a>
 
 After downloading and extracting, move the binary to `/usr/local/bin` or execute it in the directory you extracted it from.
 
@@ -73,7 +73,7 @@ I haven't tried to run Cherri on other systems like NetBSD or something, and so 
 
 However, you can also simply use the Cherri Playground site, which allows using the compiler from any platform with a web browser and signs Shortcuts when they are shared.
 
-<a href="https://playground.cherrilang.org/" class="btn btn-red" target="_blank">Use the Cherri Playground</a>
+<a href="https://playground.cherrilang.org/" class="btn btn-primary" target="_blank">Use the Cherri Playground</a>
 
 You can also build from source using the instructions below and use the `--hubsign` option to sign the compiled Shortcut using RoutineHub's HubSign service.
 

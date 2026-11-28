@@ -12,13 +12,13 @@ nav_order: 13
 
 You can support the project through my RoutineHub profile through their creator program. You can give $5/mo, or if you really wanna help out, you can give $25/mo.
 
-<a href="https://routinehub.co/user/electrikmilk" target="_blank" class="btn btn-red">Support on RoutineHub</a>
+<a href="https://routinehub.co/user/electrikmilk" target="_blank" class="btn btn-primary">Support on RoutineHub</a>
 
 ### GitHub Sponsors
 
 You can support the project through my GitHub sponsors. You can give either a one-time or a monthly donation.
 
-<a href="https://github.com/sponsors/electrikmilk" target="_blank" class="btn btn-red">Support on GitHub Sponsors</a>
+<a href="https://github.com/sponsors/electrikmilk" target="_blank" class="btn btn-primary">Support on GitHub Sponsors</a>
 
 ## One-Time Donation
 
@@ -26,13 +26,13 @@ You can support the project through my GitHub sponsors. You can give either a on
 
 You can give a one-time donation to the project through my GitHub sponsors. 
 
-<a href="https://github.com/sponsors/electrikmilk" target="_blank" class="btn btn-red">Donate on GitHub Sponsors</a>
+<a href="https://github.com/sponsors/electrikmilk" target="_blank" class="btn btn-primary">Donate on GitHub Sponsors</a>
 
 ### Merch Shop
 
 We have a Redbubble shop where you can support the project by purchasing a T-shirt, a Hat, a Mug, or other stuff.
 
-<a href="https://Cherrilang.redbubble.com" target="_blank" class="btn btn-red">Shop Merch on Redbubble</a>
+<a href="https://Cherrilang.redbubble.com" target="_blank" class="btn btn-primary">Shop Merch on Redbubble</a>
 
 ## Costs
 

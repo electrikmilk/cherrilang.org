@@ -61,10 +61,9 @@ p.note::before, blockquote.note::before {
     padding: 0.75rem 0.75rem 0;
 }
 
-.btn-red {
-    color: $black-cherri !important;
-    font-weight: bold !important;
-    background-color: $red-100 !important;
+// The theme's white text fails contrast on $red-100
+.btn-primary {
+    @include btn-color($black-cherri, $btn-primary-color);
 }
 
 .btn:focus {

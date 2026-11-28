@@ -20,7 +20,7 @@ cherri --import={URL or PATH}
 <a 
     href="https://playground.cherrilang.org"
     target="_blank"
-    class="btn btn-red">
+    class="btn btn-primary">
     Try it now in the playground!
 </a>
 

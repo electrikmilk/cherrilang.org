@@ -78,7 +78,7 @@ If the action is not already implemented in Cherri, you can decompile a Shortcut
 <a 
     href="/decompilation"
     target="_blank"
-    class="btn btn-red">
+    class="btn btn-primary">
     Decompilation Documentation
 </a>
 

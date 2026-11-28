@@ -37,7 +37,7 @@ alert("Message: {@message}", "Alert")
 
 <span class="fs-5">
 [Read Documentation](/language){: .btn }
-[Install](/install){: .btn .btn-red }
+[Install](/install){: .btn .btn-primary }
 </span>
 </div>
 
@@ -73,17 +73,17 @@ Measured on {{ benchmarks.machine.cpu }}, {{ benchmarks.machine.os }}, {{ benchm
 <div class="box tool-card">
 <h3 id="vs-code-extension">VS Code extension</h3>
 <p>Provides syntax highlighting and file icon.</p>
-<a href="https://marketplace.visualstudio.com/items?itemName=electrikmilk.cherri-vscode-extension" target="_blank" class="btn btn-red">Install VS Code Extension</a>
+<a href="https://marketplace.visualstudio.com/items?itemName=electrikmilk.cherri-vscode-extension" target="_blank" class="btn btn-primary">Install VS Code Extension</a>
 </div>
 <div class="box tool-card">
 <h3 id="macos-app">macOS app</h3>
 <p>You can build and run the Xcode project locally.</p>
-<a href="https://github.com/electrikmilk/cherri-macos-app" target="_blank" class="btn btn-red">View Source on GitHub</a>
+<a href="https://github.com/electrikmilk/cherri-macos-app" target="_blank" class="btn btn-primary">View Source on GitHub</a>
 </div>
 <div class="box tool-card">
 <h3 id="glyphs-search">Glyphs search</h3>
 <p>Use the glyphs search site to easily generate a Shortcut icon for Cherri outside of Shortcuts.</p>
-<a href="https://glyphs.cherrilang.org" target="_blank" class="btn btn-red">Generate Your Shortcut Icon</a>
+<a href="https://glyphs.cherrilang.org" target="_blank" class="btn btn-primary">Generate Your Shortcut Icon</a>
 </div>
 </div>
 
