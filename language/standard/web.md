@@ -26,9 +26,10 @@ nav_order: 23
 
 ### Open Custom X-Callback URL
 
-```
+```cherri
 openCustomXCallbackURL(text url, text ?successKey, text ?cancelKey, text ?errorKey, text ?successURL)
 ```
+{: .no-preview }
 
 ## Articles
 
@@ -36,9 +37,10 @@ openCustomXCallbackURL(text url, text ?successKey, text ?cancelKey, text ?errorK
 
 Get article from webpage.
 
-```
+```cherri
 getArticle(text webpage)
 ```
+{: .no-preview }
 
 ---
 
@@ -46,9 +48,10 @@ getArticle(text webpage)
 
 Get a detail about an article.
 
-```
+```cherri
 getArticleDetail(variable article, text detail)
 ```
+{: .no-preview }
 
 ## Giphy
 
@@ -56,9 +59,10 @@ getArticleDetail(variable article, text detail)
 
 Gets a number of GIFs from Giphy for a search query.
 
-```
+```cherri
 getGifs(text query, number ?gifs = 1)
 ```
+{: .no-preview }
 
 ---
 
@@ -66,9 +70,10 @@ getGifs(text query, number ?gifs = 1)
 
 Gets GIFs from Giphy for a search query.
 
-```
+```cherri
 searchGiphy(text query)
 ```
+{: .no-preview }
 
 ## HTTP
 
@@ -76,9 +81,10 @@ searchGiphy(text query)
 
 Download the contents of a URL.
 
-```
+```cherri
 downloadURL(text url, dictionary! ?headers): variable
 ```
+{: .no-preview }
 
 ---
 
@@ -86,7 +92,7 @@ downloadURL(text url, dictionary! ?headers): variable
 
 Send a `method` file request to `url` with `body` and optional `headers.
 
-```
+```cherri
 enum HTTPMethod {
     'POST',
     'PUT',
@@ -96,6 +102,7 @@ enum HTTPMethod {
 
 fileRequest(text url, HTTPMethod ?method, variable ?body, dictionary! ?headers)
 ```
+{: .no-preview }
 
 ---
 
@@ -103,7 +110,7 @@ fileRequest(text url, HTTPMethod ?method, variable ?body, dictionary! ?headers)
 
 Send a `method` request to `url` with `body` and optional `headers.
 
-```
+```cherri
 enum HTTPMethod {
     'POST',
     'PUT',
@@ -113,6 +120,7 @@ enum HTTPMethod {
 
 formRequest(text url, HTTPMethod ?method, dictionary! ?body, dictionary! ?headers)
 ```
+{: .no-preview }
 
 #### File fields
 
@@ -121,13 +129,14 @@ Future release
 
 A `body` value that is only a variable reference prefixed with `$` is sent as a file instead of text. This is the same `$` syntax [raw actions](/language/raw-actions#variable-values) use for variable values.
 
-```
+```cherri
 @file = ShortcutInput
 formRequest("https://example.com/upload", "POST", {
     "file": "${@file}",
     "title": "Photo"
 })
 ```
+{: .no-preview }
 
 Use `{@file}` instead to send the variable as text. File fields are only supported at the top level of `body`, and a value that starts with `${` but is not a single variable reference is an error.
 
@@ -137,7 +146,7 @@ Use `{@file}` instead to send the variable as text. File fields are only support
 
 Send a `method` JSON request to `url` with `body` and optional `headers.
 
-```
+```cherri
 enum HTTPMethod {
     'POST',
     'PUT',
@@ -147,6 +156,7 @@ enum HTTPMethod {
 
 jsonRequest(text url, HTTPMethod ?method, dictionary! ?body, dictionary! ?headers)
 ```
+{: .no-preview }
 
 ## RSS
 
@@ -154,9 +164,10 @@ jsonRequest(text url, HTTPMethod ?method, dictionary! ?body, dictionary! ?header
 
 Get RSS feed contents at URL. Limited by number of items.
 
-```
+```cherri
 getRSS(number items, text url)
 ```
+{: .no-preview }
 
 ---
 
@@ -164,9 +175,10 @@ getRSS(number items, text url)
 
 Get feeds from multiple URLs.
 
-```
+```cherri
 getRSSFeeds(text urls)
 ```
+{: .no-preview }
 
 ## Safari
 
@@ -174,9 +186,10 @@ getRSSFeeds(text urls)
 
 Add a link to the reading list.
 
-```
+```cherri
 addToReadingList(text ...url)
 ```
+{: .no-preview }
 
 ---
 
@@ -184,9 +197,10 @@ addToReadingList(text ...url)
 
 Get current URL in Safari.
 
-```
+```cherri
 getCurrentURL()
 ```
+{: .no-preview }
 
 ---
 
@@ -194,9 +208,10 @@ getCurrentURL()
 
 Get contents of Webpage from Safari.
 
-```
+```cherri
 getWebpageContents(text url)
 ```
+{: .no-preview }
 
 ---
 
@@ -204,7 +219,7 @@ getWebpageContents(text url)
 
 Get a detail about a provided webpage.
 
-```
+```cherri
 enum webpageDetail {
     'Page Contents',
     'Page Selection',
@@ -214,6 +229,7 @@ enum webpageDetail {
 
 getWebPageDetail(variable webpage, webpageDetail detail)
 ```
+{: .no-preview }
 
 ---
 
@@ -221,9 +237,10 @@ getWebPageDetail(variable webpage, webpageDetail detail)
 
 Run some custom JavaScript on the current webpage in Safari.
 
-```
+```cherri
 runJavaScriptOnWebpage(text javascript)
 ```
+{: .no-preview }
 
 ---
 
@@ -231,7 +248,7 @@ runJavaScriptOnWebpage(text javascript)
 
 Search the web using a provided search engine and query.
 
-```
+```cherri
 enum searchEngine {
     'Amazon',
     'Bing',
@@ -246,6 +263,7 @@ enum searchEngine {
 
 searchWeb(searchEngine engine, text query)
 ```
+{: .no-preview }
 
 ---
 
@@ -253,9 +271,10 @@ searchWeb(searchEngine engine, text query)
 
 Show webpage using Safari.
 
-```
+```cherri
 showWebpage(text url, bool ?useReader)
 ```
+{: .no-preview }
 
 ## URLs
 
@@ -263,9 +282,10 @@ showWebpage(text url, bool ?useReader)
 
 Get the expanded version of a URL. For instance, returns the full URL for a short URL, or the URL which a URL immediately redirects to, etc.
 
-```
+```cherri
 expandURL(text url)
 ```
+{: .no-preview }
 
 ---
 
@@ -273,7 +293,7 @@ expandURL(text url)
 
 Get a detail about a URL.
 
-```
+```cherri
 enum URLDetail {
     'Scheme',
     'User',
@@ -287,6 +307,7 @@ enum URLDetail {
 
 getURLDetail(text url, URLDetail detail)
 ```
+{: .no-preview }
 
 ---
 
@@ -294,9 +315,10 @@ getURLDetail(text url, URLDetail detail)
 
 Get the headers from a URL.
 
-```
+```cherri
 getURLHeaders(text url)
 ```
+{: .no-preview }
 
 ---
 
@@ -304,9 +326,10 @@ getURLHeaders(text url)
 
 Get URLs from `input`.
 
-```
+```cherri
 getURLs(text input): array
 ```
+{: .no-preview }
 
 ---
 
@@ -314,17 +337,19 @@ getURLs(text input): array
 
 Open URL in default browser.
 
-```
+```cherri
 openURL(text url)
 ```
+{: .no-preview }
 
 ---
 
 ### Open X-Callback URL
 
-```
+```cherri
 openXCallbackURL(text url)
 ```
+{: .no-preview }
 
 ---
 
@@ -332,9 +357,10 @@ openXCallbackURL(text url)
 
 Create a URL value.
 
-```
+```cherri
 url(text ...url)
 ```
+{: .no-preview }
 
 ---
 
@@ -342,9 +368,10 @@ url(text ...url)
 
 Decode text from URL encoding.
 
-```
+```cherri
 urlDecode(text input): text
 ```
+{: .no-preview }
 
 ---
 
@@ -352,6 +379,7 @@ urlDecode(text input): text
 
 Encode text for a URL.
 
-```
+```cherri
 urlEncode(text input): text
 ```
+{: .no-preview }

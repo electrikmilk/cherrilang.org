@@ -18,13 +18,14 @@ nav_order: 2
 
 ### Single-line comment:
 
-```
+```cherri
 // Single-line comment
 ```
+{: .no-preview }
 
 ### Multi-line comment:
 
-```
+```cherri
 /*
 This is a multi-line comment
 */
@@ -34,6 +35,7 @@ Line 1
 Line 2
 */
 ```
+{: .no-preview }
 
 ### Result
 

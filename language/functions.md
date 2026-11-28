@@ -41,11 +41,12 @@ Keep in mind that if a function is used, the compiler will inject some actions a
 
 You can define arguments for your function that you provide later when referencing it.
 
-```
+```cherri
 function myAction(text message) {
     // ...
 }
 ```
+{: .no-preview }
 
 Read the [types](types) reference for all types you can use for arguments.
 
@@ -57,31 +58,34 @@ Each argument is currently defined and treated as a variable.
 
 Add a `?` before the argument name to mark it as optional, meaning it is not required to be filled in. Otherwise, the compiler will complain if the argument is not filled in when the function is called.
 
-```
+```cherri
 function myAction(text ?message) {
     // ...
 }
 ```
+{: .no-preview }
 
 ### Literal
 
 Add a `!` after the type of the argument name to mark it as requiring a literal value, for parameters that do not accept a variable value.
 
-```
+```cherri
 function myAction(text! message) {
     // ...
 }
 ```
+{: .no-preview }
 
 ### Default Value
 
 You can optionally use an assignment operator to set a default value for the argument. The compiler will warn against using the default value for this argument, as that will make for a smaller shortcut.
 
-```
+```cherri
 function myAction(text message = "Hello, World!") {
     // ...
 }
 ```
+{: .no-preview }
 
 ## Function Behavior
 
@@ -91,23 +95,25 @@ This is not required, but if you would like to return a value from your function
 
 Then, inside the body of your function, use the `output()` action to return a result.
 
-```
+```cherri
 function myFunc() {
   output("Hello!")
 }
 
 @result = myFunc()
 ```
+{: .no-preview }
 
 ### Output Type
 
 You can define an output type for your function so that an error can be thrown if the output is used where that type is not expected.
 
-```
+```cherri
 function sum(number op1, number op2): number {
     // ...
 }
 ```
+{: .no-preview }
 
 ### Output Type Coercion
 

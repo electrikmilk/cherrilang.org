@@ -28,9 +28,10 @@ nav_order: 5
 
 Base 64 decodes input.
 
-```
+```cherri
 base64Decode(variable input): variable
 ```
+{: .no-preview }
 
 ---
 
@@ -38,9 +39,10 @@ base64Decode(variable input): variable
 
 Base 64 encodes input.
 
-```
+```cherri
 base64Encode(variable encodeInput): text
 ```
+{: .no-preview }
 
 ---
 
@@ -48,7 +50,7 @@ base64Encode(variable encodeInput): text
 
 Generate a hash of type using input.
 
-```
+```cherri
 enum hashType {
     'MD5',
     'SHA1',
@@ -58,3 +60,4 @@ enum hashType {
 
 hash(variable input, hashType ?type = "MD5"): text
 ```
+{: .no-preview }

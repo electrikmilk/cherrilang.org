@@ -26,25 +26,28 @@ nav_order: 12
 
 ### Search App Store
 
-```
+```cherri
 searchAppStore(text query)
 ```
+{: .no-preview }
 
 ---
 
 ### Show In iTunes
 
-```
+```cherri
 showIniTunes(variable product)
 ```
+{: .no-preview }
 
 ---
 
 ### Take Screenshot
 
-```
+```cherri
 takeScreenshot(bool ?mainMonitorOnly = false)
 ```
+{: .no-preview }
 
 ## Audio
 
@@ -52,7 +55,7 @@ takeScreenshot(bool ?mainMonitorOnly = false)
 
 Encode audio to a different format and/or speed.
 
-```
+```cherri
 enum audioFormats {
     'M4A',
     'AIFF',
@@ -66,6 +69,7 @@ enum audioSpeeds {
 
 encodeAudio(variable audio, audioFormats ?format = "M4A", audioSpeeds ?speed = "Normal")
 ```
+{: .no-preview }
 
 ---
 
@@ -73,9 +77,10 @@ encodeAudio(variable audio, audioFormats ?format = "M4A", audioSpeeds ?speed = "
 
 Play a sound.
 
-```
+```cherri
 playSound(variable input)
 ```
+{: .no-preview }
 
 ---
 
@@ -83,7 +88,7 @@ playSound(variable input)
 
 Prompt the user to record audio.
 
-```
+```cherri
 enum audioQuality {
     'Normal',
     'Very High',
@@ -96,6 +101,7 @@ enum audioStart {
 
 recordAudio(audioQuality ?quality = "Normal", audioStart ?start = "On Tap")
 ```
+{: .no-preview }
 
 ## Camera
 
@@ -103,7 +109,7 @@ recordAudio(audioQuality ?quality = "Normal", audioStart ?start = "On Tap")
 
 Prompt the user to start recording a video.
 
-```
+```cherri
 enum cameraOrientation {
     'Front',
     'Back',
@@ -122,6 +128,7 @@ enum recordingStart {
 
 takeVideo(cameraOrientation ?camera = "Front", videoQuality ?quality = "High", recordingStart ?recordingStart = "Immediately")
 ```
+{: .no-preview }
 
 ---
 
@@ -129,31 +136,34 @@ takeVideo(cameraOrientation ?camera = "Front", videoQuality ?quality = "High", r
 
 Prompt the user to take one or more photos.
 
-```
+```cherri
 takePhoto(number ?count = 1, bool ?showPreview = true)
 ```
+{: .no-preview }
 
 ## Metadata
 
 ### Set Media Metadata
 
-```
+```cherri
 setMetadata(variable media, variable ?artwork, text ?title, text ?artist, text ?album, text ?genre, text ?year)
 ```
+{: .no-preview }
 
 ---
 
 ### Strip Media Metadata
 
-```
+```cherri
 stripMediaMetadata(variable media)
 ```
+{: .no-preview }
 
 ## Podcasts
 
 ### Get Podcast Detail
 
-```
+```cherri
 enum podcastDetail {
     'Feed URL',
     'Genre',
@@ -168,6 +178,7 @@ enum podcastDetail {
 
 getPodcastDetail(variable podcast, podcastDetail detail)
 ```
+{: .no-preview }
 
 ---
 
@@ -175,25 +186,28 @@ getPodcastDetail(variable podcast, podcastDetail detail)
 
 Get users podcasts.
 
-```
+```cherri
 getPodcasts()
 ```
+{: .no-preview }
 
 ---
 
 ### Play Podcast
 
-```
+```cherri
 playPodcast(variable podcast)
 ```
+{: .no-preview }
 
 ---
 
 ### Search Podcasts
 
-```
+```cherri
 searchPodcasts(text query)
 ```
+{: .no-preview }
 
 ## Shazam
 
@@ -201,7 +215,7 @@ searchPodcasts(text query)
 
 Get a detail about a Shazam result.
 
-```
+```cherri
 enum shazamDetail {
     'Apple Music ID',
     'Artist',
@@ -218,6 +232,7 @@ enum shazamDetail {
 
 getShazamDetail(variable input, shazamDetail detail)
 ```
+{: .no-preview }
 
 ---
 
@@ -225,9 +240,10 @@ getShazamDetail(variable input, shazamDetail detail)
 
 Prompt the user to play music for Shazam to recognize. Returns Shazam result.
 
-```
+```cherri
 startShazam(bool ?show = true, bool ?showError = true)
 ```
+{: .no-preview }
 
 ## Video Editing
 
@@ -235,7 +251,7 @@ startShazam(bool ?show = true, bool ?showError = true)
 
 Encode a video to a different format, size and/or speed.
 
-```
+```cherri
 enum encodeVideoSizes {
     '640×480',
     '960×540',
@@ -255,6 +271,7 @@ enum encodeVideoSpeeds {
 
 encodeVideo(variable video, encodeVideoSizes ?size = "Passthrough", encodeVideoSpeeds ?speed = "Normal", bool ?preserveTransparency = false)
 ```
+{: .no-preview }
 
 ---
 
@@ -262,14 +279,16 @@ encodeVideo(variable video, encodeVideoSizes ?size = "Passthrough", encodeVideoS
 
 Prompts the user to trim the video.
 
-```
+```cherri
 trimVideo(variable video)
 ```
+{: .no-preview }
 
 ## Voice Memos
 
 ### Search Voice Memos
 
-```
+```cherri
 searchVoiceMemos(text search): array
 ```
+{: .no-preview }

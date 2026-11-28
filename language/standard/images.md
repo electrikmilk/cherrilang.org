@@ -30,9 +30,10 @@ nav_order: 8
 
 Add a frame to a GIF.
 
-```
+```cherri
 addToGIF(variable image, variable gif, text ?delay = "0.25", bool ?autoSize = true, text ?width, text ?height)
 ```
+{: .no-preview }
 
 ---
 
@@ -40,31 +41,34 @@ addToGIF(variable image, variable gif, text ?delay = "0.25", bool ?autoSize = tr
 
 Get frames from a GIF.
 
-```
+```cherri
 getImageFrames(variable image)
 ```
+{: .no-preview }
 
 ---
 
 ### Make GIF
 
-```
+```cherri
 makeGIF(variable input, text ?delay = "0.3", number ?loops, text ?width, text ?height)
 ```
+{: .no-preview }
 
 ---
 
 ### Make Video From GIF
 
-```
+```cherri
 makeVideoFromGIF(variable gif, number ?loops = 1)
 ```
+{: .no-preview }
 
 ## Image Editing
 
 ### Combine Images
 
-```
+```cherri
 enum imageCombineMode {
     'Vertically',
     'In a Grid',
@@ -72,6 +76,7 @@ enum imageCombineMode {
 
 combineImages(variable images, imageCombineMode ?mode = "Vertically", number ?spacing = 1)
 ```
+{: .no-preview }
 
 ---
 
@@ -79,7 +84,7 @@ combineImages(variable images, imageCombineMode ?mode = "Vertically", number ?sp
 
 Convert image to another format, compression quality, and/or remove metadata.
 
-```
+```cherri
 enum convertImageFormats {
     'TIFF',
     'GIF',
@@ -91,6 +96,7 @@ enum convertImageFormats {
 
 convertImage(variable image, convertImageFormats format, float ?quality, bool ?preserveMetadata = true)
 ```
+{: .no-preview }
 
 ---
 
@@ -98,15 +104,16 @@ convertImage(variable image, convertImageFormats format, float ?quality, bool ?p
 
 Convert image to a JPEG.
 
-```
+```cherri
 convertToJPEG(variable image, number ?compressionQuality, bool ?preserveMetadata = true)
 ```
+{: .no-preview }
 
 ---
 
 ### Crop Image
 
-```
+```cherri
 enum cropImagePosition {
     'Center',
     'Top Left',
@@ -118,6 +125,7 @@ enum cropImagePosition {
 
 cropImage(variable image, text ?width = "100", text ?height = "100", cropImagePosition ?position = "Center", text ?customPositionX, text ?customPositionY)
 ```
+{: .no-preview }
 
 ---
 
@@ -125,9 +133,10 @@ cropImage(variable image, text ?width = "100", text ?height = "100", cropImagePo
 
 Mask an image with a custom image mask.
 
-```
+```cherri
 customImageMask(variable image, variable customMaskImage)
 ```
+{: .no-preview }
 
 ---
 
@@ -135,7 +144,7 @@ customImageMask(variable image, variable customMaskImage)
 
 Specify custom image overlay configuration.
 
-```
+```cherri
 enum customImageOverlayPosition {
     'Center',
     'Top Left',
@@ -147,20 +156,22 @@ enum customImageOverlayPosition {
 
 customImageOverlay(variable image, variable overlayImage, text ?width, text ?height, text ?rotation = "0", text ?opacity = "100", customImageOverlayPosition ?position = "Center", text ?customPositionX, text ?customPositionY)
 ```
+{: .no-preview }
 
 ---
 
 ### Extract Image Text
 
-```
+```cherri
 extractImageText(variable image): text
 ```
+{: .no-preview }
 
 ---
 
 ### Flip Image
 
-```
+```cherri
 enum flipImageDirection {
     'Horizontal',
     'Vertical',
@@ -168,6 +179,7 @@ enum flipImageDirection {
 
 flipImage(variable image, flipImageDirection direction)
 ```
+{: .no-preview }
 
 ---
 
@@ -175,7 +187,7 @@ flipImage(variable image, flipImageDirection direction)
 
 Get a detail about an image.
 
-```
+```cherri
 enum imageDetail {
     'Album',
     'Width',
@@ -203,6 +215,7 @@ enum imageDetail {
 
 getImageDetail(variable image, imageDetail detail)
 ```
+{: .no-preview }
 
 ---
 
@@ -210,17 +223,19 @@ getImageDetail(variable image, imageDetail detail)
 
 Detect images in input
 
-```
+```cherri
 getImages(variable input): array
 ```
+{: .no-preview }
 
 ---
 
 ### Make Image from Rich Text
 
-```
+```cherri
 makeImageFromRichText(variable pdf, text width, text height)
 ```
+{: .no-preview }
 
 ---
 
@@ -228,7 +243,7 @@ makeImageFromRichText(variable pdf, text width, text height)
 
 Mask an image with another image.
 
-```
+```cherri
 enum maskImageType {
     'Rounded Rectangle',
     'Ellipse',
@@ -237,6 +252,7 @@ enum maskImageType {
 
 maskImage(variable image, maskImageType type, text ?radius)
 ```
+{: .no-preview }
 
 ---
 
@@ -244,41 +260,46 @@ maskImage(variable image, maskImageType type, text ?radius)
 
 Overlay an image on top of another image.
 
-```
+```cherri
 overlayImage(variable image, variable overlayImage)
 ```
+{: .no-preview }
 
 ---
 
 ### Remove Image Background
 
-```
+```cherri
 removeBackground(variable image, bool ?crop = false)
 ```
+{: .no-preview }
 
 ---
 
 ### Resize Image
 
-```
+```cherri
 resizeImage(variable image, text width, text ?height)
 ```
+{: .no-preview }
 
 ---
 
 ### Resize Image By Longest Edge
 
-```
+```cherri
 resizeImageByLongestEdge(variable image, text length)
 ```
+{: .no-preview }
 
 ---
 
 ### Resize Image By Percent
 
-```
+```cherri
 resizeImageByPercent(variable image, text percentage)
 ```
+{: .no-preview }
 
 ---
 
@@ -286,14 +307,16 @@ resizeImageByPercent(variable image, text percentage)
 
 Rotate an image or a video
 
-```
+```cherri
 rotateMedia(variable media, text degrees)
 ```
+{: .no-preview }
 
 ---
 
 ### Strip Image Metadata
 
-```
+```cherri
 stripImageMetadata(variable image)
 ```
+{: .no-preview }

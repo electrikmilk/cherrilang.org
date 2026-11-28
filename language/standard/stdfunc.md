@@ -10,9 +10,10 @@ nav_order: 25
 
 You can use the Cherri Standard Library of [functions](/language/functions) using the following syntax:
 
-```
+```cherri
 #include 'stdfunc'
 ```
+{: .no-preview }
 
 This will give you access to the following functions. Note that functions are only included with your Shortcut if you use them.
 
@@ -22,9 +23,10 @@ This will give you access to the following functions. Note that functions are on
 
 Prompt the user to choose from an array of [vCards](/language/vcards) with a prompt. Returns the chosen vCard item.
 
-```
+```cherri
 chooseFromVCard(array items, text prompt)
 ```
+{: .no-preview }
 
 **Example Usage**
 
@@ -48,9 +50,10 @@ chooseFromVCard(items, "Choose From Items")
 
 Runs the JavaScript code in `script` and returns the output.
 
-```
+```cherri
 runJS(text script)
 ```
+{: .no-preview }
 
 **Basic Usage**
 
@@ -76,7 +79,7 @@ show(jsResult)
 You can also use [`base64File()`](/language/standard/builtin#base64-encode-file) to encode a large JS file into your Shortcut without needing to paste it.
 
 `index.js`
-```
+```javascript
 function output(output) {
     const text = document.createElement('div');
     text.innerText = output;
@@ -87,7 +90,7 @@ output('Hello, World!');
 ```
 
 `js.cherri`
-```
+```cherri
 #include 'stdfunc'
 
 const jsFile = base64File("path/to/index.js")
@@ -97,3 +100,4 @@ const jsCode = base64Decode(jsFile)
 
 show(result)
 ```
+{: .no-preview }

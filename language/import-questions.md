@@ -9,9 +9,10 @@ nav_order: 11
 
 To define import/setup questions, use the following syntax:
 
-```
+```cherri
 #question identifier "Prompt" "Default Value"
 ```
+{: .no-preview }
 
 To assign the question to something, reference the `identifier`. 
 
@@ -35,10 +36,11 @@ alert(name, "Hello")
 
 To store the value of a question in a variable, use the action `text()` to store a question in a **Text** action. This is typically not recommended, as a string value is faster and easier, but questions require an action parameter to be bound to.
 
-```
+```cherri
 #question store "Question" "Default"
 
 alert("Welcome")
 
 const test = text(store)
 ```
+{: .no-preview }

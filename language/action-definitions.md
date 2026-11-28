@@ -18,11 +18,12 @@ nav_order: 15
 
 To define a Shortcut action raw, in the same reusable way as the [standard Shortcut actions](/language/actions) in the compiler, use the following syntax:
 
-```
+```cherri
 action 'com.example.app.action' myCustomAction()
 
 myCustomAction()
 ```
+{: .no-preview }
 
 A raw text `WFWorkflowActionIdentifier` is required between `action` and the identifier of the action.
 
@@ -49,7 +50,7 @@ Future release
 
 Some actions are App Intents, which Shortcuts stores with an `AppIntentDescriptor` parameter. To define one, declare the app and its intents with `app`, then reference an intent with `#App.Intent` after the attributes and before the optional quoted identifier.
 
-```
+```cherri
 app Fantastical 'com.flexibits.fantastical2.iphone' {
     'CreateEventIntent',
     'OpenCalendarIntent'
@@ -59,24 +60,27 @@ action #Fantastical.CreateEventIntent createEvent(text title: 'title')
 
 createEvent("Lunch")
 ```
+{: .no-preview }
 
 An app declaration is the app name, the bundle identifier, then the intent identifiers as raw strings between `{` and `}`, one on each line and separated by commas.
 
 If an action definition has no quoted identifier, the action identifier is the bundle identifier followed by the intent identifier. In the example above, that is `com.flexibits.fantastical2.iphone.CreateEventIntent`. If the action identifier is something else, keep it after the intent:
 
-```
+```cherri
 action #Notes.OpenNoteLinkAction 'shownote' openNote(variable note: 'WFInput')
 ```
+{: .no-preview }
 
 ### Display name
 
 The app name in the descriptor is the declared name. If it needs spaces, add the display name after the declared name with a `:`:
 
-```
+```cherri
 app ImagePlayground:'Image Playground' 'com.apple.GenerativePlaygroundApp' {
     'GenerateImageIntent'
 }
 ```
+{: .no-preview }
 
 ### Declaring more intents
 
@@ -94,22 +98,24 @@ An argument can also use an [enumeration](/language/enums) type to restrict it t
 
 One exception is that it requires the key for the parameter that the argument will be used to create. Add a `:` after the argument name, then a raw string with the parameter key:
 
-```
+```cherri
 action 'com.example.app.action' myCustomAction(variable file: 'WFInput'): bool
 
 @file = selectFile()
 myCustomAction(@file)
 ```
+{: .no-preview }
 
 ## Add Parameters
 
 To add extra parameters in the same way as a [raw action](/language/raw-actions), add a dictionary after the definition and an optional output type.
 
-```
+```cherri
 action 'com.example.app.action' myCustomAction(variable file: 'WFInput'): bool {
     "WFActionParameterName": true
 }
 ```
+{: .no-preview }
 
 ## Example
 

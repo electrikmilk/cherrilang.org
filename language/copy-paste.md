@@ -23,11 +23,12 @@ Cherri has a built-in preprocessing mechanism called "pastables" for copy-pastin
 
 Use a `copy` statement to create a "Pasteable":
 
-```
+```cherri
 copy identifier {
     alert("Hello!")
 }
 ```
+{: .no-preview }
 
 ## Paste
 

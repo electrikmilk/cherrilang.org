@@ -28,9 +28,10 @@ nav_order: 15
 
 Get text from PDF.
 
-```
+```cherri
 getPDFText(variable pdfFile, bool ?richText = false, bool ?combinePages = true, text ?headerText, text ?footerText)
 ```
+{: .no-preview }
 
 ---
 
@@ -38,7 +39,7 @@ getPDFText(variable pdfFile, bool ?richText = false, bool ?combinePages = true, 
 
 Returns an image of the provided PDF.
 
-```
+```cherri
 enum colorSpace {
     'RGB',
     'Gray',
@@ -46,6 +47,7 @@ enum colorSpace {
 
 makeImageFromPDFPage(variable pdf, colorSpace ?colorSpace = "RGB", text ?pageResolution = "300")
 ```
+{: .no-preview }
 
 ---
 
@@ -53,7 +55,7 @@ makeImageFromPDFPage(variable pdf, colorSpace ?colorSpace = "RGB", text ?pageRes
 
 Make a PDF file using the provided input.
 
-```
+```cherri
 enum PDFMergeBehaviors {
     'Append',
     'Shuffle',
@@ -61,6 +63,7 @@ enum PDFMergeBehaviors {
 
 makePDF(variable input, bool ?includeMargin = false, PDFMergeBehaviors ?mergeBehavior = "Append")
 ```
+{: .no-preview }
 
 ---
 
@@ -68,9 +71,10 @@ makePDF(variable input, bool ?includeMargin = false, PDFMergeBehaviors ?mergeBeh
 
 Returns a compressed version of the PDF.
 
-```
+```cherri
 optimizePDF(variable pdfFile)
 ```
+{: .no-preview }
 
 ---
 
@@ -78,6 +82,7 @@ optimizePDF(variable pdfFile)
 
 Splits a PDF into pages.
 
-```
+```cherri
 splitPDF(variable pdf): array
 ```
+{: .no-preview }

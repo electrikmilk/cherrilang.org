@@ -23,9 +23,10 @@ Define personal automation triggers so your Shortcut runs on its own, without ne
 
 ## Syntax
 
-```
+```cherri
 #trigger identifier value
 ```
+{: .no-preview }
 
 | Part | Description |
 |---|---|

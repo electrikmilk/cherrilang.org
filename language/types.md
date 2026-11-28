@@ -219,9 +219,10 @@ Actions have output types. View the [actions](/language/actions) documentation t
 
 A quantity pairs a numeric value with a unit string. Actions that take duration, size, or similar measured arguments use this type.
 
-```
+```cherri
 qty(number value, text unit)
 ```
+{: .no-preview }
 
 ```cherri
 #include 'actions/calendar'
@@ -252,15 +253,17 @@ Prefix an enum type with `#` in an action definition parameter to make it a quan
 
 Some actions use a color type for a value. 
 
-```
+```cherri
 color foreground = color(1.0, 0.0, 0.0, 1.0)
 ```
+{: .no-preview }
 
 Arguments defined as:
 
-```
+```cherri
 color(float red = 0.0, float green 0.0, float blue = 0.0, float alpha = 1.0)
 ```
+{: .no-preview }
 
 ### Empty
 
@@ -282,10 +285,11 @@ However, if, due to the value being optional, it has a default, it will be set t
 
 `nil` can skip an argument that is optional to set an argument after it.
 
-```
+```cherri
 @media = nil
 setMetadata(media, nil, "Title")
 ```
+{: .no-preview }
 
 `nil` is also faster to compile than empty text `""`, array, etc.
 

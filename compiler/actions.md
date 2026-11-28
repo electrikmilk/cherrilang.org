@@ -11,9 +11,10 @@ nav_order: 2
 
 The easiest way to add actions from Shortcuts in Cherri is to define reusable actions using action definitions:
 
-```
+```cherri
 action 'is.workflow.actions.setvariable' setVariable(text name: 'WFVariableName', variable input: 'WFInput')
 ```
+{: .no-preview }
 
 This can also be used with packages to create 3rd party action libraries.
 

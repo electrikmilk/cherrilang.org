@@ -24,9 +24,10 @@ Initialize a variable using the syntax below. Variables work just like they do i
 
 Variables are not required to be assigned a value:
 
-```
+```cherri
 @identifier
 ```
+{: .no-preview }
 
 Identifiers may include any letter, digit, or underscore. This includes any Unicode letter from any language as well.
 
