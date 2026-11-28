@@ -1,6 +1,11 @@
-{% if page.name != "index.md" %} 
+{% if page.layout == "minimal" %}
+<a href="{{ '/' | relative_url }}" class="site-title minimal-home">
+{% include title.html %}
+</a>
+{% endif %}
+{% if page.name != "index.md" %}
 <div>
-<a 
+<a
     href="https://playground.cherrilang.org"
     target="_blank"
     class="btn btn-primary header-button">
