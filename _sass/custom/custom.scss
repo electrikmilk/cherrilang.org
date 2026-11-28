@@ -74,12 +74,13 @@ table {
 }
 
 th, td {
-    border-left: 0;
+    border-left-color: $grey-dk-250;
     border-bottom-color: $grey-dk-250;
 }
 
 thead th {
     background: $grey-dk-250;
+    border-left-color: $grey-dk-200;
     border-bottom-color: $grey-dk-200;
     font-weight: bold;
 }
