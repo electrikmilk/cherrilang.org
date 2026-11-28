@@ -175,20 +175,21 @@ a code, td a, th a {
 }
 
 @keyframes aurora {
-    0% {
-        box-shadow: 0 0 150px #f96e6566;
+    0%, 100% {
+        box-shadow: -2rem 0 150px rgba($red-100, 0.45),
+        2rem 0 150px rgba($cherri-purple-300, 0.45);
     }
     25% {
-        box-shadow: -1rem 1rem 150px #ff3b4a55;
+        box-shadow: -1rem 1.5rem 150px rgba($cherri-red, 0.55),
+        1rem -1.5rem 150px rgba($cherri-purple-dark-mode, 0.6);
     }
     50% {
-        box-shadow: 1rem -1rem 150px #f9a86555;
+        box-shadow: 2rem 0 150px rgba($red-100, 0.45),
+        -2rem 0 150px rgba($cherri-purple-300, 0.45);
     }
     75% {
-        box-shadow: 2rem -1rem 150px #c4322666;
-    }
-    100% {
-        box-shadow: 0 0 150px #f96e6566;
+        box-shadow: 1rem -1.5rem 150px rgba($cherri-red, 0.55),
+        -1rem 1.5rem 150px rgba($cherri-purple-dark-mode, 0.6);
     }
 }
 
