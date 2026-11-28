@@ -62,6 +62,32 @@ a code, td a, th a {
     color: $link-color-on-surface;
 }
 
+.table-wrapper {
+    border-radius: 0.7rem;
+    border: 0.1rem solid;
+    border-color: $grey-dk-100 $grey-dk-200 $grey-dk-250;
+    box-shadow: none;
+}
+
+table {
+    border-spacing: 0;
+}
+
+th, td {
+    border-left: 0;
+    border-bottom-color: $grey-dk-250;
+}
+
+thead th {
+    background: $grey-dk-250;
+    border-bottom-color: $grey-dk-200;
+    font-weight: bold;
+}
+
+tbody tr:hover td, tbody tr:hover th {
+    background: color-mix(in oklch, $red-100 8%, $table-background-color);
+}
+
 .language-cherri {
     overflow: hidden;
 
