@@ -27,32 +27,45 @@ Expressions now work wherever you need a value, including action arguments, cond
 **Expressions wherever you need a value**
 
 ```ruby
-@base = 5
+@price = 20
+@quantity = 3
 
-const total = @base + 3
-const asArgument = number(@base + 1)
+const total = @price * @quantity + 5
 
-if @base + 1 > 5 {
-    show("Greater")
+if @price * @quantity > 50 {
+    alert("Total: {total}", "Big order!")
 }
+
+repeat i for @quantity + 1 {
+    show("Item {i}")
+}
+
+@summary = {"subtotal": @price * @quantity, "shipping": @quantity * 2}
 ```
 
 **Inline action calls**
 
 ```ruby
-@words = list("a", "b", "c")
+#include 'actions/device'
+#include 'actions/math'
+#include 'actions/text'
 
-const nextCount = count(@words) + 1
-@labels = {"label": text("hello")}
+@rolls = [randomNumber(1, 6), randomNumber(1, 6), randomNumber(1, 6)]
+const total = randomNumber(1, 6) + randomNumber(1, 6)
+
+alert(uppercase("You rolled {total}"), getDeviceDetail("Device Name"))
+
+@status = {"battery": getBatteryLevel(), "rounded": round(randomNumber(1, 100) / 10)}
 ```
 
 **Variables inside arrays and dictionaries**
 
 ```ruby
-@name = "item"
+@name = "Cherri"
+const version = 3
 
-@items = [@name, "other"]
-@records = [{"value": @name}]
+@tags = [@name, "Shortcuts", version]
+@release = {"name": @name, "version": version, "tags": @tags}
 ```
 
 [Learn more](/language/expressions){: .btn }
@@ -64,14 +77,14 @@ const nextCount = count(@words) + 1
 `else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs. Requires iOS 27 or later.
 
 ```ruby
-@step = 2
+const roll = randomNumber(1, 6)
 
-if @step == 1 {
-    show("One")
-} else if @step == 2 {
-    show("Two")
+if roll == 6 {
+    alert("You rolled a 6!", "Jackpot")
+} else if roll >= 4 {
+    show("Nice roll: {roll}")
 } else {
-    show("Other")
+    show("Better luck next time: {roll}")
 }
 ```
 
