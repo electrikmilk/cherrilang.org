@@ -6,8 +6,7 @@ nav_order: 1
 ---
 
 <div class="hero">
-    <br/>
-    <img src="/assets/cherri_icon.png" width="128" height="128" alt="Cherri Hero Image"/>
+    <img src="/assets/cherri_icon.png" width="96" height="96" alt="Cherri Hero Image"/>
     <h1>Scale your Shortcut projects and maintain them long-term.</h1>
     <p style="color: #959396"><strong>Cherri</strong> (pronounced cherry) is a <a href="https://apps.apple.com/us/app/shortcuts/id1462947752" ref="noreferrer noopener" target="_blank">Siri Shortcuts</a> programming language that compiles directly to a signed Shortcut you can then run on your Apple devices.</p>
     <span class="fs-6">
@@ -35,8 +34,6 @@ alert("Message: {@message}", "Alert")
 - 🎓 Easy to learn and syntax similar to other languages.
 - 🐞 1-1 translation to Shortcut actions as much as possible to make debugging easier.
 - 🪶 Optimized to create as small as possible Shortcuts and reduces memory usage at runtime.
-
-<br/>
 
 <span class="fs-5">
 [Read Documentation](/language){: .btn }
@@ -73,7 +70,7 @@ Cherri {{ benchmarks.cherri.version }} compiled {% include number_with_commas.ht
 </div>
 </figure>
 
-<sub>Measured on {{ benchmarks.machine.cpu }}, {{ benchmarks.machine.os }}, {{ benchmarks.machine.go }}, on {{ benchmarks.measured_on }}. Cherri {{ benchmarks.cherri.version }} built from `{{ benchmarks.cherri.ref }}` at commit `{{ benchmarks.cherri.commit }}`. Each time is the fastest wall-clock time of the whole cherri process, with signing skipped, out of {{ benchmarks.method.measured_runs }} runs after {{ benchmarks.method.warmup_runs }} warmup runs. The programs mix variables, constants, math, if/else, repeat and for-each loops.</sub>
+Measured on {{ benchmarks.machine.cpu }}, {{ benchmarks.machine.os }}, {{ benchmarks.machine.go }}, on {{ benchmarks.measured_on }}. Cherri {{ benchmarks.cherri.version }} built from `{{ benchmarks.cherri.ref }}` at commit `{{ benchmarks.cherri.commit }}`. Each time is the fastest wall-clock time of the whole cherri process, with signing skipped, out of {{ benchmarks.method.measured_runs }} runs after {{ benchmarks.method.warmup_runs }} warmup runs. The programs mix variables, constants, math, if/else, repeat and for-each loops.
 {: .benchmark-note }
 
 ## Tools

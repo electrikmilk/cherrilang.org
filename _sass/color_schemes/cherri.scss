@@ -80,11 +80,10 @@ p.note::before, blockquote.note::before {
 }
 
 .code-actions {
-    float: right;
-    margin-top: 0.5rem;
-    margin-right: 1rem;
     display: flex;
-    gap: 0 1rem;
+    justify-content: flex-end;
+    gap: 0 0.75rem;
+    padding: 0.75rem 0.75rem 0;
 }
 
 .btn-red {
@@ -104,10 +103,9 @@ p.note::before, blockquote.note::before {
 }
 
 .hero {
-  padding: 3rem;
+  padding: 2rem 1.25rem;
   text-align: center;
   margin: -1rem -1rem 2rem -1rem;
-  white-space: break-spaces;
   border-radius: 0.7rem;
   border: 0.1rem solid;
   border-color: #777 #555 #444;
@@ -167,6 +165,23 @@ p.note::before, blockquote.note::before {
     }
 }
 
+.hero ~ h2 {
+    font-size: 1.5rem !important;
+    margin-top: 2.5rem;
+}
+
+.main-content .box ul {
+    padding-left: 0;
+
+    > li {
+        margin-bottom: 0.5rem;
+    }
+
+    > li::before {
+        content: none;
+    }
+}
+
 .benchmark-chart {
     padding: 1rem;
 
@@ -178,6 +193,8 @@ p.note::before, blockquote.note::before {
 
 .benchmark-note {
     color: #959396;
+    font-size: 0.8125rem;
+    line-height: 1.5;
 }
 
 .benchmark-columns {
@@ -230,7 +247,7 @@ p.note::before, blockquote.note::before {
 
 .benchmark-bar {
     position: relative;
-    width: 100%;
+    width: 70%;
     max-width: 3.5rem;
     min-height: 0.25rem;
     border-radius: 0.3rem 0.3rem 0 0;
@@ -244,12 +261,14 @@ p.note::before, blockquote.note::before {
     transform: translateX(-50%);
     padding-bottom: 0.2rem;
     white-space: nowrap;
+    font-size: 0.8125rem;
     font-weight: bold;
     font-variant-numeric: tabular-nums;
 }
 
 .benchmark-label {
     margin-top: 0.4rem;
+    font-size: 0.875rem;
     font-variant-numeric: tabular-nums;
 }
 
