@@ -370,7 +370,7 @@ runs. The programs mix variables, constants, math, if/else, repeat and for-each 
 <div class="box get-started">
 <h2 id="get-started">Get started</h2>
 <p class="text-grey-dk-000">Try Cherri in your browser, install it to build Shortcuts on your computer, or import a Shortcut you already have.</p>
-<p class="fs-5">
+<p class="fs-5 mb-0">
 <a href="https://playground.cherrilang.org" target="_blank" class="btn btn-primary hero-button">Try Cherri</a>
 <a href="/install" class="btn hero-button">Install</a>
 <a href="/decompilation" class="btn hero-button">Import a Shortcut</a>
