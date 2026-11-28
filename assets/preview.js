@@ -12,9 +12,6 @@ window.onload = () => {
       frameURL += "&header=1";
     }
 
-    const wrapper = document.createElement("div");
-    wrapper.className = "code-example";
-
     const showPreview = document.createElement("button");
     showPreview.classList.add("btn", "btn-primary", "fs-3");
     showPreview.innerHTML = "&#x25B6;";
@@ -40,9 +37,5 @@ window.onload = () => {
     actions.className = "code-actions";
     actions.append(showPreview, tryMe);
     highlight.prepend(actions);
-
-    const parentElement = highlight.parentNode;
-    parentElement.insertBefore(wrapper, highlight);
-    wrapper.append(highlight);
   });
 };
