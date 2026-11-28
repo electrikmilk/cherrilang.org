@@ -377,3 +377,8 @@ a code, td a, th a {
 .label:not(g) {
     font-weight: bold;
 }
+
+div.highlighter-rouge div.highlight,
+figure.highlight pre {
+    border-color: $border-color;
+}

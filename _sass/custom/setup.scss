@@ -21,15 +21,15 @@ $grey-dk-200: lighten($black-cherri, 17%);
 $grey-dk-250: lighten($black-cherri, 10%);
 $grey-dk-300: $black-cherri;
 
-// Callout colors for _config.yml: -000 is the title and border, -300 the background tint
-$cherri-red-000: $red-100;
-$cherri-red-300: $cherri-red;
-// Lightened so the title passes contrast on its tint
-$cherri-purple-000: lighten($cherri-purple-dark-mode, 20%);
-$cherri-purple-300: $cherri-purple;
+// Callout colors for _config.yml: -300 is the title and left border, -000 the outer border
+$cherri-red-300: $red-100;
+$cherri-red-000: $cherri-red;
+// Lightened so the title passes contrast on the page background
+$cherri-purple-300: lighten($cherri-purple-dark-mode, 20%);
+$cherri-purple-000: $cherri-purple;
 // The brand palette has no yellow
-$cherri-yellow-000: adjust-hue($red-100, 45deg);
-$cherri-yellow-300: adjust-hue($cherri-red, 45deg);
+$cherri-yellow-300: adjust-hue($red-100, 45deg);
+$cherri-yellow-000: adjust-hue($cherri-red, 45deg);
 
 $body-line-height: 1.7;
 $body-heading-line-height: 1.2;
