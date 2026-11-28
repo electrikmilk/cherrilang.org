@@ -1,7 +1,7 @@
 ---
 title: Migration Guide
 layout: default
-nav_order: 6
+nav_order: 5
 ---
 
 # Migrating Existing Shortcuts to Cherri
