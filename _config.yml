@@ -31,11 +31,11 @@ aux_links_new_tab: true
 # `links` are external links, which open in a new tab.
 nav_groups:
   - name: Get started
-    pages: [install.md, getting-started.md, migration.md, whats-new.md, faq.md]
+    pages: [install.md, getting-started.md, whats-new.md, faq.md]
   - name: Language
     pages: [language/index.md]
   - name: Guides
-    pages: [decompilation.md, distribution.md]
+    pages: [decompilation.md, migration.md, distribution.md]
   - name: Tools
     links:
       - title: VS Code Extension
