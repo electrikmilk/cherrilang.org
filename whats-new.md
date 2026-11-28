@@ -12,6 +12,7 @@ nav_order: 7
 {: .fs-10 }
 
 Three big upgrades to the language and its tools.
+{: .text-grey-dk-000 }
 
 [Try Cherri 3](https://playground.cherrilang.org){: .btn .btn-primary .hero-button target="_blank" }
 [Install](/install){: .btn .hero-button }
@@ -22,9 +23,9 @@ Three big upgrades to the language and its tools.
 <div class="box" markdown="1">
 ## Inline support
 
-Expressions work almost anywhere, actions can be called inline inside arguments, arrays and dictionaries, and variables can be used inside arrays and dictionaries.
+Expressions now work wherever you need a value, including action arguments, conditions, repeat counts, arrays and dictionaries. Actions can be called inline, and variables can be used inside arrays and dictionaries.
 
-**Expressions almost anywhere**
+**Expressions wherever you need a value**
 
 ```ruby
 @base = 5
@@ -100,7 +101,7 @@ New actions for Clock, Photos, Reminders, Notes and more, plus new automation tr
 
 ## ✨ Inline support
 
-- Expressions work almost anywhere. An expression can start with a variable, a constant or an action call, and compound assignment like `+=` accepts variables, expressions and action calls.
+- Expressions work wherever you need a value. An expression can start with a variable, a constant or an action call, and compound assignment like `+=` accepts variables, expressions and action calls.
 - Actions can be called inline inside arguments, arrays and dictionaries, and Cherri creates the output variable for you.
 - Variables can be used inside arrays and dictionaries.
 

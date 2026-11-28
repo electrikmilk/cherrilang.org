@@ -11,7 +11,7 @@ nav_order: 6
 New in Cherri 3
 {: .label .label-green }
 
-Use expressions, action calls and variables almost anywhere a value is expected.
+Use expressions, action calls and variables wherever you need a value.
 
 ## Table of contents
 {: .no_toc .text-delta }
