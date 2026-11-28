@@ -12,7 +12,7 @@ module Rouge
       tag "cherri"
       filenames "*.cherri"
 
-      KEYWORDS = %w[const if else repeat for in menu item action function copy paste].freeze
+      KEYWORDS = %w[const if else repeat for in menu item action function copy paste enum].freeze
       TYPES = %w[text rawtext number float bool array dictionary variable date qty].freeze
       CONSTANTS = %w[true false ShortcutInput CurrentDate Clipboard Device Ask RepeatItem RepeatIndex].freeze
       DEFINITIONS = %w[
@@ -36,6 +36,8 @@ module Rouge
         mixin :strings
 
         rule %r/##{Regexp.union(PRAGMAS)}\b/, Comment::Preproc, :pragma
+        # App intent references in action definitions, like #Notes.OpenNoteLinkAction
+        rule %r/#[A-Za-z_][\w.]*/, Name
         rule %r/@[A-Za-z_]\w*/, Name::Variable
         rule %r/\d+\.\d+/, Num::Float
         rule %r/\d+/, Num::Integer
@@ -55,7 +57,7 @@ module Rouge
         end
 
         rule %r{[-+*/%]=|[=!<>]=|<>|&&|\|\||\.\.\.|[-+*/%=<>!]}, Operator
-        rule %r/[(){}\[\],.:?]/, Punctuation
+        rule %r/[(){}\[\],.:?&]/, Punctuation
       end
 
       # The rest of a pragma line, where definition words like color and glyph are highlighted.
