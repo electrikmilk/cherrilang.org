@@ -102,6 +102,20 @@ const released = currentDate()
 @release = {"name": @name, "version": version, "date": released, "tags": @tags}
 ```
 
+In a dictionary passed directly to an action, a variable on its own is passed as a variable value instead of text. For example, `formRequest()` sends it as a file in its `body`.
+
+```cherri
+#include 'actions/web'
+
+@photo = ShortcutInput
+const title = "Vacation"
+
+formRequest("https://example.com/upload", "POST", {
+    "file": @photo,
+    "title": "{title}"
+})
+```
+
 ## Variables in raw actions
 
 Use a variable or constant directly as a [raw action](/language/raw-actions) parameter value to pass it as a variable value. An inline reference inside a string, like `"{@message}"`, is still inserted as text.
