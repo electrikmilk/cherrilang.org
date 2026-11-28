@@ -2,7 +2,7 @@
 title: Signing
 layout: default
 parent: Contributing
-nav_order: 6
+nav_order: 7
 ---
 
 # Signing Shortcuts

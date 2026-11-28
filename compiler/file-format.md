@@ -2,7 +2,7 @@
 title: Shortcut File Format
 layout: default
 parent: Contributing
-nav_order: 5
+nav_order: 6
 ---
 
 # Shortcut File Format
