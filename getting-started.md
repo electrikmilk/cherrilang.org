@@ -4,7 +4,7 @@ layout: default
 nav_order: 2
 ---
 
-# Getting Started with Cherri
+# Getting started with Cherri
 {: .no_toc }
 
 This guide will walk you through installing Cherri, writing your first Shortcut, and running it on your Apple device.
@@ -32,31 +32,31 @@ While you can compile Shortcuts on any platform, **macOS is recommended** for th
 
 ## Installation
 
-### Install on your machine (Recommended)
+### Install on your machine (recommended)
 
 Install the [Cherri](https://cherrilang.org/install) binary on your machine to run from a Terminal or IDE.
 
-### Alternative: Try the Web Playground
+### Alternative: try the web playground
 
 If you want to try Cherri without installing anything, visit [playground.cherrilang.org](https://playground.cherrilang.org) to write, compile, and export Shortcuts directly from your browser!
 
 ---
 
-## Editor Setup
+## Editor setup
 
 ### VS Code
 
 Install the [Cherri VSCode Extension](https://marketplace.visualstudio.com/items?itemName=electrikmilk.cherri-vscode-extension) for syntax highlighting, file icons, and snippets. Search "Cherri" in the Extensions panel (Cmd+Shift+X / Ctrl+Shift+X).
 
-### macOS App
+### macOS app
 
 Build the [Cherri macOS app](https://github.com/electrikmilk/cherri-macos-app) for a native GUI with a built-in editor, one-click compilation, and project management.
 
 ---
 
-## Your First Shortcut
+## Your first Shortcut
 
-### Step 1: Create a Cherri File
+### Step 1: Create a Cherri file
 
 Create a new file called `hello.cherri`:
 
@@ -92,7 +92,7 @@ On macOS, Shortcuts are signed automatically. On Linux or Windows, Shortcuts are
 [HubSign](https://routinehub.co/membership) service, which requires a RoutineHub API key: add
 `--routinehub-api-key=KEY`. To use a custom server instead, add `--signing-server=URL`.
 
-### Step 3: Transfer to Your Device
+### Step 3: Transfer to your device
 
 **macOS:** Run with `--open` to import directly into Shortcuts, or double-click `hello.shortcut` in Finder.
 
@@ -100,7 +100,7 @@ On macOS, Shortcuts are signed automatically. On Linux or Windows, Shortcuts are
 
 ---
 
-## Adding Variables and Logic
+## Adding variables and logic
 
 ```cherri
 #define glyph personSpeech
@@ -119,11 +119,11 @@ if @name {
 show("{@greeting}")
 ```
 
-Compile and transfer to your device — it will ask for your name and greet you personally.
+Compile and transfer to your device - it will ask for your name and greet you personally.
 
 ---
 
-## Using Standard Actions
+## Using standard actions
 
 ```cherri
 #include 'actions/device'
@@ -141,7 +141,7 @@ show("Device: {deviceName}\nModel: {model}\nOS: {osVersion}\nBattery: {battery}%
 
 ---
 
-## Working with Functions
+## Working with functions
 
 ```cherri
 #define glyph calculator
@@ -163,13 +163,13 @@ const product = multiply(4, 7)
 show("5 + 3 = {sum}\n4 × 7 = {product}")
 ```
 
-Functions run in an isolated Shortcut instance via `runSelf()` — see [Isolated Scope](/language/functions#isolated-scope) for what this means for variable access.
+Functions run in an isolated Shortcut instance via `runSelf()` - see [Isolated Scope](/language/functions#isolated-scope) for what this means for variable access.
 
 ---
 
-## Debugging Tips
+## Debugging tips
 
-### Use Debug Mode
+### Use debug mode
 
 ```bash
 cherri hello.cherri --debug
@@ -177,21 +177,21 @@ cherri hello.cherri --debug
 
 Prints stack traces, verbose compilation info, and outputs a `.plist` file for inspection.
 
-### Add Show Actions
+### Add show actions
 
 ```cherri
 @number = 42
 show("Debug: number = {@number}")
 ```
 
-### Check Variable Types
+### Check variable types
 
 ```cherri
 @myVar: text
 @myVar += "test"
 ```
 
-### Use Nothing Actions
+### Use nothing actions
 
 If an action produces output that nothing else consumes, add `nothing()` to prevent Shortcuts from implicitly passing the result forward as input:
 
@@ -203,7 +203,7 @@ nothing()  // discard unused output
 
 ---
 
-## Common First-Time Issues
+## Common first-time issues
 
 ### "Command not found: cherri"
 
@@ -235,7 +235,7 @@ Declare types explicitly:
 
 ---
 
-## Next Steps
+## Next steps
 
 - [Variables, Constants & Globals](/language/variables-constants-globals)
 - [Control Flow](/language/control-flow)
@@ -244,5 +244,5 @@ Declare types explicitly:
 - [Standard Library](/language/standard/stdfunc)
 - [Action Definitions](/language/action-definitions)
 - [Best Practices](/language/best-practices)
-- [Migration Guide](/migration) — convert existing Shortcuts to Cherri
+- [Migration Guide](/migration) - convert existing Shortcuts to Cherri
 - [FAQ](/faq) · [GitHub Issues](https://github.com/electrikmilk/cherri/issues) · [Playground](https://playground.cherrilang.org)
