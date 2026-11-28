@@ -125,7 +125,7 @@ formRequest(text url, HTTPMethod ?method, dictionary! ?body, dictionary! ?header
 #### File fields
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 A `body` value that is a variable or constant on its own is sent as a file instead of text. This works the same way as [variable values in raw actions](/language/raw-actions#variable-values).
 

@@ -52,7 +52,7 @@ The Shortcut will still decompile, but you may see comments in the code or warni
 ## Signed Imports
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 Signed Shortcut files can be imported directly. Cherri detects a signed file and extracts the Shortcut from it, so there is no need to unsign it first.
 

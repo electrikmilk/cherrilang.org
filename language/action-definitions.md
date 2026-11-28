@@ -46,7 +46,7 @@ Attributes may be added in the following order after `action`:
 ## App intents
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 Some actions are App Intents, which Shortcuts stores with an `AppIntentDescriptor` parameter. To define one, declare the app and its intents with `app`, then reference an intent with `#App.Intent` after the attributes and before the optional quoted identifier.
 

@@ -94,7 +94,7 @@ Only two operands will compile to a **Math** action:
 #### Action calls
 
 New in Cherri 3
-{: .label .label-green }
+{: .label .label-cherri-3 }
 
 Expressions can contain action calls. See [Operators](/language/operators#action-calls) for expressions used inside other statements.
 
