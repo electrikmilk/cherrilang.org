@@ -398,6 +398,70 @@ addQuickReminder()
 
 ---
 
+### Delete Reminders Groups
+
+Future release
+{: .label .label-purple }
+
+Delete groups of reminders lists. Delete sublists also deletes the lists inside the groups.
+
+```cherri
+deleteRemindersGroups(variable groups, bool ?deleteSublists)
+```
+{: .no-preview }
+
+**Requires version 27 or later.**
+
+---
+
+### Delete Reminders Sections
+
+Future release
+{: .label .label-purple }
+
+Delete sections of a reminders list. Delete reminders also deletes the reminders inside the sections.
+
+```cherri
+deleteRemindersSections(variable sections, bool ?deleteReminders)
+```
+{: .no-preview }
+
+**Requires version 27 or later.**
+
+---
+
+### Make Reminders Group
+
+Future release
+{: .label .label-purple }
+
+Make a group of reminders lists named `name`, optionally containing `lists`.
+
+```cherri
+makeRemindersGroup(text name, variable ?lists)
+```
+{: .no-preview }
+
+**Requires version 27 or later.**
+
+---
+
+### Make Reminders Section
+
+Future release
+{: .label .label-purple }
+
+Make a section named `name`, optionally in `list`.
+
+```cherri
+makeRemindersSection(text name, variable ?list)
+```
+{: .no-preview }
+
+**Requires version 27 or later.**
+
+---
+
 ### Open Reminders List
 
 ```cherri

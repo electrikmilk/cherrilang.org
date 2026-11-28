@@ -70,6 +70,45 @@ getLocationDetail(variable location, locationDetail detail)
 
 ---
 
+### Get Travel Time
+
+Future release
+{: .label .label-purple }
+
+Get the travel time to `destination` using `mode`, starting at `start` or the current location. Avoiding tolls and highways are new in version 27.
+
+```cherri
+enum travelMode {
+    'Driving',
+    'Walking',
+    'Transit',
+    'Biking',
+}
+
+getTravelTime(travelMode mode, variable destination, variable ?start, bool ?avoidTolls = false, bool ?avoidHighways = false): number
+```
+{: .no-preview }
+
+---
+
+### Home Location
+
+Future release
+{: .label .label-purple }
+
+Get the home location of whoever runs the shortcut.
+
+```cherri
+homeLocation()
+```
+{: .no-preview }
+
+**Only supported on iOS/iPadOS.**
+
+**Requires version 27 or later.**
+
+---
+
 ### Location
 
 Create a location value.
@@ -218,3 +257,21 @@ Remove a location from the Weather app.
 removeWeatherLocation(variable location)
 ```
 {: .no-preview }
+
+---
+
+### Work Location
+
+Future release
+{: .label .label-purple }
+
+Get the work location of whoever runs the shortcut.
+
+```cherri
+workLocation()
+```
+{: .no-preview }
+
+**Only supported on iOS/iPadOS.**
+
+**Requires version 27 or later.**

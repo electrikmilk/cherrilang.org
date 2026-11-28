@@ -70,6 +70,22 @@ getOrientation(): text
 
 ---
 
+### Get Selected Text
+
+Future release
+{: .label .label-purple }
+
+Get the text currently selected.
+
+```cherri
+getSelectedText(): text
+```
+{: .no-preview }
+
+**Requires version 27 or later.**
+
+---
+
 ### Lock Screen
 
 Lock the device screen.
@@ -144,6 +160,54 @@ Open the control center on the device.
 
 ```cherri
 showControlCenter()
+```
+{: .no-preview }
+
+---
+
+### Set Alarm Volume
+
+Future release
+{: .label .label-purple }
+
+Set the volume of alarms and timers.
+
+```cherri
+setAlarmVolume(float volume)
+```
+{: .no-preview }
+
+**Only supported on iOS/iPadOS.**
+
+**Requires version 27 or later.**
+
+---
+
+### Set Alert Volume
+
+Future release
+{: .label .label-purple }
+
+Set the volume of alerts and system sounds.
+
+```cherri
+setAlertVolume(float volume)
+```
+{: .no-preview }
+
+**Only supported on iOS/iPadOS.**
+
+**Requires version 27 or later.**
+
+---
+
+### Set Ringtone Volume
+
+Future release
+{: .label .label-purple }
+
+```cherri
+setRingtoneVolume(float volume)
 ```
 {: .no-preview }
 

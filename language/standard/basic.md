@@ -332,6 +332,22 @@ setName(variable item, text name, bool ?includeFileExtension = false)
 
 ## Lists
 
+### Add List Item
+
+Future release
+{: .label .label-purple }
+
+Add `item` to the end of `list`.
+
+```cherri
+addListItem(variable list, text item)
+```
+{: .no-preview }
+
+**Requires version 27 or later.**
+
+---
+
 ### Choose from List
 
 Prompts the user to choose from a list.
@@ -398,6 +414,22 @@ getRandomItem(variable list): variable
 
 ---
 
+### Insert List Item
+
+Future release
+{: .label .label-purple }
+
+Add `item` to `list` at `index`. Keep in mind Shortcuts starts counting indexes at 1.
+
+```cherri
+insertListItem(variable list, text item, number index)
+```
+{: .no-preview }
+
+**Requires version 27 or later.**
+
+---
+
 ### List
 
 Create an immutable array of text.
@@ -406,6 +438,22 @@ Create an immutable array of text.
 list(text ...listItem)
 ```
 {: .no-preview }
+
+---
+
+### Prepend List Item
+
+Future release
+{: .label .label-purple }
+
+Add `item` to the beginning of `list`.
+
+```cherri
+prependListItem(variable list, text item)
+```
+{: .no-preview }
+
+**Requires version 27 or later.**
 
 ## Numbers
 
