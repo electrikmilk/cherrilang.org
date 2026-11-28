@@ -360,7 +360,7 @@ runs. The programs mix variables, constants, math, if/else, repeat and for-each 
 </div>
 <div class="box tool-card">
 <h3 id="macos-app">macOS app</h3>
-<p>Write, build and run Cherri on your Mac, with action search and Shortcut import.</p>
+<p>Write, build and run Cherri on your Mac, with action search, preview and Shortcut import.</p>
 <a href="https://github.com/electrikmilk/cherri-macos-app/releases/latest" target="_blank" class="btn btn-primary">Download for macOS</a>
 </div>
 <div class="box tool-card">
