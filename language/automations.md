@@ -137,3 +137,71 @@ Fires when the device starts or stops charging. `value` is one of:
 
 alert("Started charging")
 ```
+
+### Keyboard
+
+Future release
+{: .label .label-purple }
+
+Fires when a keyboard connects or disconnects. `value` is one of:
+
+- `connect`
+- `disconnect`
+- `both`
+
+```cherri
+#trigger keyboard connect
+
+alert("Keyboard connected")
+```
+
+### CarPlay
+
+Future release
+{: .label .label-purple }
+
+Fires when CarPlay connects or disconnects. `value` is one of:
+
+- `connect`
+- `disconnect`
+- `both`
+
+```cherri
+#trigger carplay connect
+
+alert("CarPlay connected")
+```
+
+### Airplane mode
+
+Future release
+{: .label .label-purple }
+
+Fires when Airplane Mode is turned on or off. `value` is one of:
+
+- `on`
+- `off`
+- `both`
+
+```cherri
+#trigger airplaneMode on
+
+alert("Airplane Mode turned on")
+```
+
+### Low power mode
+
+Future release
+{: .label .label-purple }
+
+Fires when Low Power Mode is turned on or off. `value` is one of:
+
+- `on`
+- `off`
+- `both`
+
+```cherri
+#trigger lowPowerMode on
+
+alert("Low Power Mode turned on")
+```
