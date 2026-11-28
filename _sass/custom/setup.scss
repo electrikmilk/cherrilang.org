@@ -10,8 +10,8 @@ $lightest-green: lighten($light-green, 20%);
 $cherri-purple: #8E3B8F;
 $cherri-purple-dark-mode: #A24CA3;
 $black-cherri: #27262B;
-// Boxes and code blocks; lightening more than 4% would push links and @variables below 4.5:1 contrast
-$black-cherri-surface: lighten($black-cherri, 2%);
+// Boxes and code blocks; darker than the page so they stand apart without lowering text contrast
+$black-cherri-surface: darken($black-cherri, 3%);
 
 $red-100: #F96E65;
 
