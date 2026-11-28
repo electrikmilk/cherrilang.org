@@ -260,3 +260,7 @@ a code, td a, th a {
         }
     }
 }
+
+.label:not(g) {
+    font-weight: bold;
+}
