@@ -20,6 +20,7 @@ nav_order: 1
     <p class="text-grey-dk-000"><strong>Cherri</strong> (pronounced cherry) is a <a href="https://apps.apple.com/us/app/shortcuts/id1462947752" rel="noreferrer noopener" target="_blank">Siri Shortcuts</a> programming language that compiles directly to a signed Shortcut you can then run on your Apple devices.</p>
     <span class="fs-6">
     <a href="https://playground.cherrilang.org" target="_blank" class="btn btn-primary hero-button">Try Cherri</a>
+    <a href="/install" class="btn hero-button">Install</a>
     </span>
 </div>
 
@@ -67,11 +68,6 @@ alert("Message: {@message}", "Alert")
 <p>Optimized to create as small as possible Shortcuts and reduce memory usage at runtime.</p>
 </div>
 </div>
-
-<span class="fs-5">
-[Read Documentation](/language){: .btn }
-[Install](/install){: .btn .btn-primary }
-</span>
 
 {% assign benchmarks = site.data.benchmarks %}
 {% assign headline_size = benchmarks.sizes | where: "actions", benchmarks.headline.actions | first %}
@@ -129,6 +125,8 @@ programs mix variables, constants, math, if/else, repeat and for-each loops.
 ## How does it work?
 
 Cherri is designed to be easy to learn and use, and is likely similar to a language that you are already familiar with.
+
+[Read Documentation](/language){: .btn }
 
 ### 🪄 Magic variables are constants
 
