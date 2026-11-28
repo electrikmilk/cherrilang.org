@@ -22,7 +22,7 @@ Three big upgrades to the language and its tools.
 
 ## Inline support
 
-Expressions now work wherever you need a value, including action arguments, conditions, repeat counts, arrays and dictionaries. Actions can be called inline, and variables can be used inside arrays and dictionaries.
+Expressions now work wherever you need a value, including action arguments, conditions, repeat counts, arrays and dictionaries. Actions can be called inline, and variables can be used inside arrays, dictionaries and raw actions.
 
 **Expressions wherever you need a value**
 
@@ -66,6 +66,17 @@ const version = 3
 
 @tags = [@name, "Shortcuts", version]
 @release = {"name": @name, "version": version, "tags": @tags}
+```
+
+**Variables in raw actions**
+
+```cherri
+@message = "Hello, world!"
+
+rawAction("is.workflow.actions.notification", {
+    "WFNotificationActionTitle": @message,
+    "WFNotificationActionBody": "Sent from Cherri"
+})
 ```
 
 [Learn more](/language/expressions){: .btn }
