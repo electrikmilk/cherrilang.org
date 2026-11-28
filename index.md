@@ -54,6 +54,14 @@ Cherri {{ benchmarks.cherri.version }} compiled {% include number_with_commas.ht
 <figure class="box benchmark-chart">
 <figcaption>Fastest compile time by number of actions</figcaption>
 <div class="benchmark-columns">
+<div class="benchmark-axis" aria-hidden="true">
+<div class="benchmark-axis-scale">
+{%- for step in (1..4) %}
+{%- assign axis_ms = slowest_ms | times: step | divided_by: 4.0 %}
+<span class="benchmark-axis-label" style="bottom: {{ step | times: 25 }}%">{% include benchmark_time.html ms=axis_ms %}</span>
+{%- endfor %}
+</div>
+</div>
 {%- for size in benchmarks.sizes %}
 <div class="benchmark-column">
 <div class="benchmark-plot">

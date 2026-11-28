@@ -183,7 +183,29 @@ p.note::before, blockquote.note::before {
 .benchmark-columns {
     display: grid;
     grid-auto-flow: column;
+    grid-template-columns: max-content;
     grid-auto-columns: 1fr;
+}
+
+.benchmark-axis {
+    height: 12rem;
+    padding: 1.75rem 0.5rem 0 0;
+}
+
+.benchmark-axis-scale {
+    position: relative;
+    height: 100%;
+    min-width: 2.5rem;
+}
+
+.benchmark-axis-label {
+    position: absolute;
+    right: 0;
+    transform: translateY(50%);
+    color: #959396;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .benchmark-column {
