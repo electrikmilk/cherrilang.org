@@ -19,10 +19,72 @@ Three big upgrades to the language and its tools.
 </div>
 </div>
 
-<div class="feature-cards" markdown="1">
-- **Inline support** Expressions work almost anywhere, actions can be called inline inside arguments, arrays and dictionaries, and variables can be used inside arrays and dictionaries.
-- **More actions and automation triggers** New actions for Clock, Photos, Reminders, Notes and more, plus new automation triggers like keyboard, CarPlay, Airplane Mode and Low Power Mode.
-- **Native else if** `else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs. Requires iOS 27 or later.
+<div class="box" markdown="1">
+## Inline support
+
+Expressions work almost anywhere, actions can be called inline inside arguments, arrays and dictionaries, and variables can be used inside arrays and dictionaries.
+
+**Expressions almost anywhere**
+
+```ruby
+@base = 5
+
+const total = @base + 3
+const asArgument = number(@base + 1)
+
+if @base + 1 > 5 {
+    show("Greater")
+}
+```
+
+**Inline action calls**
+
+```ruby
+@words = list("a", "b", "c")
+
+const nextCount = count(@words) + 1
+@labels = {"label": text("hello")}
+```
+
+**Variables inside arrays and dictionaries**
+
+```ruby
+@name = "item"
+
+@items = [@name, "other"]
+@records = [{"value": @name}]
+```
+
+[Learn more](/language/expressions){: .btn }
+</div>
+
+<div class="box" markdown="1">
+## Native else if
+
+`else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs. Requires iOS 27 or later.
+
+```ruby
+@step = 2
+
+if @step == 1 {
+    show("One")
+} else if @step == 2 {
+    show("Two")
+} else {
+    show("Other")
+}
+```
+
+[Learn more](/language/control-flow#else-if){: .btn }
+</div>
+
+<div class="box" markdown="1">
+## More actions and automation triggers
+
+New actions for Clock, Photos, Reminders, Notes and more, plus new automation triggers like keyboard, CarPlay, Airplane Mode and Low Power Mode.
+
+[Learn more about actions](/language/actions){: .btn }
+[Learn more about automations](/language/automations){: .btn }
 </div>
 
 ## Also in Cherri 3
