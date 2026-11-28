@@ -12,9 +12,6 @@ nav_order: 7
 {: .fs-10 }
 
 Three big upgrades to the language and its tools.
-
-[Releases on GitHub](https://github.com/electrikmilk/cherri/releases){: .btn .btn-primary .hero-button }
-{: .fs-5 }
 </div>
 </div>
 
@@ -29,6 +26,9 @@ Three big upgrades to the language and its tools.
 - **Import signed Shortcuts** - Import a signed Shortcut file straight into Cherri.
 - **Better includes** - Include paths resolve relative to the file that includes them, and includes are faster.
 - **Package fixes and improvements** - Installing a package also installs its dependencies, and a package's files and includes stay inside its own folder.
+
+[View full release notes](https://github.com/electrikmilk/cherri/releases){: .btn .btn-primary .hero-button }
+{: .text-center .fs-5 }
 
 ---
 
