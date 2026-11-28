@@ -276,12 +276,6 @@ toggleWifi()
 
 ```
 setMultitaskingMode(bool ?automaticallyShowAndHideDock = true)
-```### Get Multitasking Mode
-
-Get the current multitasking mode.
-
-```
-getMultitaskingMode(): text
 ```
 
 ---
