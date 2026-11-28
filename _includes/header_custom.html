@@ -3,7 +3,7 @@
 {% include title.html %}
 </a>
 {% endif %}
-{% if page.name != "index.md" %}
+{% unless page.name == "index.md" or page.name == "whats-new.md" %}
 <div>
 <a
     href="https://playground.cherrilang.org"
@@ -12,4 +12,4 @@
     Try Cherri
 </a>
 </div>
-{% endif %}
+{% endunless %}
