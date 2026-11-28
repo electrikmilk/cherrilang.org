@@ -4,7 +4,7 @@ theme: just-the-docs
 logo: "/assets/cherri_logo.png"
 favicon_ico: "/assets/cherri_icon.png"
 color_scheme: cherri
-callouts_level: loud
+callouts_level: quiet
 callouts:
   warning:
     title: Warning
