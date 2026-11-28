@@ -17,41 +17,35 @@
     "statistic": "median wall-clock time of the whole cherri process with signing skipped"
   },
   "headline": {
-    "text": "5,800 actions in 115 ms",
-    "actions": 5800,
-    "median_ms": 114.6,
-    "actions_per_second": 50617
+    "text": "725 actions in 18 ms",
+    "actions": 725,
+    "median_ms": 18.4,
+    "actions_per_second": 39346
   },
   "sizes": [
     {
       "actions": 29,
-      "median_ms": 12.8,
-      "min_ms": 12.6,
-      "actions_per_second": 2272
+      "median_ms": 13.1,
+      "min_ms": 12.0,
+      "actions_per_second": 2208
+    },
+    {
+      "actions": 145,
+      "median_ms": 13.9,
+      "min_ms": 13.2,
+      "actions_per_second": 10408
     },
     {
       "actions": 290,
-      "median_ms": 15.2,
-      "min_ms": 14.5,
-      "actions_per_second": 19116
+      "median_ms": 15.6,
+      "min_ms": 14.4,
+      "actions_per_second": 18622
     },
     {
-      "actions": 1450,
-      "median_ms": 30.9,
-      "min_ms": 27.7,
-      "actions_per_second": 46922
-    },
-    {
-      "actions": 5800,
-      "median_ms": 114.6,
-      "min_ms": 107.5,
-      "actions_per_second": 50617
-    },
-    {
-      "actions": 23200,
-      "median_ms": 1119.7,
-      "min_ms": 1108.3,
-      "actions_per_second": 20720
+      "actions": 725,
+      "median_ms": 18.4,
+      "min_ms": 18.0,
+      "actions_per_second": 39346
     }
   ]
 }

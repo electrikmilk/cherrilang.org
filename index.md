@@ -46,7 +46,7 @@ alert("Message: {@message}", "Alert")
 {% assign slowest_ms = benchmarks.sizes | map: "min_ms" | sort | last %}
 ## How fast is it?
 
-Cherri {{ benchmarks.cherri.version }} compiled {% include number_with_commas.html number=headline_size.actions %} actions in {% include benchmark_time.html ms=headline_size.min_ms %}, about {{ headline_size.actions | times: 1.0 | divided_by: headline_size.min_ms | round }}k actions per second.
+Cherri {{ benchmarks.cherri.version }} compiles {% include number_with_commas.html number=headline_size.actions %} actions in {% include benchmark_time.html ms=headline_size.min_ms %}, about {{ headline_size.actions | times: 1.0 | divided_by: headline_size.min_ms | round }}k actions per second.
 
 <figure class="box benchmark-chart">
 <figcaption>Fastest compile time by number of actions</figcaption>
