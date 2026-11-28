@@ -69,6 +69,11 @@ a code, td a, th a {
 .language-cherri {
     overflow: hidden;
 
+    // The theme's copy button sits under .code-actions; Edit already opens the code in the playground
+    > button {
+        display: none;
+    }
+
     iframe {
         height: 300px;
         width: 100%;
