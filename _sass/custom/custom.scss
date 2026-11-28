@@ -40,6 +40,17 @@ h1, h2, h3 {
     padding-bottom: 0;
 }
 
+// The syntax theme's comment color and $link-color fail contrast on $code-background-color
+.highlight {
+    .c, .cm, .cp, .c1, .cs {
+        color: lighten(#63677e, 25%);
+    }
+}
+
+a code {
+    color: lighten($link-color, 8%);
+}
+
 .language-ruby, .language-javascript {
     overflow: hidden;
 
@@ -156,6 +167,10 @@ h1, h2, h3 {
     color: $grey-dk-000;
     font-size: 0.8125rem;
     line-height: 1.5;
+
+    code {
+        color: $body-text-color;
+    }
 }
 
 .benchmark-rows {
