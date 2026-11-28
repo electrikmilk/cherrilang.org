@@ -268,7 +268,10 @@ a code, td a, th a {
         }
     }
 }
-.nav-list .nav-list-item .nav-list-link.active {
+
+// Repeats .nav-list-item to outrank the theme's $nav-child-link-color rule on nested items
+.nav-list .nav-list-item .nav-list-link.active,
+.nav-list-item .nav-list .nav-list-item .nav-list-link.active {
     color: $white;
 }
 
