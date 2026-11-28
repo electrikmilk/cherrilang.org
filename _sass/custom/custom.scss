@@ -88,11 +88,15 @@ a code, td a, th a {
     display: flex;
     gap: 0 0.75rem;
 
+    .code-copy {
+        display: flex;
+        align-items: center;
+    }
+
     .copy-icon {
         width: 1.2em;
         height: 1.2em;
         fill: currentColor;
-        vertical-align: middle;
     }
 }
 
