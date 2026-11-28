@@ -37,6 +37,12 @@ Three big upgrades to the language and its tools.
 - **More actions and automation triggers** - New actions for Clock, Photos, Reminders, Notes and more, plus new automation triggers like keyboard, CarPlay, Airplane Mode and Low Power Mode.
 - **Native else if** - `else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs.
 
+### Also in Cherri 3
+
+- **Import signed Shortcuts** - Import a signed Shortcut file straight into Cherri.
+- **Better includes** - Include paths resolve relative to the file that includes them, and includes are faster.
+- **Package fixes and improvements** - Installing a package also installs its dependencies, and a package's files and includes stay inside its own folder.
+
 [What's new](/whats-new){: .btn .btn-primary .hero-button }
 {: .text-center .fs-5 }
 </div>
