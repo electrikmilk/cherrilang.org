@@ -32,6 +32,27 @@ languages.
 
 The first operand of the if statement must be a variable. The second can optionally be a variable.
 
+### Else if
+
+Future release
+{: .label .label-purple }
+
+Chain conditions with `else if`, which compiles to the Otherwise If conditional in Shortcuts.
+
+```cherri
+@intVar = 5
+if @intVar > 6 {
+    alert("Greater than 6")
+} else if @intVar > 3 {
+    alert("Greater than 3")
+} else {
+    alert("3 or less")
+}
+```
+
+{: .important }
+`else if` requires version 27 or later. Using it with a lower minimum version is an error.
+
 ### Conditional Operators
 
 - `==` Is
