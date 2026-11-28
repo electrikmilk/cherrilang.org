@@ -22,13 +22,13 @@ Cherri supports arithmetic and assignment operators on numeric values and variab
 
 Arithmetic expressions operate on numbers and produce a result that can be stored in a constant or variable.
 
-| Operator | Description |
-|---|---|
-| `+` | Addition |
-| `-` | Subtraction |
-| `*` | Multiplication |
-| `/` | Division |
-| `%` | Modulus (remainder) |
+| Operator | Description         |
+|----------|---------------------|
+| +        | Addition            |
+| -        | Subtraction         |
+| *        | Multiplication      |
+| /        | Division            |
+| %        | Modulus (remainder) |
 
 ```cherri
 const sum = 10 + 5
@@ -67,7 +67,8 @@ const grouped = (@a + 5) * 2
 const groupedAfterOperator = 2 * (@a + 5)
 ```
 
-Expressions can be used wherever a value is expected, including action arguments, array and dictionary items, and repeat counts.
+Expressions can be used wherever a value is expected, including action arguments, array and dictionary items, and repeat
+counts.
 
 ```cherri
 @a = 10
@@ -78,7 +79,9 @@ repeat i for 3 + 1 {
 }
 ```
 
-An expression used inside another statement is added as its own action just before that statement, and the statement uses that action's output. One operation between two operands uses a **Math** action. Anything longer uses a **Calculate Expression** action.
+An expression used inside another statement is added as its own action just before that statement, and the statement
+uses that action's output. One operation between two operands uses a **Math** action. Anything longer uses a **Calculate
+Expression** action.
 
 Expressions also work as conditional values:
 
@@ -105,13 +108,13 @@ const nextCount = count(@items) + 1
 
 Assignment operators modify a variable in place.
 
-| Operator | Description |
-|---|---|
-| `=` | Set value |
-| `+=` | Add to |
-| `-=` | Subtract from |
-| `*=` | Multiply by |
-| `/=` | Divide by |
+| Operator | Description   |
+|----------|---------------|
+| `=`      | Set value     |
+| `+=`     | Add to        |
+| `-=`     | Subtract from |
+| `*=`     | Multiply by   |
+| `/=`     | Divide by     |
 
 ```cherri
 @n = 10
@@ -150,4 +153,5 @@ When used on an array variable, `+=` appends an item rather than performing nume
 
 ## Conditional and logical operators
 
-Conditional operators (`==`, `!=`, `contains`, `>`, etc.) and logical operators (`&&`, `||`) are used in `if` statements and are covered in [Control Flow](/language/control-flow).
+Conditional operators (`==`, `!=`, `contains`, `>`, etc.) and logical operators (`&&`, `||`) are used in `if` statements
+and are covered in [Control Flow](/language/control-flow).
