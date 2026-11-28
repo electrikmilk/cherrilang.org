@@ -406,6 +406,31 @@ thead th {
     font-variant-numeric: tabular-nums;
 }
 
+// clip-path instead of scale so the reveal doesn't squash the label or the rounded ends
+@keyframes benchmark-bar-grow {
+    from {
+        clip-path: inset(0 100% 0 0 round 0.3rem);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0 round 0.3rem);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .benchmark-plot {
+            view-timeline: --benchmark-plot;
+        }
+
+        .benchmark-bar {
+            animation: benchmark-bar-grow auto ease-out backwards;
+            animation-timeline: --benchmark-plot;
+            animation-range: entry 25% entry 100%;
+        }
+    }
+}
+
 .heading-icon {
     width: 1.1em;
     height: 1.1em;
