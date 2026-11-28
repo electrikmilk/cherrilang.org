@@ -71,9 +71,14 @@ alert("Message: {@message}", "Alert")
 
 {% assign benchmarks = site.data.benchmarks %}
 {% assign headline_size = benchmarks.sizes | where: "actions", benchmarks.headline.actions | first %}
-{% assign slowest_ms = benchmarks.sizes | map: "min_ms" | sort | last %}
-{% assign most_actions = benchmarks.sizes | map: "actions" | sort | last %}
-{% capture widest_actions_label %}{% include number_with_commas.html number=most_actions %} actions{% endcapture %}
+{% assign slowest_ms = benchmarks.sizes | map: "min_ms" | sort | last | times: 1.0 %}
+{% assign tick_steps_ms = "1,2,5,10,20,50,100,200,500,1000,2000,5000,10000" | split: "," %}
+{% for tick_step_text in tick_steps_ms %}
+{% assign tick_step_ms = tick_step_text | plus: 0 %}
+{% assign tick_count = slowest_ms | divided_by: tick_step_ms | ceil %}
+{% if tick_count <= 5 %}{% break %}{% endif %}
+{% endfor %}
+{% assign axis_max_ms = tick_count | times: tick_step_ms %}
 
 ## How fast is it?
 
@@ -83,15 +88,17 @@ divided_by: headline_size.min_ms | round }}k actions per second.
 
 <figure class="box benchmark-chart">
 <figcaption>Fastest compile time by number of actions</figcaption>
-<div class="benchmark-rows">
+<div class="benchmark-plot" style="--tick-count: {{ tick_count }}">
 {%- for size in benchmarks.sizes %}
-{%- assign last_bar_index = forloop.length | minus: 1 %}
-{%- assign bar_share = size.min_ms | times: 100.0 | divided_by: slowest_ms %}
-<div class="benchmark-row" style="grid-template-columns: {{ bar_share }}fr max-content {{ 100 | minus: bar_share }}fr; --bar-shade: {{ forloop.index0 | times: 100.0 | divided_by: last_bar_index }}%">
-<span class="benchmark-bar">{% include benchmark_time.html ms=size.min_ms %}</span>
-<span class="benchmark-label"><span>{% include number_with_commas.html number=size.actions %} actions</span><span class="benchmark-label-sizer" aria-hidden="true">{{ widest_actions_label }}</span></span>
-</div>
+<span class="benchmark-label">{% include number_with_commas.html number=size.actions %} actions</span>
+<div class="benchmark-track"><span class="benchmark-bar" style="width: {{ size.min_ms | times: 100.0 | divided_by: axis_max_ms }}%">{% include benchmark_time.html ms=size.min_ms %}</span></div>
 {%- endfor %}
+<div class="benchmark-axis" aria-hidden="true">
+{%- for tick_index in (0..tick_count) %}
+{%- assign tick_ms = tick_index | times: tick_step_ms %}
+<span style="left: {{ tick_ms | times: 100.0 | divided_by: axis_max_ms }}%">{% include benchmark_time.html ms=tick_ms %}</span>
+{%- endfor %}
+</div>
 </div>
 </figure>
 
