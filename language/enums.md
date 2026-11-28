@@ -8,9 +8,9 @@ nav_order: 6
 # Enumerations
 {: .no_toc }
 
-Enumerations define a named set of accepted string values for use in action parameters.
+Enumerations define a named set of accepted string values for parameters in [action definitions](/language/action-definitions#arguments) and [functions](/language/functions#defining-arguments).
 
-## Table of contents
+## Table of Contents
 {: .no_toc .text-delta }
 
 1. TOC
@@ -27,33 +27,62 @@ enum typeName {
 }
 ```
 
-Each value is raw text (single quoted string). A trailing comma after the last value is allowed.
-
-## Using enums in action definitions
-
-Enums are used as parameter types in [action definitions](/language/action-definitions). When an action parameter has an enum type, only the declared values are accepted.
+Each value is raw text (single quoted string). A trailing comma after the last value is allowed. The braces may also be on the same line as the name:
 
 ```
-enum hashType {
-    'MD5',
-    'SHA1',
-    'SHA256',
-    'SHA512',
+enum Colors {'Red', 'Green', 'Blue'}
+```
+
+An enumeration must be declared before the definition that uses it.
+
+## Using Enums in Action Definitions
+
+When an action parameter has an enum type, only the declared values are accepted.
+
+```
+enum Color {
+    'Red',
+    'Green',
+    'Blue',
 }
 
-action 'is.workflow.actions.hash' hash(variable input, hashAlgorithm ?algorithm = "MD5")
+action 'com.example.app.paint' paint(Color color: 'WFColor')
+
+paint("Purple") // throws an error
 ```
 
-Calling the action with an enum value:
+## Function Arguments
 
-```ruby
-#include 'actions/crypto'
+Function parameters accept enum types in the same way. Quantity enumerations are not supported in functions.
 
-@input = "Hello, Cherri!"
-const result = hash(@input, "SHA256")
+```
+enum Color {
+    'Red',
+    'Green',
+}
+
+function describe(Color color): text {
+    output("Color: {@color}")
+}
+
+describe("Purple") // throws an error
 ```
 
-## Standard library enums
+## Quantity Enumerations
+
+Quantity enumerations are only supported in action definitions, not functions. Prefix an enum type with `#` to make the argument a quantity field value, with the enum values as the units:
+
+```
+enum Durations {
+    'sec',
+    'min',
+    'hr'
+}
+
+action 'com.example.app.action' myCustomAction(#Durations duration: 'WFDuration' = qty(0, "sec"))
+```
+
+## Standard Library Enums
 
 The standard library action pages show the enum definition inline alongside each action that uses one. These enums are defined inside the Cherri compiler - you do not need to define them yourself when using standard library actions.
 
@@ -67,7 +96,14 @@ enum hashType {
     'SHA512',
 }
 
-hash(variable input, hashAlgorithm ?algorithm = "MD5")
+hash(variable input, hashType ?type = "MD5"): text
 ```
 
-When calling `hash()`, pass one of the declared string values as the argument.
+When calling `hash()`, pass one of the declared string values as the argument:
+
+```ruby
+#include 'actions/crypto'
+
+@input = "Hello, Cherri!"
+const result = hash(@input, "SHA256")
+```

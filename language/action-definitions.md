@@ -90,6 +90,8 @@ Referencing an app that was not declared, or an intent that is not in that app's
 
 The syntax for the action arguments is the same as [functions](/language/functions#defining-arguments), and you can also set an [output type](/language/custom-actions#output-type).
 
+An argument can also use an [enumeration](/language/enums) type to restrict it to a fixed set of string values.
+
 One exception is that it requires the key for the parameter that the argument will be used to create. Add a `:` after the argument name, then a raw string with the parameter key:
 
 ```

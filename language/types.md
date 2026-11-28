@@ -244,56 +244,9 @@ if @elapsed > qty(30, "sec") {
 
 ### Enumerations
 
-Some actions have arguments with the type `enum`, accompanied by a set of allowed values. This type only accepts specific string values.
+Some parameters have an `enum` type, which only accepts a fixed set of string values. Enumerations are declared in code and used as parameter types in [action definitions](/language/action-definitions#arguments) and [functions](/language/functions#defining-arguments); see [enumerations](/language/enums). They are not value types, so they cannot be used to declare a variable.
 
-Enumerations are types with values defined in code, allowing them to have identifiers and be easily defined in code for both standard and user-defined actions.
-
-To define enumerations for use as a type for [functions](/language/functions) and [action definitions](/language/action-definitions), use the following syntax:
-
-```
-enum Color {
-    'Red',
-    'Green',
-    'Blue'
-}
-
-action 'com.example.app.action' myCustomAction(Color color)
-
-myCustomAction("Purple") // throws an error
-```
-
-It accepts raw string comma-separated values.
-
-Various formats are accepted:
-
-```
-enum Colors
-{
-    'Red',
-    'Green',
-    'Blue'
-}
-
-enum Colors {
-    'Red', 'Green', 'Blue'
-}
-
-enum Colors {'Red','Green','Blue'}
-```
-
-### Quantity Enumeration
-
-You can optionally prefix an enum type usage with a `#` operator to make the value a quantity field value if an action requires it for an argument. The enum will be used as the units for the quantity field value.
-
-```
-enum Durations {
-    'sec',
-    'min',
-    'hr'
-}
-
-action 'com.example.app.action' myCustomAction(#durations: 'WFDuration' = qty(0, "sec"))
-```
+Prefix an enum type with `#` in an action definition parameter to make it a quantity field value, with the enum values as the units. This is not supported in functions.
 
 ### Color
 
