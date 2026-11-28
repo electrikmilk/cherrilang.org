@@ -3,12 +3,12 @@
  */
 
 window.onload = () => {
-  const codes = document.querySelectorAll(".language-ruby, .language-javascript");
+  const codes = document.querySelectorAll(".language-cherri");
   codes.forEach((highlight) => {
     const encodedSrc = encodeURIComponent(highlight.innerText);
     let frameURL = "https://playground.cherrilang.org/preview?code=" + encodedSrc;
 
-    if (highlight.classList.contains("language-javascript")) {
+    if (highlight.classList.contains("preview-header")) {
       frameURL += "&header=1";
     }
 

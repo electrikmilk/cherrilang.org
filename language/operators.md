@@ -30,7 +30,7 @@ Arithmetic expressions operate on numbers and produce a result that can be store
 | `/` | Division |
 | `%` | Modulus (remainder) |
 
-```ruby
+```cherri
 const sum = 10 + 5
 const difference = 10 - 5
 const product = 10 * 5
@@ -40,7 +40,7 @@ const remainder = 10 % 3
 
 Both operands can be variables:
 
-```ruby
+```cherri
 @a = 10
 @b = 3
 const result = @a % @b
@@ -51,7 +51,7 @@ Future release
 
 An expression can start with a variable or a constant, no parentheses needed:
 
-```ruby
+```cherri
 @a = 10
 const result = @a % 3
 const scaled = result * 2
@@ -59,7 +59,7 @@ const scaled = result * 2
 
 Parentheses set the order of operations, at the start of an expression or after an operator.
 
-```ruby
+```cherri
 @a = 10
 const grouped = (@a + 5) * 2
 const groupedAfterOperator = 2 * (@a + 5)
@@ -67,7 +67,7 @@ const groupedAfterOperator = 2 * (@a + 5)
 
 Expressions can be used wherever a value is expected, including action arguments, array and dictionary items, and repeat counts.
 
-```ruby
+```cherri
 @a = 10
 const doubled = number(@a * 2)
 @values = [@a + 1, @a + 2]
@@ -80,7 +80,7 @@ An expression used inside another statement is added as its own action just befo
 
 Expressions also work as conditional values:
 
-```ruby
+```cherri
 @a = 10
 if @a + 1 > 10 {
     show("Greater")
@@ -94,7 +94,7 @@ Future release
 
 In a future release, an action call can be used as an operand. The action runs first and its output is used in the expression:
 
-```ruby
+```cherri
 @items = list("a", "b", "c")
 const nextCount = count(@items) + 1
 ```
@@ -111,7 +111,7 @@ Assignment operators modify a variable in place.
 | `*=` | Multiply by |
 | `/=` | Divide by |
 
-```ruby
+```cherri
 @n = 10
 @n += 5
 @n -= 2
@@ -124,7 +124,7 @@ Future release
 
 The value can also be a variable, an expression, or an action call:
 
-```ruby
+```cherri
 @n = 10
 @a = 3
 @items = list("a", "b")
@@ -138,7 +138,7 @@ The value can also be a variable, an expression, or an action call:
 
 When used on an array variable, `+=` appends an item rather than performing numeric addition.
 
-```ruby
+```cherri
 @items: array
 @items += "first"
 @items += "second"

@@ -112,7 +112,7 @@ While an alert action exists, for demonstration purposes and to keep things simp
 
 Below is this action in Cherri using a [raw action](/language/raw-actions). We use the `WFWorkflowActionParameters` key from above to make a dictionary value containing the same keys and values.
 
-```ruby
+```cherri
 rawAction("is.workflow.actions.alert", {
      "WFAlertActionMessage": "Hello!"
 })

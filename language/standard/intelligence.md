@@ -33,7 +33,7 @@ nav_order: 2
 
 In this example, we use an LLM action (any LLM action will work) to prompt the LLM to be a helpful assistant initially. The second argument triggers the **Follow Up** feature, essentially allowing the user to continue prompting the model based on the initial prompt.
 
-```ruby
+```cherri
 #include 'actions/intelligence'
 
 askCloudLLM("You are a helpful assistant.", true)
@@ -44,7 +44,7 @@ askCloudLLM("You are a helpful assistant.", true)
 
 Chain multiple LLMs together to do multiple steps of private inference.
 
-```ruby
+```cherri
 #include 'actions/intelligence'
 
 const clipboardSummary = askCloudLLM("Summarize the following text: {Clipboard}")

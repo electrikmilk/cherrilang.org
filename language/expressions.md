@@ -25,7 +25,7 @@ Use expressions, action calls and variables wherever you need a value.
 
 An expression can start with a variable, a constant, a group in parentheses or an action call, with no parentheses needed around the whole expression.
 
-```ruby
+```cherri
 @price = 20
 const quantity = 3
 
@@ -37,7 +37,7 @@ const fromAction = randomNumber(1, 6) + quantity
 
 Use an expression wherever a value is expected, including action arguments, conditions, repeat counts, and array and dictionary items.
 
-```ruby
+```cherri
 @price = 20
 @quantity = 3
 
@@ -57,7 +57,7 @@ repeat i for @quantity + 1 {
 
 Compound assignment accepts a variable, an expression or an action call as its value.
 
-```ruby
+```cherri
 @score = 10
 @bonus = 5
 @rolls = [randomNumber(1, 6), randomNumber(1, 6)]
@@ -74,7 +74,7 @@ See [Operators](/language/operators) for every arithmetic and assignment operato
 
 Call an action inside an expression, an action argument, an array or a dictionary. Cherri adds the action just before the statement and uses its output.
 
-```ruby
+```cherri
 #include 'actions/device'
 #include 'actions/math'
 #include 'actions/text'
@@ -91,7 +91,7 @@ const average = round((randomNumber(1, 10) + randomNumber(1, 10)) / 2)
 
 Use variables and constants as items in arrays and as values in dictionaries.
 
-```ruby
+```cherri
 #include 'actions/calendar'
 
 @name = "Cherri"

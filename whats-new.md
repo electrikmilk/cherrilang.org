@@ -26,7 +26,7 @@ Expressions now work wherever you need a value, including action arguments, cond
 
 **Expressions wherever you need a value**
 
-```ruby
+```cherri
 @price = 20
 @quantity = 3
 
@@ -45,7 +45,7 @@ repeat i for @quantity + 1 {
 
 **Inline action calls**
 
-```ruby
+```cherri
 #include 'actions/device'
 #include 'actions/math'
 #include 'actions/text'
@@ -60,7 +60,7 @@ alert(uppercase("You rolled {total}"), getDeviceDetail("Device Name"))
 
 **Variables inside arrays and dictionaries**
 
-```ruby
+```cherri
 @name = "Cherri"
 const version = 3
 
@@ -79,7 +79,7 @@ const version = 3
 Requires iOS 27 or later.
 {: .text-grey-dk-000 .fs-3 }
 
-```ruby
+```cherri
 const roll = randomNumber(1, 6)
 
 if roll == 6 {

@@ -67,7 +67,7 @@ const weather = getCurrentWeather(location)
 
 **After (succeeds):**
 
-```ruby
+```cherri
 #include 'actions/location'
 
 #define color blue
@@ -84,14 +84,14 @@ If you encounter `rawAction(...)` for a standard Shortcuts action, it may be mis
 
 **Before:**
 
-```ruby
+```cherri
 @number = 42
 show("{@number}")
 ```
 
 **After:**
 
-```ruby
+```cherri
 const number = 42
 show("{number}")
 ```
@@ -102,7 +102,7 @@ If a value never changes, `const` produces a smaller Shortcut with better perfor
 
 **Before:**
 
-```ruby
+```cherri
 @price1 = 10
 @tax1 = @price1 * 0.08
 @total1 = @price1 + @tax1
@@ -114,7 +114,7 @@ If a value never changes, `const` produces a smaller Shortcut with better perfor
 
 **After:**
 
-```ruby
+```cherri
 function calculateTotal(number price): number {
     const tax = @price * 0.08
     const total = @price + tax
@@ -129,7 +129,7 @@ const total2 = calculateTotal(20)
 
 **Before:**
 
-```ruby
+```cherri
 const condition = true
 @result
 if condition == true {
@@ -142,7 +142,7 @@ show("{@result}")
 
 **After:**
 
-```ruby
+```cherri
 const condition = true
 const result = if condition == true {
     text("Yes")
@@ -195,7 +195,7 @@ If your shortcut uses app actions not in Cherri's standard library, keep them as
 
 **Raw action:**
 
-```ruby
+```cherri
 rawAction("net.shinyfrog.bear.create-note", {
     "title": "My Note",
     "text": "Content"
@@ -204,7 +204,7 @@ rawAction("net.shinyfrog.bear.create-note", {
 
 **Custom action definition:**
 
-```ruby
+```cherri
 action 'net.shinyfrog.bear.create-note' createBearNote(
     text title: 'title',
     text content: 'text'

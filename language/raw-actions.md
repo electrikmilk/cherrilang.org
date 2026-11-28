@@ -20,7 +20,7 @@ You can write a singular definition of an action with custom parameters not defi
 
 Actions are primarily composed of an identifier and, optionally, parameters. To add an action to your Shortcut raw, provide a string of the action `WFWorkflowActionIdentifier`. Then, optionally provide a dictionary for each of the required `WFWorkflowActionParameters` of the action.
 
-```ruby
+```cherri
 rawAction("is.workflow.actions.alert", {
      "WFAlertActionMessage": "Hello, world!",
      "WFAlertActionCancelButtonShown": false
@@ -39,7 +39,7 @@ To find the identifier and parameters for an action from a Shortcut not implemen
 
 To use a variable value for a parameter that only accepts a variable value, prepend an inline variable reference's brackets in a string value with the character `$`.
 
-```ruby
+```cherri
 @file = nil
 rawAction("is.workflow.actions.documentpicker.save", {
      "WFInput": "${@file}"

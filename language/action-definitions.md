@@ -115,7 +115,7 @@ action 'com.example.app.action' myCustomAction(variable file: 'WFInput'): bool {
 
 Below is an example using the **Show Alert** action.
 
-```ruby
+```cherri
 action 'alert' showAlert(
     text message: 'WFAlertActionMessage',
     text ?title: 'WFAlertActionTitle',

@@ -23,9 +23,10 @@ Define the look of your Shortcut using one of the supported colors and glyphs.
 
 ### Color
 
-```javascript
+```cherri
 #define color red
 ```
+{: .preview-header }
 
 - <span class="color" style="background-color: #ef6065"></span> `red`
 - <span class="color" style="background-color: #fd7f60"></span> `darkorange`
@@ -45,9 +46,10 @@ Define the look of your Shortcut using one of the supported colors and glyphs.
 
 ### Glyph
 
-```javascript
+```cherri
 #define glyph apple
 ```
+{: .preview-header }
 
 You can find all of the identifiers for each Shortcut glyph at [glyphs.cherrilang.org](https://glyphs.cherrilang.org/).
 
@@ -58,7 +60,7 @@ You define input and output types for your Shortcut with [content item types](/l
 Inputs will default to all types. Outputs will default to no types. This is done to be consistent with the Shortcuts
 file format.
 
-```ruby
+```cherri
 #define inputs image, text
 #define outputs app, file
 
@@ -73,7 +75,7 @@ This defines how your Shortcut responds to no input.
 
 ### Stop and Respond
 
-```ruby
+```cherri
 #define noinput stopwith "Response"
 
 alert(ShortcutInput)
@@ -81,7 +83,7 @@ alert(ShortcutInput)
 
 ### Get Clipboard Contents
 
-```ruby
+```cherri
 #define noinput getclipboard
 
 alert(ShortcutInput)
@@ -89,7 +91,7 @@ alert(ShortcutInput)
 
 ### Ask for a [content item type](/language/types.html#content-item-types)
 
-```ruby
+```cherri
 #define noinput askfor text
 
 alert(ShortcutInput)
@@ -99,7 +101,7 @@ alert(ShortcutInput)
 
 This defines where your Shortcut appears.
 
-```ruby
+```cherri
 #define from menubar, sleepmode, onscreen
 
 alert(ShortcutInput)
@@ -127,7 +129,7 @@ To define quick action types, first add `quickactions` to a [`from`](#from-workf
 
 Then this defines which quick actions your Shortcut should be available in. Click on the info circle to view the result.
 
-```ruby
+```cherri
 #define from quickactions
 #define quickactions finder, services
 ```
