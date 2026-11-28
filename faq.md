@@ -31,6 +31,8 @@ Apple required signing in 2015; Shortcuts compiled since have required a macOS-s
 
 You can use the optional `--hubsign` argument on Unix-like systems to specify to use the remote service HubSign provided by [RoutineHub](https://routinehub.co) to sign the compiled Shortcut so you can then move it onto an Apple device through the iCloud web app or a file server. By default, on non-macOS platforms, this service is used.
 
+HubSign requires a RoutineHub API key, which you provide using the `--routinehub-api-key=` argument. Without one, the compiler exits with an error instead of signing.
+
 You can use an alternative or local server running [shortcut-signing-server](https://github.com/scaxyz/shortcut-signing-server) using the `--signing-server=` argument.
 
 This may not work on Windows; you may experience issues.

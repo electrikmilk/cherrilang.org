@@ -87,7 +87,8 @@ web browser and signs Shortcuts when they are shared.
 <a href="https://playground.cherrilang.org/" class="btn btn-primary" target="_blank">Use the Cherri Playground</a>
 
 You can also build from source using the instructions below and use the `--hubsign` option to sign the compiled Shortcut
-using RoutineHub's HubSign service.
+using RoutineHub's HubSign service. HubSign requires a RoutineHub API key, which you provide using the
+`--routinehub-api-key=` option.
 
 ## Build from Source
 
