@@ -1,7 +1,7 @@
 {
   "measured_on": "2026-11-28",
   "cherri": {
-    "version": "v2.4.0",
+    "version": "v3.0",
     "ref": "main",
     "commit": "2a9a0b1",
     "commit_date": "2026-11-28"
