@@ -384,48 +384,59 @@ figure.highlight pre {
 }
 
 // Syntax colors from the dark editor theme of the Cherri macOS app (CodeTheme.swift),
-// mapped onto the tokens Rouge's Ruby lexer produces for Cherri code.
-// Comments and variables are lightened slightly to pass 4.5:1 contrast on the code background.
+// applied to the tokens of the Cherri lexer in _plugins/cherri_lexer.rb.
 $syntax-text: #dedee0;
-$syntax-comment: lighten(#828c96, 7%);
-$syntax-variable: lighten(#f96e65, 1%);
+$syntax-comment: #828c96;
+$syntax-variable: #f96e65;
+$syntax-function: #47c2e6;
 $syntax-keyword: #cc85cf;
 $syntax-string: #80cc6b;
 $syntax-number: #f2b866;
 $syntax-operator: #b3b8c7;
+$syntax-definition: #6b9eff;
 
-.highlight {
+.language-cherri .highlight {
     color: $syntax-text;
 
-    .n, .nb, .nx, .p, .err {
+    span {
+        font-style: normal;
+        font-weight: normal;
+    }
+
+    .n, .p, .w {
         color: $syntax-text;
     }
 
-    // Rouge reads Cherri's // and /* */ comments as regular expressions.
-    .c, .cm, .cs, .sr {
+    .c1, .cm {
         color: $syntax-comment;
         font-style: italic;
     }
 
-    // Rouge reads #define, #include and other Cherri pragmas as Ruby comments.
-    .c1, .k, .kd, .kn, .kr, .kt, .nf {
+    .cp, .k, .kt {
         color: $syntax-keyword;
-        font-style: normal;
     }
 
-    .vi, .vg, .vc, .nv {
+    .nv {
         color: $syntax-variable;
     }
 
-    .s, .s1, .s2, .se, .si, .ss, .sh, .sx, .dl {
+    .nf {
+        color: $syntax-function;
+    }
+
+    .na {
+        color: $syntax-definition;
+    }
+
+    .s1, .s2 {
         color: $syntax-string;
     }
 
-    .m, .mi, .mf, .il, .kp, .kc, .no {
+    .mi, .mf, .kc {
         color: $syntax-number;
     }
 
-    .o, .ow {
+    .o {
         color: $syntax-operator;
         font-weight: normal;
     }
