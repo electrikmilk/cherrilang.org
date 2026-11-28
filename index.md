@@ -151,44 +151,14 @@ programs mix variables, constants, math, if/else, repeat and for-each loops.
 </div>
 </div>
 
-## How does it work?
+## Language features
 
-Cherri is designed to be easy to learn and use, and is likely similar to a language that you are already familiar with.
-
-[Read Documentation](/language){: .btn }
-
-### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-wand-sparkles"></use></svg> Magic variables are constants {#magic-variables-are-constants}
-
-As Magic Variables cannot be changed, use the typical constant syntax found in many languages to use the output of an
-action directly.
-
-```cherri
-const int = 37
-show("{int}")
-```
-
-[Learn more](language/variables-constants-globals#constants){: .btn }
-
----
-
-### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-files"></use></svg> Includes {#includes}
-
-Include multiple files and files within folders, etc., to create and maintain large Shortcut projects.
-
-```cherri
-#include 'other-file.cherri'
-// ...
-#include 'another-file.cherri'
-```
-{: .no-preview }
-
-[Learn more](language/includes){: .btn }
-
----
+[Read documentation](/language){: .btn }
 
 ### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-square-function"></use></svg> Define functions {#define-functions}
 
-Functions run within their own scope at the top of the Shortcut, called via the Run Shortcut action.
+Reuse logic across your Shortcut. Functions run in their own scope at the top of the Shortcut and are called with the
+Run Shortcut action.
 
 ```cherri
 function myFunc(text test) {
@@ -203,17 +173,18 @@ show("{@result}")
 
 ---
 
-### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-wrench"></use></svg> Define actions {#define-actions}
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-files"></use></svg> Includes {#includes}
 
-Define your own version of Standard actions or 3rd party actions.
+Split large Shortcut projects across multiple files and folders.
 
 ```cherri
-action 'alert' showConfirm(text alert: 'WFAlertActionMessage')
-
-showConfirm("Are you sure?")
+#include 'other-file.cherri'
+// ...
+#include 'another-file.cherri'
 ```
+{: .no-preview }
 
-[Learn more](language/action-definitions){: .btn }
+[Learn more](language/includes){: .btn }
 
 ---
 
@@ -247,9 +218,89 @@ myFunc("Test")
 
 ---
 
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-type"></use></svg> Type checking and type inference {#type-checking-and-type-inference}
+
+Catch type errors when you compile. Types are checked against Shortcuts, so you're warned when a type is used
+incorrectly before your Shortcut runs.
+
+```cherri
+/* Declared types */
+@string: text
+@integer: number
+
+/* Inferred types */
+@txt = "Test"
+@int = 37
+```
+
+[Learn more](language/types){: .btn }
+
+---
+
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-calculator"></use></svg> Expressions wherever you need a value {#expressions-wherever-you-need-a-value}
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Use expressions and inline action calls in action arguments, conditions, repeat counts, arrays and dictionaries.
+
+```cherri
+#include 'actions/text'
+
+@price = 20
+@quantity = 3
+
+if @price * @quantity > 50 {
+    alert(uppercase("Big order!"), "Order")
+}
+
+@summary = {"subtotal": @price * @quantity, "shipping": @quantity * 2}
+```
+
+[Learn more](language/expressions){: .btn }
+
+---
+
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-split"></use></svg> Native else if {#native-else-if}
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+`else if` compiles to the Shortcuts Otherwise If action instead of nested ifs. Requires iOS 27 or later.
+
+```cherri
+@intVar = 5
+
+if @intVar > 6 {
+    alert("Greater than 6")
+} else if @intVar > 3 {
+    alert("Greater than 3")
+} else {
+    alert("3 or less")
+}
+```
+
+[Learn more](language/control-flow#else-if){: .btn }
+
+---
+
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-wrench"></use></svg> Define actions {#define-actions}
+
+Define your own versions of standard or 3rd party actions.
+
+```cherri
+action 'alert' showConfirm(text alert: 'WFAlertActionMessage')
+
+showConfirm("Are you sure?")
+```
+
+[Learn more](language/action-definitions){: .btn }
+
+---
+
 ### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-clipboard-copy"></use></svg> Copy-paste automatically {#copy-paste-automatically}
 
-Macros exist to copy and paste code automatically at compile-time.
+Macros copy and paste code for you when you compile.
 
 ```cherri
 #include 'actions/network'
@@ -270,6 +321,21 @@ paste checkConnection
 
 ---
 
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-wand-sparkles"></use></svg> Magic variables are constants {#magic-variables-are-constants}
+
+Magic variables can't be changed, so Cherri uses constant syntax to use an action's output directly.
+
+```cherri
+#include 'actions/math'
+
+const roll = randomNumber(1, 6)
+show("You rolled {roll}")
+```
+
+[Learn more](language/variables-constants-globals#constants){: .btn }
+
+---
+
 ### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-braces"></use></svg> Add actions raw into your Shortcut {#add-actions-raw-into-your-shortcut}
 
 Add a single custom-implemented or 3rd party action into your Shortcut with a Raw Action.
@@ -284,31 +350,12 @@ rawAction("is.workflow.actions.gettext", {
 
 ---
 
-### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-contact"></use></svg> Generate VCards for menus {#generate-vcards-for-menus}
+### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-contact"></use></svg> Generate vCards for menus {#generate-vcards-for-menus}
 
-Creates a text action in the VCard format based on the arguments. It also supports images.
+Give menu items a title, subtitle and optional image. `makeVCard()` creates a text action in the vCard format.
 
 ```cherri
 makeVCard("Title", "Subtitle")
 ```
 
 [Learn more](language/vcards){: .btn }
-
----
-
-### <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-type"></use></svg> Type system and type inference {#type-system-and-type-inference}
-
-Types are checked to match Shortcuts to ensure the compiled Shortcut will work when run and warn you when your defined
-types are used incorrectly.
-
-```cherri
-/* Declared types */
-@string: text
-@integer: number
-
-/* Inferred types */
-@txt = "Test"
-@int = 37
-```
-
-[Learn more](language/types){: .btn }
