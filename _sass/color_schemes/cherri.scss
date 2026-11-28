@@ -30,6 +30,10 @@
 
 $cherri-red: #C43226;
 $red-100: #F96E65;
+$cherri-green: #008001;
+$cherri-green-dark-mode: lighten($cherri-green, 5%);
+$light-green: #3B8336;
+$lightest-green: lighten($light-green, 20%);
 $black-cherri: #27262B;
 $black-cherri-deep: darken($black-cherri, 5%);
 $cherri-grey-200: lighten($black-cherri, 10%);
@@ -207,78 +211,43 @@ p.note::before, blockquote.note::before {
     line-height: 1.5;
 }
 
-.benchmark-columns {
+.benchmark-rows {
     display: grid;
-    grid-auto-flow: column;
-    grid-template-columns: max-content;
-    grid-auto-columns: 1fr;
+    gap: 0.5rem;
 }
 
-.benchmark-axis {
-    height: 12rem;
-    padding: 1.75rem 0.5rem 0 0;
-}
-
-.benchmark-axis-scale {
-    position: relative;
-    height: 100%;
-    min-width: 2.5rem;
-}
-
-.benchmark-axis-label {
-    position: absolute;
-    right: 0;
-    transform: translateY(50%);
-    color: $cherri-grey-500;
-    font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-.benchmark-column {
-    display: flex;
-    flex-direction: column;
+.benchmark-row {
+    display: grid;
     align-items: center;
-}
-
-.benchmark-plot {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    width: 100%;
-    height: 12rem;
-    padding-top: 1.75rem;
-    border-bottom: 1px solid $cherri-grey-400;
-    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-    background-size: 100% 25%;
-    background-origin: content-box;
-    background-clip: content-box;
-}
-
-.benchmark-bar {
-    position: relative;
-    width: 70%;
-    max-width: 3.5rem;
-    min-height: 0.25rem;
-    border-radius: 0.3rem 0.3rem 0 0;
-    background: linear-gradient(to bottom, $red-100, $cherri-red);
-}
-
-.benchmark-value {
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    padding-bottom: 0.2rem;
-    white-space: nowrap;
-    font-size: 0.8125rem;
-    font-weight: bold;
-    font-variant-numeric: tabular-nums;
+    column-gap: 0.5rem;
+    border-left: 1px solid $cherri-grey-400;
 }
 
 .benchmark-label {
-    margin-top: 0.4rem;
+    display: grid;
     font-size: 0.875rem;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    > * {
+        grid-area: 1 / 1;
+    }
+}
+
+.benchmark-label-sizer {
+    visibility: hidden;
+}
+
+.benchmark-bar {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0 0.3rem 0.3rem 0;
+    background: color-mix(in oklch, $lightest-green, $cherri-green-dark-mode var(--bar-shade));
+    color: #000;
+    font-style: italic;
+    text-align: right;
+    white-space: nowrap;
+    font-size: 0.8125rem;
     font-variant-numeric: tabular-nums;
 }
 

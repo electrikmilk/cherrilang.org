@@ -44,27 +44,21 @@ alert("Message: {@message}", "Alert")
 {% assign benchmarks = site.data.benchmarks %}
 {% assign headline_size = benchmarks.sizes | where: "actions", benchmarks.headline.actions | first %}
 {% assign slowest_ms = benchmarks.sizes | map: "min_ms" | sort | last %}
+{% assign most_actions = benchmarks.sizes | map: "actions" | sort | last %}
+{% capture widest_actions_label %}{% include number_with_commas.html number=most_actions %} actions{% endcapture %}
 ## How fast is it?
 
 Cherri {{ benchmarks.cherri.version }} compiles {% include number_with_commas.html number=headline_size.actions %} actions in {% include benchmark_time.html ms=headline_size.min_ms %}, about {{ headline_size.actions | times: 1.0 | divided_by: headline_size.min_ms | round }}k actions per second.
 
 <figure class="box benchmark-chart">
 <figcaption>Fastest compile time by number of actions</figcaption>
-<div class="benchmark-columns">
-<div class="benchmark-axis" aria-hidden="true">
-<div class="benchmark-axis-scale">
-{%- for step in (1..4) %}
-{%- assign axis_ms = slowest_ms | times: step | divided_by: 4.0 %}
-<span class="benchmark-axis-label" style="bottom: {{ step | times: 25 }}%">{% include benchmark_time.html ms=axis_ms %}</span>
-{%- endfor %}
-</div>
-</div>
+<div class="benchmark-rows">
 {%- for size in benchmarks.sizes %}
-<div class="benchmark-column">
-<div class="benchmark-plot">
-<span class="benchmark-bar" style="height: {{ size.min_ms | times: 100.0 | divided_by: slowest_ms }}%"><span class="benchmark-value">{% include benchmark_time.html ms=size.min_ms %}</span></span>
-</div>
-<span class="benchmark-label">{% include number_with_commas.html number=size.actions %}</span>
+{%- assign last_bar_index = forloop.length | minus: 1 %}
+{%- assign bar_share = size.min_ms | times: 100.0 | divided_by: slowest_ms %}
+<div class="benchmark-row" style="grid-template-columns: {{ bar_share }}fr max-content {{ 100 | minus: bar_share }}fr; --bar-shade: {{ forloop.index0 | times: 100.0 | divided_by: last_bar_index }}%">
+<span class="benchmark-bar">{% include benchmark_time.html ms=size.min_ms %}</span>
+<span class="benchmark-label"><span>{% include number_with_commas.html number=size.actions %} actions</span><span class="benchmark-label-sizer" aria-hidden="true">{{ widest_actions_label }}</span></span>
 </div>
 {%- endfor %}
 </div>
