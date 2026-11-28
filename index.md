@@ -24,11 +24,11 @@ nav_order: 1
 alert("Message: {@message}", "Alert")
 ```
 
-<div class="box" markdown="1">
+<div class="box cherri-3" markdown="1">
 <p class="text-center"><img src="/assets/cherri_3_icon.webp" width="160" height="160" alt="Cherri 3 icon"></p>
 
 ## Cherri 3
-{: .text-center }
+{: .text-center .fs-7 }
 
 Three big upgrades to the language and its tools.
 {: .text-center }

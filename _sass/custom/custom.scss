@@ -150,6 +150,35 @@ a code, td a, th a {
     }
 }
 
+.cherri-3 {
+    border-color: transparent;
+    background:
+        radial-gradient(circle at 50% 0, rgba($red-100, 0.25), transparent 22rem) padding-box,
+        linear-gradient($black-cherri-deep, $black-cherri-deep) padding-box,
+        linear-gradient(135deg, $red-100, $cherri-purple-dark-mode 55%, $red-100) border-box;
+
+    img {
+        margin-top: 1rem;
+        filter: drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.5)) drop-shadow(0 0 2.5rem rgba($red-100, 0.35));
+        animation: float 7s ease-in-out infinite;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-0.75rem) rotate(2deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cherri-3 img {
+        animation: none;
+    }
+}
+
 .hero ~ h2 {
     font-size: 1.5rem;
     margin-top: 2.5rem;
