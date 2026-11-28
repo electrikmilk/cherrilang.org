@@ -68,6 +68,19 @@ const version = 3
 @release = {"name": @name, "version": version, "tags": @tags}
 ```
 
+**Variables as files in form requests**
+
+```cherri
+#include 'actions/web'
+
+@photo = ShortcutInput
+
+formRequest("https://example.com/upload", "POST", {
+    "file": @photo,
+    "title": "Vacation"
+})
+```
+
 **Variables in raw actions**
 
 ```cherri
