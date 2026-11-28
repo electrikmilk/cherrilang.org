@@ -2,7 +2,7 @@
 title: Best Practices
 layout: default
 parent: Documentation
-nav_order: 15
+nav_order: 21
 ---
 
 # Best Practices & Tips

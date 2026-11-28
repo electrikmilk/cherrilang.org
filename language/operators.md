@@ -2,7 +2,7 @@
 title: Operators
 layout: default
 parent: Documentation
-nav_order: 8
+nav_order: 5
 ---
 
 # Operators

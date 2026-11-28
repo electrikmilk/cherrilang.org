@@ -2,7 +2,7 @@
 title: Functions
 layout: default
 parent: Documentation
-nav_order: 12
+nav_order: 8
 ---
 
 # Functions

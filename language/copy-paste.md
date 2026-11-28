@@ -2,7 +2,7 @@
 title: Copy/Paste Actions
 layout: default
 parent: Documentation
-nav_order: 10
+nav_order: 13
 ---
 
 # Copy/Paste Actions

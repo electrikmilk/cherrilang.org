@@ -2,7 +2,7 @@
 title: Import Actions
 layout: default
 parent: Documentation
-nav_order: 11
+nav_order: 17
 ---
 
 # Import Actions from your Device
