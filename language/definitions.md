@@ -147,17 +147,19 @@ Define the `mac` definition with a value of `true` if your Shortcut is mainly me
 
 This will make it so an error is thrown if you use an action that is not supported on macOS or vice versa for non-macOS platforms.
 
-```
+```cherri
 #define mac true
 ```
+{: .no-preview }
 
 ## Name
 
 This will be used as the name of the resulting Shortcut file. 
 
-```
+```cherri
 #define name My Shortcut
 ```
+{: .no-preview }
 
 Cherri will ignore the file's name and use the definition instead to create `My Shortcut.shortcut`.
 
@@ -165,6 +167,7 @@ Cherri will ignore the file's name and use the definition instead to create `My 
 
 Defines the minimum version of iOS your Shortcut supports. Warnings will be printed if you use actions that are not supported in the targeted version.
 
-```
+```cherri
 #define version 18.4
 ```
+{: .no-preview }

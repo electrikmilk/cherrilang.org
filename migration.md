@@ -57,13 +57,14 @@ The generated code will be functional but not yet idiomatic:
 
 **Before (fails):**
 
-```
+```cherri
 #define color blue
 #define glyph hand
 
 const location = getCurrentLocation()
 const weather = getCurrentWeather(location)
 ```
+{: .no-preview }
 
 **After (succeeds):**
 
@@ -158,17 +159,18 @@ If your shortcut has distinct sections, split them into separate files:
 
 **main.cherri:**
 
-```
+```cherri
 #include 'config.cherri'
 #include 'helpers.cherri'
 #include 'actions/network'
 
 // Main logic here
 ```
+{: .no-preview }
 
 **config.cherri:**
 
-```
+```cherri
 #define name My Shortcut
 #define color yellow
 #define glyph smileyFace
@@ -176,10 +178,11 @@ If your shortcut has distinct sections, split them into separate files:
 const API_URL = "https://api.example.com"
 const TIMEOUT = 30
 ```
+{: .no-preview }
 
 **helpers.cherri:**
 
-```
+```cherri
 function formatDate(date input): text {
     output("{formattedDate}")
 }
@@ -188,6 +191,7 @@ function validateInput(text input): bool {
     output("{isValid}")
 }
 ```
+{: .no-preview }
 
 ### Handle Third-Party Actions
 
@@ -219,10 +223,11 @@ See [Action Definitions](/language/action-definitions) for more details.
 
 If an action produces output that no subsequent action consumes, add `nothing()` to prevent Shortcuts from implicitly passing it forward as input:
 
-```
+```cherri
 heavyAction()
 nothing()
 ```
+{: .no-preview }
 
 ---
 
@@ -268,9 +273,10 @@ Add the appropriate `#include` at the top of the file. Check the [standard actio
 
 Add explicit type annotations:
 
-```
+```cherri
 @myVar: text
 ```
+{: .no-preview }
 
 ### Shortcut won't import on device
 

@@ -28,9 +28,10 @@ nav_order: 18
 
 Prompt the user to share `input`.
 
-```
+```cherri
 share(variable input)
 ```
+{: .no-preview }
 
 ## AirDrop
 
@@ -38,9 +39,10 @@ share(variable input)
 
 Prompt the user to AirDrop `input`.
 
-```
+```cherri
 airdrop(variable input)
 ```
+{: .no-preview }
 
 ---
 
@@ -48,7 +50,7 @@ airdrop(variable input)
 
 Set the AirDrop receiving setting.
 
-```
+```cherri
 enum airdropReceivingStates {
     'No One',
     'Contacts Only',
@@ -57,6 +59,7 @@ enum airdropReceivingStates {
 
 setAirdropReceiving(airdropReceivingStates ?state = "Everyone")
 ```
+{: .no-preview }
 
 ## Clipboard
 
@@ -64,9 +67,10 @@ setAirdropReceiving(airdropReceivingStates ?state = "Everyone")
 
 Get the contents of the clipboard.
 
-```
+```cherri
 getClipboard()
 ```
+{: .no-preview }
 
 ---
 
@@ -74,9 +78,10 @@ getClipboard()
 
 Set the contents of the clipboard.
 
-```
+```cherri
 setClipboard(variable value, bool ?local = false, text ?expire)
 ```
+{: .no-preview }
 
 ## Email & SMS Messaging
 
@@ -84,9 +89,10 @@ setClipboard(variable value, bool ?local = false, text ?expire)
 
 Find SMS/iMessage conversation.
 
-```
+```cherri
 findConversation(text search)
 ```
+{: .no-preview }
 
 ---
 
@@ -94,9 +100,10 @@ findConversation(text search)
 
 Find email.
 
-```
+```cherri
 findEmail(text search)
 ```
+{: .no-preview }
 
 ---
 
@@ -104,9 +111,10 @@ findEmail(text search)
 
 Find SMS/iMessage message.
 
-```
+```cherri
 findMessage(text search)
 ```
+{: .no-preview }
 
 ---
 
@@ -114,9 +122,10 @@ findMessage(text search)
 
 Send an email to a contact.
 
-```
+```cherri
 sendEmail(variable contact, text from, text subject, text body, bool ?prompt = true, bool ?draft = false)
 ```
+{: .no-preview }
 
 ---
 
@@ -124,9 +133,10 @@ sendEmail(variable contact, text from, text subject, text body, bool ?prompt = t
 
 Send an SMS/iMessage to a contact.
 
-```
+```cherri
 sendMessage(variable contact, text message, bool ?prompt = true)
 ```
+{: .no-preview }
 
 ## QR Code
 
@@ -135,7 +145,7 @@ sendMessage(variable contact, text message, bool ?prompt = true)
 Future release
 {: .label .label-purple }
 
-```
+```cherri
 enum QRCodeErrorCorrection {
     'Low',
     'Medium',
@@ -145,6 +155,7 @@ enum QRCodeErrorCorrection {
 
 makeQRCode(text input, QRCodeErrorCorrection ?errorCorrection = "Medium", color ?foregroundColor = color(0.0, 0.0, 0.0, 1.0), color ?backgroundColor = color(2.0, 2.0, 2.0, 1.0))
 ```
+{: .no-preview }
 
 ---
 
@@ -155,9 +166,10 @@ Future release
 
 Scan a QR code or barcode using the camera.
 
-```
+```cherri
 scanCode(): variable
 ```
+{: .no-preview }
 
 ---
 
@@ -168,6 +180,7 @@ Future release
 
 Scan a QR code or barcode in `image`.
 
-```
+```cherri
 scanCodeInImage(variable image): variable
 ```
+{: .no-preview }

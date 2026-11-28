@@ -34,9 +34,10 @@ There is currently no method of adding preset storage values as you can in the S
 
 Store content by a key, optionally globally or specific to the Shortcut.
 
-```
+```cherri
 storeValue(text key, text value, bool ?global = false)
 ```
+{: .no-preview }
 
 **Requires version 27 or later.**
 
@@ -46,9 +47,10 @@ storeValue(text key, text value, bool ?global = false)
 
 Get previously stored content, optionally globally or specific to the Shortcut.
 
-```
+```cherri
 getStoredValue(text key, bool ?global = false)
 ```
+{: .no-preview }
 
 **Requires version 27 or later.**
 
@@ -58,8 +60,9 @@ getStoredValue(text key, bool ?global = false)
 
 Delete previously stored content, optionally globally or specific to the Shortcut.
 
-```
+```cherri
 deleteStoredValue(text key, bool ?global = false)
 ```
+{: .no-preview }
 
 **Requires version 27 or later.**

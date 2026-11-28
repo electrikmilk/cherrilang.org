@@ -193,10 +193,11 @@ show("Debug: number = {@number}")
 
 If an action produces output that nothing else consumes, add `nothing()` to prevent Shortcuts from implicitly passing the result forward as input:
 
-```
+```cherri
 someAction()
 nothing()  // discard unused output
 ```
+{: .no-preview }
 
 ---
 
@@ -214,18 +215,20 @@ The Shortcut may not be signed. On non-macOS platforms, add `--hubsign` when com
 
 Add the appropriate `#include` at the top of your file:
 
-```
+```cherri
 #include 'actions/network'  // For web requests
 ```
+{: .no-preview }
 
 ### "Type mismatch error"
 
 Declare types explicitly:
 
-```
+```cherri
 @myNumber: number
 @myText: text
 ```
+{: .no-preview }
 
 ---
 

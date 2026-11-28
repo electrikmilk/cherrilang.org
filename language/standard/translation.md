@@ -54,9 +54,10 @@ nav_order: 22
 
 Detect the language of the text in `input`.
 
-```
+```cherri
 detectLanguage(text input): text
 ```
+{: .no-preview }
 
 ---
 
@@ -64,7 +65,7 @@ detectLanguage(text input): text
 
 Translate text.
 
-```
+```cherri
 enum translationLanguage {
     'ar_AE',
     'zh_CN',
@@ -89,3 +90,4 @@ enum translationLanguage {
 
 translate(text text, translationLanguage to, translationLanguage ?from = "Detected language"): text
 ```
+{: .no-preview }

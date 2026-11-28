@@ -28,15 +28,16 @@ nav_order: 4
 
 Create a new contact.
 
-```
+```cherri
 newContact(text firstName, text lastName, text phoneNumber, text emailAddress, text company, text notes, bool ?prompt = false)
 ```
+{: .no-preview }
 
 ---
 
 ### Filter Contacts
 
-```
+```cherri
 enum contactDetail {
     'First Name',
     'Middle Name',
@@ -66,6 +67,7 @@ enum abcSortOrder {
 
 filterContacts(variable contacts, contactDetail ?sortBy, abcSortOrder ?sortOrder = "A to Z", number ?limit)
 ```
+{: .no-preview }
 
 ---
 
@@ -73,9 +75,10 @@ filterContacts(variable contacts, contactDetail ?sortBy, abcSortOrder ?sortOrder
 
 Get contacts from input.
 
-```
+```cherri
 getContacts(variable input): array
 ```
+{: .no-preview }
 
 ---
 
@@ -83,7 +86,7 @@ getContacts(variable input): array
 
 Get a detail about a contact.
 
-```
+```cherri
 enum contactDetail {
     'First Name',
     'Middle Name',
@@ -108,6 +111,7 @@ enum contactDetail {
 
 getContactDetail(variable contact, contactDetail detail)
 ```
+{: .no-preview }
 
 ---
 
@@ -115,7 +119,7 @@ getContactDetail(variable contact, contactDetail detail)
 
 Remove a detail from a contact.
 
-```
+```cherri
 enum contactDetail {
     'First Name',
     'Middle Name',
@@ -140,6 +144,7 @@ enum contactDetail {
 
 removeContactDetail(variable contact, contactDetail detail)
 ```
+{: .no-preview }
 
 ---
 
@@ -147,15 +152,16 @@ removeContactDetail(variable contact, contactDetail detail)
 
 Prompt the user to select a contact or multiple contacts. Returns selected contact.
 
-```
+```cherri
 selectContact(bool ?multiple = false)
 ```
+{: .no-preview }
 
 ---
 
 ### Update Contact
 
-```
+```cherri
 enum contactDetail {
     'First Name',
     'Middle Name',
@@ -180,6 +186,7 @@ enum contactDetail {
 
 updateContact(variable contact, contactDetail detail, text value)
 ```
+{: .no-preview }
 
 ## Email
 
@@ -187,9 +194,10 @@ updateContact(variable contact, contactDetail detail, text value)
 
 Create an email address value.
 
-```
+```cherri
 emailAddress(text ...email)
 ```
+{: .no-preview }
 
 ---
 
@@ -197,9 +205,10 @@ emailAddress(text ...email)
 
 Get emails from input.
 
-```
+```cherri
 getEmails(text input): array
 ```
+{: .no-preview }
 
 ---
 
@@ -207,9 +216,10 @@ getEmails(text input): array
 
 Prompt the user to select an email address from their contacts.
 
-```
+```cherri
 selectEmailAddress()
 ```
+{: .no-preview }
 
 ## Phone
 
@@ -217,9 +227,10 @@ selectEmailAddress()
 
 Call a contact.
 
-```
+```cherri
 call(variable contact)
 ```
+{: .no-preview }
 
 ---
 
@@ -227,7 +238,7 @@ call(variable contact)
 
 Starts a FaceTime audio or video call with the contact.
 
-```
+```cherri
 enum facetimeCallType {
     'Video',
     'Audio',
@@ -235,6 +246,7 @@ enum facetimeCallType {
 
 facetimeCall(variable contact, facetimeCallType ?type = "Video")
 ```
+{: .no-preview }
 
 ---
 
@@ -242,9 +254,10 @@ facetimeCall(variable contact, facetimeCallType ?type = "Video")
 
 Get phone numbers from input.
 
-```
+```cherri
 getPhoneNumbers(variable input): array
 ```
+{: .no-preview }
 
 ---
 
@@ -252,9 +265,10 @@ getPhoneNumbers(variable input): array
 
 Create a phone number value.
 
-```
+```cherri
 phoneNumber(text ...number)
 ```
+{: .no-preview }
 
 ---
 
@@ -262,6 +276,7 @@ phoneNumber(text ...number)
 
 Prompt the user to select a phone number from their contacts.
 
-```
+```cherri
 selectPhoneNumber()
 ```
+{: .no-preview }

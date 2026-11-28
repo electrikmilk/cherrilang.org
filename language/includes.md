@@ -9,10 +9,11 @@ nav_order: 12
 
 Use the following syntax to include another Cherri file within a Cherri file.
 
-```
+```cherri
 // (Note the single quotes)
 #include 'path/to/include.cherri'
 ```
+{: .no-preview }
 
 {: .warning }
 Be careful of conflicts between the included code and the current file.

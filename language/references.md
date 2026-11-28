@@ -40,11 +40,12 @@ cherri --refs={URL or PATH}
 
 Copy the `#ref` lines from the output and paste them at the top of your `.cherri` file or pipe them to a Cherri file:
 
-```
+```cherri
 #ref GoLogo_Bluesvg eyJmaWxlbmFtZSI6IkdvLUxvZ29fQmx1ZS5...
 
 #ref AMGoldSeriesReissue eyJwZXJzaXN0ZW50SWRlbnRpZmllcii...
 ```
+{: .no-preview }
 
 Each identifier is derived from the file's display name or the media item's name.
 
@@ -57,11 +58,12 @@ Each identifier is derived from the file's display name or the media item's name
 
 Pass the reference identifier as an argument to any action that accepts it:
 
-```
+```cherri
 #ref GoLogo_Bluesvg eyJmaWxlbmFtZSI6IkdvLUxvZ29fQmx1ZS5zdmciLCJka...
 
 getFileFromFolder(GoLogo_Bluesvg)
 ```
+{: .no-preview }
 
 An arguments type will be prefixed with `&` in its definition if it accepts a reference.
 
@@ -74,9 +76,10 @@ Reference identifiers must be unique within a file. Declaring the same identifie
 
 ## Reference syntax
 
-```
+```cherri
 #ref identifier hash
 ```
+{: .no-preview }
 
 | Part | Description                                                                                                                                                                      |
 |------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

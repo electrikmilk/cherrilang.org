@@ -28,9 +28,10 @@ nav_order: 10
 
 Get list of applications.
 
-```
+```cherri
 getApps(): array
 ```
+{: .no-preview }
 
 **Only supported on macOS.**
 
@@ -42,9 +43,10 @@ getApps(): array
 
 Create a new disk image.
 
-```
+```cherri
 makeDiskImage(text name, variable contents, bool ?encrypt = false)
 ```
+{: .no-preview }
 
 **Only supported on macOS.**
 
@@ -56,7 +58,7 @@ makeDiskImage(text name, variable contents, bool ?encrypt = false)
 
 Create a new disk image of a specific size.
 
-```
+```cherri
 enum storageUnit {
     'bytes',
     'KB',
@@ -71,6 +73,7 @@ enum storageUnit {
 
 makeSizedDiskImage(text name, variable contents, storageUnit ?diskSize = qty(1, "GB"), bool ?encrypt = false)
 ```
+{: .no-preview }
 
 **Only supported on macOS.**
 
@@ -80,7 +83,7 @@ makeSizedDiskImage(text name, variable contents, storageUnit ?diskSize = qty(1, 
 
 ### Take Interactive Screenshot
 
-```
+```cherri
 enum screenshotSelection {
     'Window',
     'Custom',
@@ -88,6 +91,7 @@ enum screenshotSelection {
 
 takeInteractiveScreenshot(screenshotSelection ?selection = "Window")
 ```
+{: .no-preview }
 
 **Only supported on macOS.**
 
@@ -97,9 +101,10 @@ takeInteractiveScreenshot(screenshotSelection ?selection = "Window")
 
 Only puts the Mac display to sleep, device remains awake.
 
-```
+```cherri
 displaySleep()
 ```
+{: .no-preview }
 
 **Only supported on macOS.**
 
@@ -111,9 +116,10 @@ displaySleep()
 
 Puts the Mac to sleep.
 
-```
+```cherri
 sleep()
 ```
+{: .no-preview }
 
 **Only supported on macOS.**
 
@@ -123,9 +129,10 @@ sleep()
 
 ### Start Screensaver
 
-```
+```cherri
 startScreensaver()
 ```
+{: .no-preview }
 
 **Only supported on macOS.**
 
@@ -133,9 +140,10 @@ startScreensaver()
 
 ### Run Apple Script
 
-```
+```cherri
 runAppleScript(rawtext script, variable ?input)
 ```
+{: .no-preview }
 
 **Only supported on macOS.**
 
@@ -143,9 +151,10 @@ runAppleScript(rawtext script, variable ?input)
 
 ### Run JavaScript for Automation
 
-```
+```cherri
 runJSAutomation(text script, variable ?input)
 ```
+{: .no-preview }
 
 **Only supported on macOS.**
 
@@ -153,9 +162,10 @@ runJSAutomation(text script, variable ?input)
 
 ### Run Shell Script
 
-```
+```cherri
 runShellScript(text script, variable ?input, text ?shell = "/bin/zsh", text ?inputMode = "to stdin")
 ```
+{: .no-preview }
 
 **Only supported on macOS.**
 
@@ -163,7 +173,7 @@ runShellScript(text script, variable ?input, text ?shell = "/bin/zsh", text ?inp
 
 ### Get Windows
 
-```
+```cherri
 enum windowSorting {
     'Title',
     'App Name',
@@ -183,6 +193,7 @@ enum sortOrder {
 
 getWindows(windowSorting ?sortBy, sortOrder ?orderBy, number ?limit)
 ```
+{: .no-preview }
 
 **Only supported on macOS.**
 
@@ -192,7 +203,7 @@ getWindows(windowSorting ?sortBy, sortOrder ?orderBy, number ?limit)
 
 Move a window to a defined position.
 
-```
+```cherri
 enum windowPosition {
     'Top Left',
     'Top Center',
@@ -208,6 +219,7 @@ enum windowPosition {
 
 moveWindow(variable window, windowPosition position, bool ?bringToFront = true)
 ```
+{: .no-preview }
 
 **Only supported on macOS.**
 
@@ -217,7 +229,7 @@ moveWindow(variable window, windowPosition position, bool ?bringToFront = true)
 
 Resize a window to defined size.
 
-```
+```cherri
 enum windowSize {
     'Fit Screen',
     'Top Half',
@@ -233,5 +245,6 @@ enum windowSize {
 
 resizeWindow(variable window, windowSize configuration)
 ```
+{: .no-preview }
 
 **Only supported on macOS.**

@@ -28,9 +28,10 @@ nav_order: 13
 
 Add music to library.
 
-```
+```cherri
 addToMusic(variable songs)
 ```
+{: .no-preview }
 
 ---
 
@@ -38,9 +39,10 @@ addToMusic(variable songs)
 
 Gets the currently playing song.
 
-```
+```cherri
 getCurrentSong()
 ```
+{: .no-preview }
 
 ---
 
@@ -48,7 +50,7 @@ getCurrentSong()
 
 Get a detail about a song.
 
-```
+```cherri
 enum musicDetail {
     'Title',
     'Album',
@@ -77,6 +79,7 @@ enum musicDetail {
 
 getMusicDetail(variable music, musicDetail detail)
 ```
+{: .no-preview }
 
 ---
 
@@ -84,7 +87,7 @@ getMusicDetail(variable music, musicDetail detail)
 
 Set music to play with modes for shuffle and repeat.
 
-```
+```cherri
 enum shuffleMode {
     'Off',
     'Songs',
@@ -98,6 +101,7 @@ enum repeatMode {
 
 playMusic(&variable music, shuffleMode ?shuffle, repeatMode ?repeat)
 ```
+{: .no-preview }
 
 ---
 
@@ -105,9 +109,10 @@ playMusic(&variable music, shuffleMode ?shuffle, repeatMode ?repeat)
 
 Prompt the user to select music.
 
-```
+```cherri
 selectMusic(bool ?selectMultiple = false)
 ```
+{: .no-preview }
 
 ## Playback
 
@@ -115,9 +120,10 @@ selectMusic(bool ?selectMultiple = false)
 
 Clear the queue.
 
-```
+```cherri
 clearUpNext()
 ```
+{: .no-preview }
 
 ---
 
@@ -125,9 +131,10 @@ clearUpNext()
 
 Press pause.
 
-```
+```cherri
 pause()
 ```
+{: .no-preview }
 
 ---
 
@@ -135,9 +142,10 @@ pause()
 
 Press play.
 
-```
+```cherri
 play()
 ```
+{: .no-preview }
 
 ---
 
@@ -145,9 +153,10 @@ play()
 
 Add music to play next in the queue.
 
-```
+```cherri
 playNext(variable music)
 ```
+{: .no-preview }
 
 ---
 
@@ -155,9 +164,10 @@ playNext(variable music)
 
 Add music to the end of the queue.
 
-```
+```cherri
 playLater(variable music)
 ```
+{: .no-preview }
 
 ---
 
@@ -165,7 +175,7 @@ playLater(variable music)
 
 Seek the currently playing media.
 
-```
+```cherri
 enum timeDuration {
     'hr',
     'min',
@@ -180,6 +190,7 @@ enum seekBehavior {
 
 seek(timeDuration ?timeInterval = qty(0, "sec"), seekBehavior ?behavior = "To Time")
 ```
+{: .no-preview }
 
 ---
 
@@ -187,9 +198,10 @@ seek(timeDuration ?timeInterval = qty(0, "sec"), seekBehavior ?behavior = "To Ti
 
 Go to the previous song.
 
-```
+```cherri
 skipBack()
 ```
+{: .no-preview }
 
 ---
 
@@ -197,25 +209,28 @@ skipBack()
 
 Go to the next song.
 
-```
+```cherri
 skipFwd()
 ```
+{: .no-preview }
 
 ---
 
 ### Toggle Play/Pause
 
-```
+```cherri
 togglePlayPause()
 ```
+{: .no-preview }
 
 ## Playlists
 
 ### Add to Playlist
 
-```
+```cherri
 addToPlaylist(text playlistName, variable songs)
 ```
+{: .no-preview }
 
 ---
 
@@ -223,6 +238,7 @@ addToPlaylist(text playlistName, variable songs)
 
 Gets songs from a playlist
 
-```
+```cherri
 getPlaylistSongs(variable playlistName): array
 ```
+{: .no-preview }

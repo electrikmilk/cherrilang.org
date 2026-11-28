@@ -57,7 +57,7 @@ const topic = askCloudLLM("Return the topic described in the text: {clipboardSum
 
 Generate an Image with a prompt using the Image Playground app.
 
-```
+```cherri
 enum imagePlaygroundStyle {
     'animation',
     'illustration',
@@ -78,6 +78,7 @@ enum saveToPlaygroundBehavior {
 
 generateImage(text prompt, variable ?image, imagePlaygroundStyle ?style = "animation", saveToPlaygroundBehavior ?saveToPlayground = "always")
 ```
+{: .no-preview }
 
 ## Language Models
 
@@ -85,7 +86,7 @@ generateImage(text prompt, variable ?image, imagePlaygroundStyle ?style = "anima
 
 Ask a Private Cloud AI model using a prompt. Follow up will open a follow-up prompt to the model. Allow search uses Broad World Knowledge, allowing the model to search the web for up-to-date information.
 
-```
+```cherri
 enum generativeResultType {
     'Text',
     'Number',
@@ -97,6 +98,7 @@ enum generativeResultType {
 
 askModel(text prompt, bool ?followUp = false, bool ?allowSearch = false, generativeResultType ?resultType = "Automatic")
 ```
+{: .no-preview }
 
 **Requires version 27 or later.**
 
@@ -106,7 +108,7 @@ askModel(text prompt, bool ?followUp = false, bool ?allowSearch = false, generat
 
 Ask a Private Cloud Pro AI model with increased reasoning using a prompt. May require subscription. Follow up will open a follow-up prompt to the model. Allow search uses Broad World Knowledge, allowing the model to search the web for up-to-date information.
 
-```
+```cherri
 enum generativeResultType {
     'Text',
     'Number',
@@ -118,6 +120,7 @@ enum generativeResultType {
 
 askProModel(text prompt, bool ?followUp = false, bool ?allowSearch = false, generativeResultType ?resultType = "Automatic")
 ```
+{: .no-preview }
 
 **Requires version 27 or later.**
 
@@ -127,7 +130,7 @@ askProModel(text prompt, bool ?followUp = false, bool ?allowSearch = false, gene
 
 Ask an On-Device LLM using a prompt. Follow up will open a follow-up prompt to the model.
 
-```
+```cherri
 enum generativeResultType {
     'Text',
     'Number',
@@ -139,6 +142,7 @@ enum generativeResultType {
 
 askDeviceLLM(text prompt, bool ?followUp = false, generativeResultType ?resultType = "Automatic")
 ```
+{: .no-preview }
 
 ---
 
@@ -146,7 +150,7 @@ askDeviceLLM(text prompt, bool ?followUp = false, generativeResultType ?resultTy
 
 Ask an On-Device LLM using a prompt. Follow up will open a follow-up prompt to the model.
 
-```
+```cherri
 enum generativeResultType {
     'Text',
     'Number',
@@ -158,6 +162,7 @@ enum generativeResultType {
 
 askDeviceModel(text prompt, bool ?followUp = false, generativeResultType ?resultType = "Automatic")
 ```
+{: .no-preview }
 
 **Requires version 26 or later.**
 
@@ -167,7 +172,7 @@ askDeviceModel(text prompt, bool ?followUp = false, generativeResultType ?result
 
 Ask Chat GPT using a prompt. Follow up will open a follow-up prompt to the model.
 
-```
+```cherri
 enum generativeResultType {
     'Text',
     'Number',
@@ -179,6 +184,7 @@ enum generativeResultType {
 
 askChatGPT(text prompt, bool ?followUp = false, generativeResultType ?resultType = "Automatic")
 ```
+{: .no-preview }
 
 **Requires version 26 or later.**
 
@@ -188,7 +194,7 @@ askChatGPT(text prompt, bool ?followUp = false, generativeResultType ?resultType
 
 Ask a Cloud AI model using a prompt. Follow up will open a follow-up prompt to the model.
 
-```
+```cherri
 enum LLMModel {
     'Private Cloud Compute',
     'Apple Intelligence on Device',
@@ -206,6 +212,7 @@ enum generativeResultType {
 
 askLLM(text prompt, LLMModel ?model = "Private Cloud Compute", bool ?followUp = false, generativeResultType ?resultType = "Automatic")
 ```
+{: .no-preview }
 
 **Deprecated as of version 26.**
 
@@ -215,7 +222,7 @@ askLLM(text prompt, LLMModel ?model = "Private Cloud Compute", bool ?followUp = 
 
 Ask a private cloud compute LLM using a prompt. Follow up will open a follow-up prompt to the model.
 
-```
+```cherri
 enum generativeResultType {
     'Text',
     'Number',
@@ -227,6 +234,7 @@ enum generativeResultType {
 
 askCloudLLM(text prompt, bool ?followUp = false, generativeResultType ?resultType = "Automatic")
 ```
+{: .no-preview }
 
 **Deprecated as of version 26.**
 
@@ -236,7 +244,7 @@ askCloudLLM(text prompt, bool ?followUp = false, generativeResultType ?resultTyp
 
 Adjust the tone of the text using Apple Intelligence Writing Tools.
 
-```
+```cherri
 enum textTone {
     'friendly',
     'professional',
@@ -245,6 +253,7 @@ enum textTone {
 
 adjustTextTone(text text, textTone tone): text
 ```
+{: .no-preview }
 
 ---
 
@@ -252,9 +261,10 @@ adjustTextTone(text text, textTone tone): text
 
 Generate list from text  using Apple Intelligence Writing Tools.
 
-```
+```cherri
 generateList(text text): text
 ```
+{: .no-preview }
 
 ---
 
@@ -262,9 +272,10 @@ generateList(text text): text
 
 Generate table from text using Apple Intelligence Writing Tools.
 
-```
+```cherri
 generateTable(text text): text
 ```
+{: .no-preview }
 
 ---
 
@@ -272,9 +283,10 @@ generateTable(text text): text
 
 Generate a proofread version of text using Apple Intelligence Writing Tools.
 
-```
+```cherri
 generateProofread(text text): text
 ```
+{: .no-preview }
 
 ---
 
@@ -282,9 +294,10 @@ generateProofread(text text): text
 
 Generate a rewritten version of text using Apple Intelligence Writing Tools.
 
-```
+```cherri
 generateRewrite(text text): text
 ```
+{: .no-preview }
 
 ---
 
@@ -292,9 +305,10 @@ generateRewrite(text text): text
 
 Generate a summarized version of text using Apple Intelligence Writing Tools.
 
-```
+```cherri
 generateSummary(text text): text
 ```
+{: .no-preview }
 
 ---
 
@@ -302,6 +316,7 @@ generateSummary(text text): text
 
 Generate a summary of key points of text using Apple Intelligence Writing Tools.
 
-```
+```cherri
 generateKeyPoints(text text): text
 ```
+{: .no-preview }

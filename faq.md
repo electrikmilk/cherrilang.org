@@ -120,9 +120,10 @@ rawAction("is.workflow.actions.alert", {
 
 Or, you could define a reusable action using [action definitions](/language/action-definitions):
 
-```
+```cherri
 action 'is.workflow.actions.setvariable' setVariable(text name: 'WFVariableName', variable input: 'WFInput')
 ```
+{: .no-preview }
 
 ### Types Legend
 

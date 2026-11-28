@@ -23,9 +23,10 @@ Actions in this category are automatically included.
 
 Add an explicit comment.
 
-```
+```cherri
 comment(rawtext text)
 ```
+{: .no-preview }
 
 ---
 
@@ -33,7 +34,7 @@ comment(rawtext text)
 
 Returns a count of `type` of items in `input`.
 
-```
+```cherri
 enum countType {
     'Items',
     'Characters',
@@ -44,6 +45,7 @@ enum countType {
 
 count(variable input, countType ?type = "Items"): number
 ```
+{: .no-preview }
 
 ---
 
@@ -51,9 +53,10 @@ count(variable input, countType ?type = "Items"): number
 
 Get the object of `class` from a variable.
 
-```
+```cherri
 getObjectOfClass(text class, variable from)
 ```
+{: .no-preview }
 
 ---
 
@@ -61,9 +64,10 @@ getObjectOfClass(text class, variable from)
 
 Get the type of input.
 
-```
+```cherri
 typeOf(variable input): text
 ```
+{: .no-preview }
 
 ---
 
@@ -71,9 +75,10 @@ typeOf(variable input): text
 
 Clear the current output.
 
-```
+```cherri
 nothing()
 ```
+{: .no-preview }
 
 ---
 
@@ -81,9 +86,10 @@ nothing()
 
 Create a number value.
 
-```
+```cherri
 number(variable number): number
 ```
+{: .no-preview }
 
 ---
 
@@ -91,9 +97,10 @@ number(variable number): number
 
 Stops the shortcut.
 
-```
+```cherri
 stop()
 ```
+{: .no-preview }
 
 ## Control Flow
 
@@ -101,9 +108,10 @@ stop()
 
 Wait a specified number of seconds.
 
-```
+```cherri
 wait(number seconds)
 ```
+{: .no-preview }
 
 ---
 
@@ -111,9 +119,10 @@ wait(number seconds)
 
 Wait for the user to return to Shortcuts.
 
-```
+```cherri
 waitToReturn()
 ```
+{: .no-preview }
 
 ## Notifications
 
@@ -121,9 +130,10 @@ waitToReturn()
 
 Shows an alert with text and optional title and an OK button to proceed.
 
-```
+```cherri
 alert(text alert, text ?title)
 ```
+{: .no-preview }
 
 ---
 
@@ -131,7 +141,7 @@ alert(text alert, text ?title)
 
 Ask for input with prompt, with optional inputType and defaultValue.
 
-```
+```cherri
 enum inputType {
     'Text',
     'Number',
@@ -143,6 +153,7 @@ enum inputType {
 
 prompt(text prompt, inputType ?inputType = "Text", text ?defaultValue, text ?multiline = true)
 ```
+{: .no-preview }
 
 ---
 
@@ -150,9 +161,10 @@ prompt(text prompt, inputType ?inputType = "Text", text ?defaultValue, text ?mul
 
 Shows an alert with text and optional title. It displays an OK button to proceed, and a cancel button that stops the Shortcut.
 
-```
+```cherri
 confirm(text alert, text ?title)
 ```
+{: .no-preview }
 
 ---
 
@@ -160,9 +172,10 @@ confirm(text alert, text ?title)
 
 Shows a custom notification message.
 
-```
+```cherri
 showNotification(text body, text ?title, bool ?playSound = true, variable ?attachment)
 ```
+{: .no-preview }
 
 ## Output
 
@@ -170,9 +183,10 @@ showNotification(text body, text ?title, bool ?playSound = true, variable ?attac
 
 Display input as a content graph.
 
-```
+```cherri
 contentGraph(variable input)
 ```
+{: .no-preview }
 
 ---
 
@@ -180,9 +194,10 @@ contentGraph(variable input)
 
 Stop and output `output`. Respond with response if there is nowhere to output.
 
-```
+```cherri
 mustOutput(text output, text response)
 ```
+{: .no-preview }
 
 ---
 
@@ -190,9 +205,10 @@ mustOutput(text output, text response)
 
 Stop and output `output`. Copy to the clipboard if there is nowhere to output.
 
-```
+```cherri
 outputOrClipboard(text output)
 ```
+{: .no-preview }
 
 ---
 
@@ -200,9 +216,10 @@ outputOrClipboard(text output)
 
 Preview `input` in Quick Look.
 
-```
+```cherri
 quicklook(variable input)
 ```
+{: .no-preview }
 
 ---
 
@@ -210,9 +227,10 @@ quicklook(variable input)
 
 Show `input`.
 
-```
+```cherri
 show(text input)
 ```
+{: .no-preview }
 
 ---
 
@@ -220,9 +238,10 @@ show(text input)
 
 Stop and output `output`. Do nothing if there is nowhere to output.
 
-```
+```cherri
 output(text output)
 ```
+{: .no-preview }
 
 ## Search
 
@@ -230,18 +249,20 @@ output(text output)
 
 Get results from search on iOS or iPadOS, and Spotlight on macOS.
 
-```
+```cherri
 search(text query, number ?limit = 5, array ?resultType = [Calendar Events Contacts Mail Messages Notes Photos Reminders Voice Recordings Bookmarks]): array
 ```
+{: .no-preview }
 ## Dictionaries
 
 ### Get Dictionary
 
 Get the dictionary from `input`.
 
-```
+```cherri
 getDictionary(variable input): dictionary
 ```
+{: .no-preview }
 
 ---
 
@@ -249,9 +270,10 @@ getDictionary(variable input): dictionary
 
 Get only the keys from the `dictionary`.
 
-```
+```cherri
 getKeys(dictionary dictionary): array
 ```
+{: .no-preview }
 
 ---
 
@@ -259,9 +281,10 @@ getKeys(dictionary dictionary): array
 
 For constants only, otherwise `dictionary['key']` syntax should be used.
 
-```
+```cherri
 getValue(dictionary dictionary, text key): variable
 ```
+{: .no-preview }
 
 ---
 
@@ -269,9 +292,10 @@ getValue(dictionary dictionary, text key): variable
 
 Get only the values from the `dictionary`.
 
-```
+```cherri
 getValues(dictionary dictionary): array
 ```
+{: .no-preview }
 
 ---
 
@@ -279,9 +303,10 @@ getValues(dictionary dictionary): array
 
 Set the value of `key` to `value` in `dictionary`.
 
-```
+```cherri
 setValue(variable dictionary, text key, text value): dictionary
 ```
+{: .no-preview }
 
 ## Items
 
@@ -289,9 +314,10 @@ setValue(variable dictionary, text key, text value): dictionary
 
 Get the name of an item.
 
-```
+```cherri
 getName(variable item)
 ```
+{: .no-preview }
 
 ---
 
@@ -299,9 +325,10 @@ getName(variable item)
 
 Set the name of an item.
 
-```
+```cherri
 setName(variable item, text name, bool ?includeFileExtension = false)
 ```
+{: .no-preview }
 
 ## Lists
 
@@ -309,9 +336,10 @@ setName(variable item, text name, bool ?includeFileExtension = false)
 
 Prompts the user to choose from a list.
 
-```
+```cherri
 chooseFromList(variable list, text ?prompt, bool ?selectMultiple = false, bool ?selectAll = false)
 ```
+{: .no-preview }
 
 ---
 
@@ -319,9 +347,10 @@ chooseFromList(variable list, text ?prompt, bool ?selectMultiple = false, bool ?
 
 Get first item in a list.
 
-```
+```cherri
 getFirstItem(variable list): variable
 ```
+{: .no-preview }
 
 ---
 
@@ -329,9 +358,10 @@ getFirstItem(variable list): variable
 
 Get the last item in a list.
 
-```
+```cherri
 getLastItem(variable list): variable
 ```
+{: .no-preview }
 
 ---
 
@@ -339,9 +369,10 @@ getLastItem(variable list): variable
 
 Get item from `list` at `index`. Keep in mind Shortcuts starts counting indexes at 1.
 
-```
+```cherri
 getListItem(variable list, number index): variable
 ```
+{: .no-preview }
 
 ---
 
@@ -349,9 +380,10 @@ getListItem(variable list, number index): variable
 
 Get items from a `list` between two indexes. Keep in mind Shortcuts starts counting indexes at 1.
 
-```
+```cherri
 getListItems(variable list, number start, number end): array
 ```
+{: .no-preview }
 
 ---
 
@@ -359,9 +391,10 @@ getListItems(variable list, number start, number end): array
 
 Get random item from list.
 
-```
+```cherri
 getRandomItem(variable list): variable
 ```
+{: .no-preview }
 
 ---
 
@@ -369,9 +402,10 @@ getRandomItem(variable list): variable
 
 Create an immutable array of text.
 
-```
+```cherri
 list(text ...listItem)
 ```
+{: .no-preview }
 
 ## Numbers
 
@@ -379,9 +413,10 @@ list(text ...listItem)
 
 Format number based on decimal place.
 
-```
+```cherri
 formatNumber(number number, number ?decimalPlaces = 2): number
 ```
+{: .no-preview }
 
 ---
 
@@ -389,9 +424,10 @@ formatNumber(number number, number ?decimalPlaces = 2): number
 
 Get numbers from input.
 
-```
+```cherri
 getNumbers(variable input): number
 ```
+{: .no-preview }
 
 ---
 
@@ -399,9 +435,10 @@ getNumbers(variable input): number
 
 Create a number value.
 
-```
+```cherri
 number(variable number): number
 ```
+{: .no-preview }
 
 ---
 
@@ -409,6 +446,7 @@ number(variable number): number
 
 Returns a random number between `min` and `max`.
 
-```
+```cherri
 randomNumber(number min, number max): number
 ```
+{: .no-preview }

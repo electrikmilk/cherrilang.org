@@ -27,9 +27,10 @@ Below are categories of standard Shortcut actions currently supported. Keep in m
 
 Each action page shows a call signature like this:
 
-```
+```cherri
 downloadURL(text url, dictionary! ?headers): variable
 ```
+{: .no-preview }
 
 | Part | Meaning |
 |---|---|

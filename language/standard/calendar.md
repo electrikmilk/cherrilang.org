@@ -30,9 +30,10 @@ nav_order: 3
 
 Creates an alarm at a specific time with a name, snooze allowance, and applicable weekdays.
 
-```
+```cherri
 createAlarm(text name, text time, bool ?allowsSnooze = true, array ?repeatWeekdays)
 ```
+{: .no-preview }
 
 ---
 
@@ -40,9 +41,10 @@ createAlarm(text name, text time, bool ?allowsSnooze = true, array ?repeatWeekda
 
 Deletes an alarm.
 
-```
+```cherri
 deleteAlarm(variable alarm)
 ```
+{: .no-preview }
 
 ---
 
@@ -50,9 +52,10 @@ deleteAlarm(variable alarm)
 
 Returns all of the alarms on the device.
 
-```
+```cherri
 getAlarms()
 ```
+{: .no-preview }
 
 ---
 
@@ -60,9 +63,10 @@ getAlarms()
 
 Toggle an alarm.
 
-```
+```cherri
 toggleAlarm(variable alarm, bool ?showWhenRun = true)
 ```
+{: .no-preview }
 
 ---
 
@@ -70,9 +74,10 @@ toggleAlarm(variable alarm, bool ?showWhenRun = true)
 
 Turn off an alarm.
 
-```
+```cherri
 turnOffAlarm(variable alarm, bool ?showWhenRun = true)
 ```
+{: .no-preview }
 
 ---
 
@@ -80,9 +85,10 @@ turnOffAlarm(variable alarm, bool ?showWhenRun = true)
 
 Turn on an alarm.
 
-```
+```cherri
 turnOnAlarm(variable alarm, bool ?showWhenRun = true)
 ```
+{: .no-preview }
 
 ## Calendars
 
@@ -90,9 +96,10 @@ turnOnAlarm(variable alarm, bool ?showWhenRun = true)
 
 Create a calendar with `name`.
 
-```
+```cherri
 addCalendar(text name)
 ```
+{: .no-preview }
 
 ---
 
@@ -100,7 +107,7 @@ addCalendar(text name)
 
 Edit a detail of an event. Provide an event, a detail to modify, and a new value for that detail.
 
-```
+```cherri
 enum editEventDetail {
     'Start Date',
     'End Date',
@@ -117,6 +124,7 @@ enum editEventDetail {
 
 editEvent(variable event, editEventDetail detail, text newValue)
 ```
+{: .no-preview }
 
 ---
 
@@ -124,7 +132,7 @@ editEvent(variable event, editEventDetail detail, text newValue)
 
 Get a detail of an event.
 
-```
+```cherri
 enum eventDetail {
     'Start Date',
     'End Date',
@@ -153,6 +161,7 @@ enum eventDetail {
 
 getEventDetail(variable event, eventDetail detail)
 ```
+{: .no-preview }
 
 ---
 
@@ -160,9 +169,10 @@ getEventDetail(variable event, eventDetail detail)
 
 Show `event` in the calendar app.
 
-```
+```cherri
 showInCalendar(variable event)
 ```
+{: .no-preview }
 
 ---
 
@@ -170,9 +180,10 @@ showInCalendar(variable event)
 
 Remove an event.
 
-```
+```cherri
 removeEvents(variable events, bool ?includeFutureEvents = false)
 ```
+{: .no-preview }
 
 ## Dates
 
@@ -180,7 +191,7 @@ removeEvents(variable events, bool ?includeFutureEvents = false)
 
 Adjust a date or get the start of a time period.
 
-```
+```cherri
 enum dateAdjustOperation {
     'Add',
     'Subtract',
@@ -204,6 +215,7 @@ enum dateUnit {
 
 adjustDate(text date, dateAdjustOperation operation, dateUnit ?unit): date
 ```
+{: .no-preview }
 
 ---
 
@@ -211,9 +223,10 @@ adjustDate(text date, dateAdjustOperation operation, dateUnit ?unit): date
 
 Get the current date.
 
-```
+```cherri
 currentDate(): date
 ```
+{: .no-preview }
 
 ---
 
@@ -221,9 +234,10 @@ currentDate(): date
 
 Create a date value from `date`. Example: October 5, 2022.
 
-```
+```cherri
 date(text date): date
 ```
+{: .no-preview }
 
 ---
 
@@ -231,9 +245,10 @@ date(text date): date
 
 Get dates from input.
 
-```
+```cherri
 getDates(variable input)
 ```
+{: .no-preview }
 
 ---
 
@@ -241,7 +256,7 @@ getDates(variable input)
 
 Get the date of a holiday, optionally specifically for a few past or future years.
 
-```
+```cherri
 enum holiday {
     'April Fools' Day',
     'Ash Wednesday',
@@ -299,6 +314,7 @@ enum holidayYear {
 
 getHolidayDate(holiday holiday, eventOccurrenceMode ?occurrenceMode = "Next Occurrence", holidayYear ?forYear): date
 ```
+{: .no-preview }
 
 ## Formatting
 
@@ -306,7 +322,7 @@ getHolidayDate(holiday holiday, eventOccurrenceMode ?occurrenceMode = "Next Occu
 
 Format a date using a standard or custom format.
 
-```
+```cherri
 enum dateFormats {
     'None',
     'Short',
@@ -320,6 +336,7 @@ enum dateFormats {
 
 formatDate(text date, dateFormats ?dateFormat = "Short", text ?customDateFormat): text
 ```
+{: .no-preview }
 
 ---
 
@@ -327,7 +344,7 @@ formatDate(text date, dateFormats ?dateFormat = "Short", text ?customDateFormat)
 
 Format a time using a standard or custom format.
 
-```
+```cherri
 enum timeFormats {
     'None',
     'Short',
@@ -338,6 +355,7 @@ enum timeFormats {
 
 formatTime(text time, timeFormats ?timeFormat = "Short"): text
 ```
+{: .no-preview }
 
 ---
 
@@ -345,7 +363,7 @@ formatTime(text time, timeFormats ?timeFormat = "Short"): text
 
 Format a timestamp using standard formats and/or a custom date format.
 
-```
+```cherri
 enum dateFormats {
     'None',
     'Short',
@@ -367,30 +385,34 @@ enum timeFormats {
 
 formatTimestamp(text date, dateFormats ?dateFormat = "Short", timeFormats ?timeFormat = "Short", text ?customDateFormat): text
 ```
+{: .no-preview }
 
 ## Reminders
 
 ### Add Quick Reminder
 
-```
+```cherri
 addQuickReminder()
 ```
+{: .no-preview }
 
 ---
 
 ### Open Reminders List
 
-```
+```cherri
 openRemindersList(variable list)
 ```
+{: .no-preview }
 
 ---
 
 ### Remove Reminders
 
-```
+```cherri
 removeReminders(variable reminders)
 ```
+{: .no-preview }
 
 ## Timers
 
@@ -398,7 +420,7 @@ removeReminders(variable reminders)
 
 Creates a new timer.
 
-```
+```cherri
 enum timeDuration {
     'hr',
     'min',
@@ -407,3 +429,4 @@ enum timeDuration {
 
 startTimer(timeDuration ?duration = qty(0, "min"))
 ```
+{: .no-preview }
