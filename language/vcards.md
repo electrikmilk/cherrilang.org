@@ -26,7 +26,7 @@ It uses the arguments at compile time using `title` as the name, the `subtitle` 
 
 The example below uses this built-in action to make a vCard menu.
 
-```ruby
+```cherri
 /* Generate items */
 @items = []
 repeat i for 3 {
@@ -55,7 +55,7 @@ This accepts base64 encoded image data.
 
 To use a local image file, use the output of the built-in [embedFile()](/language/standard/builtin#base64-encode-file) action to encode that file, then use it in a VCard using a variable reference.
 
-```ruby
+```cherri
 #include 'actions/device'
 
 /* (Declared for the demo) */

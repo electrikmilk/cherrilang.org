@@ -18,7 +18,7 @@ nav_order: 7
 
 Use the following syntax:
 
-```ruby
+```cherri
 @intVar = 5
 if @intVar > 6 {
 
@@ -50,7 +50,7 @@ The first operand of the if statement must be a variable. The second can optiona
 
 For these conditional operators, you can compare the reference, or if checking for no value, prepend with a `!`.
 
-```ruby
+```cherri
 @variable: text
 /* Has Any Value */
 if @variable {
@@ -66,7 +66,7 @@ if !@variable {
 
 This checks if `intVar` is between `5` and `7`.
 
-```ruby
+```cherri
 @intVar = 5
 if @intVar <> 5 7 {
 
@@ -82,7 +82,7 @@ You can use multiple conditions by separating each condition with the same logic
 
 To be clear, this is a limitation of how this has been implemented in Shortcuts; only "Any" (`||`) or "All" (`&&`) are allowed for logical comparison of conditions.
 
-```ruby
+```cherri
 @textVar = "test"
 @intVar = 1
 if @textVar == "test" && @intVar == 1 {
@@ -100,7 +100,7 @@ if @textVar == "test" || @intVar == 1 {
 
 Use the following syntax:
 
-```ruby
+```cherri
 @items: array
 repeat i for 6 {
     @items += "Item {@i}"
@@ -109,7 +109,7 @@ repeat i for 6 {
 
 **Example:**
 
-```ruby
+```cherri
 repeat i for 20 {
 	const divThree = @i % 3
 	const divFive = @i % 5
@@ -134,7 +134,7 @@ The number of repetitions can also be a variable, as long as it evaluates to a n
 
 Use the following syntax:
 
-```ruby
+```cherri
 @items = list("item 1","item 2","item 3")
 for item in @items {
     alert(@item)
@@ -165,7 +165,7 @@ Conditonals can be used to create conditional output to a reference:
 
 This is functionally equivilent to a ternary expression.
 
-```ruby
+```cherri
 #include 'actions/network'
 
 @deviceModel = "{Device['Model']}"
@@ -180,7 +180,7 @@ show("{connectionName}")
 
 Menus can be used almost like a switch statement but with user input:
 
-```ruby
+```cherri
 #include 'actions/device'
 #include 'actions/sharing'
 
@@ -196,7 +196,7 @@ show("{deviceDetail}")
 
 Repeat and For will accumulate an array using the returned values.
 
-```ruby
+```cherri
 const repeated = repeat i for 6 {
     number(@i)
 }
@@ -204,7 +204,7 @@ const repeated = repeat i for 6 {
 show("{repeated}")
 ```
 
-```ruby
+```cherri
 @items = ["Item 1", "Item 2", "Item 3"]
 const map = for item in @items {
     number(@item)

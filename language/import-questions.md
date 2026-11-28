@@ -23,7 +23,7 @@ Normally, the title of the alert is empty. Shortcuts display question values thi
 
 Click on the info circle in the preview and go to the Setup tab to see the defined import/setup question.
 
-```ruby
+```cherri
 #question name "Enter Your Name" "Siri"
 
 prompt("Are you sure?")

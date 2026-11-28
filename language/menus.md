@@ -18,7 +18,7 @@ nav_order: 8
 
 The syntax for a menu is very similar to a `switch` statement. Use the following syntax to create a menu:
 
-```ruby
+```cherri
 menu "Prompt" {
     item "Item 1":
         /* do stuff if selected... */
@@ -35,13 +35,13 @@ Create a variable with a `list()` action as its value.
 
 Like in Shortcuts, each item must be text, but you can still use inline variables.
 
-```ruby
+```cherri
 @list = list("Item 1", "Item 2", "Item 3")
 ```
 
 Then, use the `chooseFromList()` action with the list and prompt.
 
-```ruby
+```cherri
 @list = list("Item 1", "Item 2", "Item 3")
 @chosenItem = chooseFromList(@list,"Choose a item")
 ```

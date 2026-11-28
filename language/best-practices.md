@@ -28,7 +28,7 @@ This is done automatically for statements, such as if/else, menu, etc. to clear 
 
 Here is an example of a pre-defined array.
 
-```ruby
+```cherri
 @someArray = ["Test", 5, {}, 8]
 ```
 
@@ -54,14 +54,14 @@ Notes on reducing the action count and file size of compiled Shortcuts.
 
 Using constants when applicable allows you to reference the output of an action instead of assigning it to a variable. For every variable you never mutate the value of, you can reduce your Shortcut by 1 action. This is not a lot if you have one variable, but it adds up the more variables you add to a Shortcut.
 
-```ruby
+```cherri
 const immutable = 5
 show("{immutable}")
 ```
 
 Setting a value that will never change to a variable uses more actions and likely more memory at runtime to store the variable. Use the existing output of an action, do not assign it to a variable unless you will need to modify the output.
 
-```ruby
+```cherri
 @mutable = 5
 show("Number result: {@mutable}")
 ```
@@ -80,7 +80,7 @@ Notes on ensuring your Cherri code compiles as quickly as possible.
 
 Whenever possible when declaring variables with empty values, rather than setting an empty value either do not set any value or type, set it to `nil`, or declare the type of the variable value.
 
-```ruby
+```cherri
 /* slowest, sets empty value of type */
 @text = ""
 @array = []

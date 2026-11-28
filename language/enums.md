@@ -101,7 +101,7 @@ hash(variable input, hashType ?type = "MD5"): text
 
 When calling `hash()`, pass one of the declared string values as the argument:
 
-```ruby
+```cherri
 #include 'actions/crypto'
 
 @input = "Hello, Cherri!"

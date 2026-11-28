@@ -23,7 +23,7 @@ nav_order: 1
     </span>
 </div>
 
-```ruby
+```cherri
 /* Hello, Cherri! */
 
 #define glyph smileyFace
@@ -32,6 +32,7 @@ nav_order: 1
 @message = "Hello!"
 alert("Message: {@message}", "Alert")
 ```
+{: .preview-header }
 
 ## Why Cherri?
 
@@ -104,7 +105,7 @@ Cherri is designed to be easy to learn and use, and is likely similar to a langu
 
 As Magic Variables cannot be changed, use the typical constant syntax found in many languages to use the output of an action directly.
 
-```ruby
+```cherri
 const int = 37
 show("{int}")
 ```
@@ -127,7 +128,7 @@ Include multiple files and files within folders, etc., to create and maintain la
 
 Functions run within their own scope at the top of the Shortcut, called via the Run Shortcut action.
 
-```ruby
+```cherri
 function myFunc(text test) {
     output("{@test}")
 }
@@ -142,7 +143,7 @@ show("{@result}")
 
 Define your own version of Standard actions or 3rd party actions.
 
-```ruby
+```cherri
 action 'alert' showConfirm(text alert: 'WFAlertActionMessage')
 
 showConfirm("Are you sure?")
@@ -179,7 +180,7 @@ myFunc("Test")
 
 Macros exist to copy and paste code automatically at compile-time.
 
-```ruby
+```cherri
 #include 'actions/network'
 
 copy checkConnection {
@@ -200,7 +201,7 @@ paste checkConnection
 
 Add a single custom-implemented or 3rd party action into your Shortcut with a Raw Action.
 
-```ruby
+```cherri
 rawAction("is.workflow.actions.gettext", {
      "WFTextActionText": "Hello, world!"
 })
@@ -212,7 +213,7 @@ rawAction("is.workflow.actions.gettext", {
 
 Creates a text action in the VCard format based on the arguments. It also supports images.
 
-```ruby
+```cherri
 makeVCard("Title", "Subtitle")
 ```
 
@@ -222,7 +223,7 @@ makeVCard("Title", "Subtitle")
 
 Types are checked to match Shortcuts to ensure the compiled Shortcut will work when run and warn you when your defined types are used incorrectly.
 
-```ruby
+```cherri
 /* Declared types */
 @string: text
 @integer: number

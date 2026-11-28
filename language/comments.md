@@ -41,7 +41,7 @@ Comments are not included by default in the Shortcut to help reduce the size of 
 
 This is useful for Shortcuts where the comments in your code are not relevant to the user of the Shortcut.
 
-```ruby
+```cherri
 // ...
 nothing()
 // TODO: Fix weird bug here
@@ -59,7 +59,7 @@ Use the `--comments` (`-c`) argument to include your comments as actions. If you
 
 You can use the comment action to explicitly add a comment action without including your slash syntax comments.
 
-```ruby
+```cherri
 comment('This will always show up in the Shortcut.')
 // This will not show up in the shortcut (unless you use the comment argument).
 comment('

@@ -60,7 +60,7 @@ Build the [Cherri macOS app](https://github.com/electrikmilk/cherri-macos-app) f
 
 Create a new file called `hello.cherri`:
 
-```ruby
+```cherri
 /* Hello, World! Shortcut */
 
 #define glyph smileyFace
@@ -100,7 +100,7 @@ On macOS, Shortcuts are signed automatically. On Linux or Windows, add `--hubsig
 
 ## Adding Variables and Logic
 
-```ruby
+```cherri
 #define glyph personSpeech
 #define color purple
 
@@ -123,7 +123,7 @@ Compile and transfer to your device — it will ask for your name and greet you 
 
 ## Using Standard Actions
 
-```ruby
+```cherri
 #include 'actions/device'
 
 #define glyph phone
@@ -141,7 +141,7 @@ show("Device: {deviceName}\nModel: {model}\nOS: {osVersion}\nBattery: {battery}%
 
 ## Working with Functions
 
-```ruby
+```cherri
 #define glyph calculator
 #define color green
 
@@ -177,14 +177,14 @@ Prints stack traces, verbose compilation info, and outputs a `.plist` file for i
 
 ### Add Show Actions
 
-```ruby
+```cherri
 @number = 42
 show("Debug: number = {@number}")
 ```
 
 ### Check Variable Types
 
-```ruby
+```cherri
 @myVar: text
 @myVar += "test"
 ```

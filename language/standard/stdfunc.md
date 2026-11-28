@@ -28,7 +28,7 @@ chooseFromVCard(array items, text prompt)
 
 **Example Usage**
 
-```ruby
+```cherri
 #include 'stdfunc'
 
 #include 'actions/text'
@@ -54,7 +54,7 @@ runJS(text script)
 
 **Basic Usage**
 
-```ruby
+```cherri
 #include 'stdfunc'
 
 #include 'actions/scripting'
