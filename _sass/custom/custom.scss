@@ -161,8 +161,16 @@ a code, td a, th a {
     display: block;
     text-align: center;
 
+    & + & {
+        margin-top: 0.5rem;
+    }
+
     @include mq(md) {
         display: inline-block;
+
+        & + & {
+            margin-top: 0;
+        }
     }
 }
 

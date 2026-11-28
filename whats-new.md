@@ -27,7 +27,8 @@ Three big upgrades to the language and its tools.
 - **Better includes** - Include paths resolve relative to the file that includes them, and includes are faster.
 - **Package fixes and improvements** - Installing a package also installs its dependencies, and a package's files and includes stay inside its own folder.
 
-[View full release notes](https://github.com/electrikmilk/cherri/releases){: .btn .btn-primary .hero-button }
+[Try Cherri](https://playground.cherrilang.org){: .btn .btn-primary .hero-button target="_blank" }
+[Install](/install){: .btn .hero-button }
 {: .text-center .fs-5 }
 
 ---
