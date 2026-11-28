@@ -22,8 +22,23 @@ nav_order: 1
 #define glyph smileyFace
 #define color yellow
 
-@message = "Hello!"
-alert("Message: {@message}", "Alert")
+#include 'actions/math'
+
+function greet(text name) {
+    output("Hello, {@name}!")
+}
+
+const roll = randomNumber(1, 6)
+
+if roll == 6 {
+    alert(greet("winner"), "Jackpot")
+} else if roll >= 4 {
+    show("Nice roll: {roll}")
+} else {
+    repeat i for 7 - roll {
+        show("Try again ({i})")
+    }
+}
 ```
 
 ## Why Cherri?
