@@ -26,43 +26,46 @@ Use expressions, action calls and variables wherever you need a value.
 An expression can start with a variable, a constant, a group in parentheses or an action call, with no parentheses needed around the whole expression.
 
 ```ruby
-@base = 5
-const five = 5
+@price = 20
+const quantity = 3
 
-const fromVariable = @base + 3
-const fromConstant = five + 3
-const grouped = (@base + 5) * 2
+const fromVariable = @price + 5
+const fromConstant = quantity * 2
+const grouped = (@price + 5) * quantity
+const fromAction = randomNumber(1, 6) + quantity
 ```
 
 Use an expression wherever a value is expected, including action arguments, conditions, repeat counts, and array and dictionary items.
 
 ```ruby
-@base = 5
+@price = 20
+@quantity = 3
 
-const asArgument = number(@base + 1)
+const withTax = number(@price * @quantity * 1.1)
 
-if @base + 1 > 5 {
-    show("Greater")
+if @price * @quantity > 50 {
+    alert("Free shipping on this order!", "Nice")
 }
 
-repeat i for @base + 1 {
-    show("{i}")
+repeat i for @quantity + 1 {
+    show("Box {i}")
 }
 
-@values = [@base + 1, @base + 2]
-@totals = {"total": @base + 1}
+@prices = [@price, @price * 2, @price * 3]
+@summary = {"subtotal": @price * @quantity, "shipping": @quantity * 2}
 ```
 
 Compound assignment accepts a variable, an expression or an action call as its value.
 
 ```ruby
-@base = 5
-@words = list("a", "b", "c")
+@score = 10
+@bonus = 5
+@rolls = [randomNumber(1, 6), randomNumber(1, 6)]
 
-@total = 3
-@total += @base
-@total -= 1 + 1
-@total *= count(@words)
+@score += @bonus
+@score *= 1 + 1
+@score += count(@rolls)
+@score -= randomNumber(1, 3)
 ```
 
 See [Operators](/language/operators) for every arithmetic and assignment operator.
@@ -72,15 +75,16 @@ See [Operators](/language/operators) for every arithmetic and assignment operato
 Call an action inside an expression, an action argument, an array or a dictionary. Cherri adds the action just before the statement and uses its output.
 
 ```ruby
+#include 'actions/device'
+#include 'actions/math'
 #include 'actions/text'
 
-@words = list("a", "b", "c")
+show(uppercase(getDeviceDetail("Device Name")))
 
-const nextCount = count(@words) + 1
-const upper = uppercase(text("hello"))
+const average = round((randomNumber(1, 10) + randomNumber(1, 10)) / 2)
 
-@items = ["a", text("b")]
-@labels = {"label": text("hello")}
+@dice = [randomNumber(1, 6), randomNumber(1, 6), randomNumber(1, 6)]
+@device = {"name": getDeviceDetail("Device Name"), "battery": getBatteryLevel()}
 ```
 
 ## Variables in arrays and dictionaries
@@ -88,9 +92,12 @@ const upper = uppercase(text("hello"))
 Use variables and constants as items in arrays and as values in dictionaries.
 
 ```ruby
-@name = "item"
-const label = text("const item")
+#include 'actions/calendar'
 
-@items = [@name, label]
-@records = [{"value": @name}]
+@name = "Cherri"
+const version = 3
+const released = currentDate()
+
+@tags = [@name, "Shortcuts", version]
+@release = {"name": @name, "version": version, "date": released, "tags": @tags}
 ```
