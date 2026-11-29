@@ -167,65 +167,6 @@ a code, td a, th a {
     }
 }
 
-.benchmark-chart {
-    padding: 1rem;
-
-    figcaption {
-        color: $grey-dk-000;
-        margin-bottom: 0.5rem;
-    }
-}
-
-.benchmark-note {
-    color: $grey-dk-000;
-    font-size: 0.8125rem;
-    line-height: 1.5;
-
-    code {
-        color: $body-text-color;
-    }
-}
-
-.benchmark-rows {
-    display: grid;
-    gap: 0.5rem;
-}
-
-.benchmark-row {
-    display: grid;
-    align-items: center;
-    column-gap: 0.5rem;
-    border-left: 1px solid $grey-dk-100;
-}
-
-.benchmark-label {
-    display: grid;
-    font-size: 0.875rem;
-    font-weight: bold;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-
-    > * {
-        grid-area: 1 / 1;
-    }
-}
-
-.benchmark-label-sizer {
-    visibility: hidden;
-}
-
-.benchmark-bar {
-    padding: 0.25rem 0.5rem;
-    border-radius: 0 0.3rem 0.3rem 0;
-    background: color-mix(in oklch, $lightest-green, $cherri-green-dark-mode var(--bar-shade));
-    color: #000;
-    font-style: italic;
-    text-align: right;
-    white-space: nowrap;
-    font-size: 0.8125rem;
-    font-variant-numeric: tabular-nums;
-}
-
 .tool-grid {
     display: grid;
     gap: 1rem;

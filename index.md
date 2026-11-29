@@ -41,32 +41,6 @@ alert("Message: {@message}", "Alert")
 </span>
 </div>
 
-{% assign benchmarks = site.data.benchmarks %}
-{% assign headline_size = benchmarks.sizes | where: "actions", benchmarks.headline.actions | first %}
-{% assign slowest_ms = benchmarks.sizes | map: "min_ms" | sort | last %}
-{% assign most_actions = benchmarks.sizes | map: "actions" | sort | last %}
-{% capture widest_actions_label %}{% include number_with_commas.html number=most_actions %} actions{% endcapture %}
-## How fast is it?
-
-Cherri {{ benchmarks.cherri.version }} compiles {% include number_with_commas.html number=headline_size.actions %} actions in {% include benchmark_time.html ms=headline_size.min_ms %}, about {{ headline_size.actions | times: 1.0 | divided_by: headline_size.min_ms | round }}k actions per second.
-
-<figure class="box benchmark-chart">
-<figcaption>Fastest compile time by number of actions</figcaption>
-<div class="benchmark-rows">
-{%- for size in benchmarks.sizes %}
-{%- assign last_bar_index = forloop.length | minus: 1 %}
-{%- assign bar_share = size.min_ms | times: 100.0 | divided_by: slowest_ms %}
-<div class="benchmark-row" style="grid-template-columns: {{ bar_share }}fr max-content {{ 100 | minus: bar_share }}fr; --bar-shade: {{ forloop.index0 | times: 100.0 | divided_by: last_bar_index }}%">
-<span class="benchmark-bar">{% include benchmark_time.html ms=size.min_ms %}</span>
-<span class="benchmark-label"><span>{% include number_with_commas.html number=size.actions %} actions</span><span class="benchmark-label-sizer" aria-hidden="true">{{ widest_actions_label }}</span></span>
-</div>
-{%- endfor %}
-</div>
-</figure>
-
-Measured on {{ benchmarks.machine.cpu }}, {{ benchmarks.machine.os }}, {{ benchmarks.machine.go }}, on {{ benchmarks.measured_on }}. Cherri {{ benchmarks.cherri.version }} built from `{{ benchmarks.cherri.ref }}` at commit `{{ benchmarks.cherri.commit }}`. Each time is the fastest wall-clock time of the whole cherri process, with signing skipped, out of {{ benchmarks.method.measured_runs }} runs after {{ benchmarks.method.warmup_runs }} warmup runs. The programs mix variables, constants, math, if/else, repeat and for-each loops.
-{: .benchmark-note }
-
 ## Tools
 
 <div class="tool-grid">
