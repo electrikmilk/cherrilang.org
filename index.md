@@ -104,7 +104,7 @@ if roll == 6 {
 
 Cherri {{ benchmarks.cherri.version }} compiles {% include number_with_commas.html number=headline_size.actions %}
 actions in {% include benchmark_time.html ms=headline_size.min_ms %}, about {{ headline_size.actions | times: 1.0 |
-divided_by: headline_size.min_ms | round }}k actions per second.
+divided_by: headline_size.min_ms | round }}k actions per second. Times vary with signing.
 
 <figure class="box benchmark-chart">
 <figcaption>Fastest compile time by number of actions</figcaption>
