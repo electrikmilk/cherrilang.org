@@ -281,20 +281,25 @@ thead th {
         grid-row: brand-start / hero-end;
         z-index: -1;
         pointer-events: none;
-        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 8rem),
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.4) 4rem, transparent 9rem),
         linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
         url("/assets/home-hero.webp") 65% 37% / cover;
         mask-image: linear-gradient(to bottom, #000 75%, rgba(0, 0, 0, 0.55) 88%, transparent);
     }
 
+    // Placed in the hero's grid area so it sits along the hero's bottom edge. The mask fades it
+    // out by that edge, or its blur would spill below and be cut off by the sidebar.
     &::after {
         content: "";
         position: absolute;
-        top: -8rem;
+        bottom: 0;
         left: 0;
         z-index: -1;
+        grid-column: 1 / -1;
+        grid-row: hero;
         width: 100%;
-        height: 11rem;
+        height: 10rem;
+        mask-image: linear-gradient(transparent, #000 60%, transparent);
         pointer-events: none;
         background: linear-gradient(90deg, $red-100, $cherri-purple-300, $cherri-blue-300, $lightest-green,
             $cherri-yellow-300, $red-100) 0 0 / 200% 100%;
