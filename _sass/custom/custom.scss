@@ -282,7 +282,7 @@ thead th {
         pointer-events: none;
         background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 8rem),
         linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
-        url("/assets/home-hero.webp") center 30% / cover;
+        url("/assets/home-hero.webp") center / cover;
         mask-image: linear-gradient(to bottom, #000 75%, rgba(0, 0, 0, 0.55) 88%, transparent);
     }
 
@@ -317,6 +317,11 @@ thead th {
 
         &.nav-open {
             display: block;
+        }
+
+        // White for contrast against the photo
+        .search-input, .search-input::placeholder, .search-icon, .aux-nav .site-button {
+            color: $white;
         }
     }
 
