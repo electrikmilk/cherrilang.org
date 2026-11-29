@@ -274,6 +274,7 @@ thead th {
     }
 
     // Layers top to bottom: header scrim, overall dim, photo. The mask melts it into the page.
+    // The position keeps the splash, right of centre in the photo, in view at every width.
     &::before {
         content: "";
         grid-column: 1 / -1;
@@ -282,7 +283,7 @@ thead th {
         pointer-events: none;
         background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 8rem),
         linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
-        url("/assets/home-hero.webp") center / cover;
+        url("/assets/home-hero.webp") 65% 37% / cover;
         mask-image: linear-gradient(to bottom, #000 75%, rgba(0, 0, 0, 0.55) 88%, transparent);
     }
 
