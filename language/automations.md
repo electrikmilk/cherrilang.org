@@ -2,7 +2,7 @@
 title: Automations
 layout: default
 parent: Documentation
-nav_order: 20
+nav_order: 21
 ---
 
 # Automations
