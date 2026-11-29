@@ -351,22 +351,57 @@ thead th {
     position: relative;
 }
 
+// Liquid glass from Framework7's iOS theme, as used in the playground. The dark glass is used
+// in both site themes because the hero photo is always dark.
+$glass-bg-color: rgba(50, 50, 50, 0.5);
+$glass-shadow: inset -2px -2px 0.5px -2.5px rgba(255, 255, 255, 0.4),
+    inset 3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.4),
+    inset 2px 2px 0.5px -2px #262626,
+    inset -2px -2px 0.5px -2px #262626,
+    inset 0 0 5px 1px #141414,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 0 10px 0 rgba(255, 255, 255, 0.075),
+    inset 0 0 24px 0 rgba(255, 255, 255, 0.05),
+    0 0 25px 0 rgba(0, 0, 0, 0.15);
+// Framework7's light FAB glass, which keeps the fill opaque so the dark label stays readable
+$glass-shadow-tinted: inset -3px -3px 0 -3.5px #fff,
+    inset 3px 3px 0 -3.5px #fff,
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.5),
+    inset 3px 3px 10px -2px $btn-primary-color,
+    inset -3px -3px 10px -2px $btn-primary-color,
+    inset 0 0 5px 1px #fff,
+    0 0 15px 4px rgba(0, 0, 0, 0.2);
+$hero-button-focus-ring: 0 0 0.5rem $cherri-red;
+
 .photo-hero {
     color: $white;
     text-shadow: 0 0.1rem 0.75rem rgba(0, 0, 0, 0.6);
 
     .btn {
         text-shadow: none;
+        border-radius: 9999px;
+        backdrop-filter: saturate(180%) blur(16px);
+    }
+
+    .btn-primary {
+        box-shadow: $glass-shadow-tinted;
+
+        &:focus {
+            box-shadow: $glass-shadow-tinted, $hero-button-focus-ring;
+        }
     }
 
     .btn:not(.btn-primary) {
         color: $white;
-        background: rgba($white, 0.15);
-        box-shadow: none;
-        backdrop-filter: blur(0.5rem);
+        background: $glass-bg-color;
+        box-shadow: $glass-shadow;
 
         &:hover {
-            background: rgba($white, 0.25);
+            background: rgba(80, 80, 80, 0.5);
+        }
+
+        &:focus {
+            box-shadow: $glass-shadow, $hero-button-focus-ring;
         }
     }
 }
