@@ -316,8 +316,11 @@ thead th {
         grid-area: side;
     }
 
+    // The theme's auto margins would size it to its content instead of the grid column, so long
+    // code lines would widen the page on phones and centre it in the column on desktop
     > .main {
         grid-area: main;
+        margin: 0;
     }
 
     @include mq(md) {
@@ -339,11 +342,6 @@ thead th {
             align-self: start;
             width: auto;
             height: 100vh;
-        }
-
-        // Matches the theme's selector so it outranks its sidebar offset
-        .side-bar + .main {
-            margin-left: 0;
         }
     }
 }
