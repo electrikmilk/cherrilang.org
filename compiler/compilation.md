@@ -47,7 +47,7 @@ flowchart TD
 
 1. Install and include packages, if there is an `info.plist` in the current directory.
 2. Add `#include 'actions/basic'` to the top.
-3. Resolve every `#include`. See [Includes and packages](/compiler/includes-and-packages).
+3. Resolve every `#include`.
 4. Collect [import actions](/language/import-actions).
 5. Expand [copy and paste](/language/copy-paste) macros.
 6. Collect [action definitions](/language/action-definitions).
