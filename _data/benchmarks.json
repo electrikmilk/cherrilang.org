@@ -17,41 +17,65 @@
     "statistic": "median wall-clock time of the whole cherri process with signing skipped"
   },
   "headline": {
-    "text": "725 actions in 18 ms",
+    "text": "725 actions in 19 ms",
     "actions": 725,
-    "median_ms": 18.5,
-    "actions_per_second": 39099
+    "median_ms": 18.8,
+    "actions_per_second": 38662
   },
   "sizes": [
     {
       "actions": 29,
-      "median_ms": 12.0,
-      "min_ms": 11.7,
-      "actions_per_second": 2422
+      "median_ms": 12.3,
+      "min_ms": 11.8,
+      "actions_per_second": 2359
     },
     {
       "actions": 145,
-      "median_ms": 13.6,
-      "min_ms": 12.9,
-      "actions_per_second": 10699
+      "median_ms": 13.1,
+      "min_ms": 12.8,
+      "actions_per_second": 11078
     },
     {
       "actions": 290,
-      "median_ms": 15.1,
+      "median_ms": 14.2,
       "min_ms": 13.7,
-      "actions_per_second": 19146
+      "actions_per_second": 20372
     },
     {
       "actions": 725,
-      "median_ms": 18.5,
-      "min_ms": 18.1,
-      "actions_per_second": 39099
+      "median_ms": 18.8,
+      "min_ms": 18.0,
+      "actions_per_second": 38662
+    },
+    {
+      "actions": 986,
+      "median_ms": 24.3,
+      "min_ms": 21.2,
+      "actions_per_second": 40567
+    },
+    {
+      "actions": 2001,
+      "median_ms": 40.3,
+      "min_ms": 32.3,
+      "actions_per_second": 49616
+    },
+    {
+      "actions": 2987,
+      "median_ms": 47.4,
+      "min_ms": 46.0,
+      "actions_per_second": 62989
+    },
+    {
+      "actions": 4002,
+      "median_ms": 69.0,
+      "min_ms": 63.8,
+      "actions_per_second": 57966
     },
     {
       "actions": 4988,
-      "median_ms": 91.4,
-      "min_ms": 87.2,
-      "actions_per_second": 54574
+      "median_ms": 92.6,
+      "min_ms": 89.3,
+      "actions_per_second": 53852
     }
   ]
 }
