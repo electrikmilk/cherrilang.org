@@ -183,7 +183,7 @@ thead th {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero, .cherri-3.hero img, body:has(.photo-hero)::after {
+    .hero, .cherri-3.hero img, .photo-hero::after {
         animation: none;
     }
 }
@@ -254,8 +254,14 @@ thead th {
     vertical-align: -0.15em;
 }
 
-// The homepage photo and aurora sit behind the whole top of the page, sidebar and header included
-body:has(.photo-hero) {
+// The homepage hero spans the full width above the sidebar and page
+.photo-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: $white;
+    text-shadow: 0 0.1rem 0.75rem rgba(0, 0, 0, 0.6);
+
     &::before, &::after {
         content: "";
         position: absolute;
@@ -265,15 +271,13 @@ body:has(.photo-hero) {
         pointer-events: none;
     }
 
-    // Layers top to bottom: header scrim, sidebar scrim, overall dim, photo. The mask melts it into the page.
+    // The mask melts the dimmed photo into the page below
     &::before {
         top: 0;
-        height: 34rem;
-        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 8rem),
-        linear-gradient(to right, rgba(0, 0, 0, 0.55), transparent 22rem),
-        linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+        height: 100%;
+        background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
         url("/assets/home-hero.webp") center 30% / cover;
-        mask-image: linear-gradient(to bottom, #000 50%, rgba(0, 0, 0, 0.55) 72%, rgba(0, 0, 0, 0.15) 88%, transparent);
+        mask-image: linear-gradient(to bottom, #000 60%, rgba(0, 0, 0, 0.55) 80%, rgba(0, 0, 0, 0.15) 92%, transparent);
     }
 
     &::after {
@@ -286,22 +290,6 @@ body:has(.photo-hero) {
         opacity: 0.4;
         animation: aurora-flow 20s linear infinite;
     }
-
-    .side-bar {
-        background: transparent;
-    }
-
-    // Matches the theme's selector so it outranks its header background
-    .side-bar + .main .main-header {
-        background: transparent;
-    }
-}
-
-// The scrim follows the text block rather than the page so it stays centred behind it
-.photo-hero {
-    color: $white;
-    text-shadow: 0 0.1rem 0.75rem rgba(0, 0, 0, 0.6);
-    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent);
 
     .btn {
         text-shadow: none;
@@ -319,11 +307,13 @@ body:has(.photo-hero) {
     }
 }
 
+// The scrim follows the text block rather than the hero so it stays centred behind it
 .photo-hero-content {
     max-width: 48rem;
     margin: 0 auto;
-    padding: 3rem 1.25rem 6rem;
+    padding: 5rem 1.25rem 6rem;
     text-align: center;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent);
 
     img {
         filter: drop-shadow(0 0.75rem 1.5rem rgba(0, 0, 0, 0.5));
@@ -341,6 +331,27 @@ body:has(.photo-hero) {
 
     p {
         color: rgba($white, 0.9);
+    }
+}
+
+// The theme fixes the sidebar to the top of the viewport, so below the hero it sticks once scrolled to instead
+.home-layout {
+    @include mq(md) {
+        display: flex;
+
+        .side-bar {
+            position: sticky;
+            top: 0;
+            flex: none;
+            align-self: flex-start;
+            height: 100vh;
+        }
+
+        // Matches the theme's selector so it outranks its sidebar offset
+        .side-bar + .main {
+            flex: 1 1 auto;
+            margin-left: 0;
+        }
     }
 }
 
@@ -440,7 +451,7 @@ body:has(.photo-hero) {
     border-bottom: 0;
 }
 
-.hero ~ h2, .photo-hero ~ h2 {
+.hero ~ h2, .home-layout main > h2 {
     font-size: 1.5rem;
     margin-top: 2.5rem;
 }
