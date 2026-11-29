@@ -203,16 +203,22 @@ thead th {
         margin: 0;
     }
 
+    // A 44px touch target while it's full width on phones
     .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
         grid-column: 1 / -1;
         margin-top: 1rem;
-        text-align: center;
     }
 
     @include mq(md) {
         grid-template-columns: auto 1fr auto;
 
         .btn {
+            display: inline-block;
+            min-height: 0;
             grid-column: 3;
             grid-row: 1 / span 2;
             margin-top: 0;
@@ -220,9 +226,12 @@ thead th {
     }
 }
 
+// Stacked full-width on phones with a 44px touch target
 .hero-button {
-    display: block;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
 
     & + & {
         margin-top: 0.5rem;
@@ -230,6 +239,7 @@ thead th {
 
     @include mq(md) {
         display: inline-block;
+        min-height: 0;
 
         & + & {
             margin-top: 0;
