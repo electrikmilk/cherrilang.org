@@ -131,7 +131,8 @@ New actions for Clock, Photos, Reminders, Notes and more, plus new automation tr
 ## Also in Cherri 3
 
 - **Import signed Shortcuts** - Import a signed Shortcut file straight into Cherri.
-- **Better includes** - Include paths resolve relative to the file that includes them, and includes are faster.
+- **Better includes** - Include paths resolve relative to the file that includes them.
+- **Faster includes** - Including files no longer rescans everything already included, so compile time grows in step with the number of includes. A project that includes 1,600 files compiles in under half a second, down from 23 seconds in Cherri 2.4, and files that include many standard library categories compile about 20% faster.
 - **Package fixes and improvements** - Installing a package also installs its dependencies, and a package's files and includes stay inside its own folder.
 
 [View full release notes](https://github.com/electrikmilk/cherri/releases){: .btn .btn-primary .hero-button }
