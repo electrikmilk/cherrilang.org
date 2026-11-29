@@ -1,5 +1,5 @@
 {
-  "measured_on": "2026-11-28",
+  "measured_on": "2026-11-29",
   "cherri": {
     "version": "v3.0",
     "ref": "main",
@@ -19,33 +19,39 @@
   "headline": {
     "text": "725 actions in 18 ms",
     "actions": 725,
-    "median_ms": 18.4,
-    "actions_per_second": 39346
+    "median_ms": 18.5,
+    "actions_per_second": 39099
   },
   "sizes": [
     {
       "actions": 29,
-      "median_ms": 13.1,
-      "min_ms": 12.0,
-      "actions_per_second": 2208
+      "median_ms": 12.0,
+      "min_ms": 11.7,
+      "actions_per_second": 2422
     },
     {
       "actions": 145,
-      "median_ms": 13.9,
-      "min_ms": 13.2,
-      "actions_per_second": 10408
+      "median_ms": 13.6,
+      "min_ms": 12.9,
+      "actions_per_second": 10699
     },
     {
       "actions": 290,
-      "median_ms": 15.6,
-      "min_ms": 14.4,
-      "actions_per_second": 18622
+      "median_ms": 15.1,
+      "min_ms": 13.7,
+      "actions_per_second": 19146
     },
     {
       "actions": 725,
-      "median_ms": 18.4,
-      "min_ms": 18.0,
-      "actions_per_second": 39346
+      "median_ms": 18.5,
+      "min_ms": 18.1,
+      "actions_per_second": 39099
+    },
+    {
+      "actions": 4988,
+      "median_ms": 91.4,
+      "min_ms": 87.2,
+      "actions_per_second": 54574
     }
   ]
 }
