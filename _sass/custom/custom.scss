@@ -183,7 +183,7 @@ thead th {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero, .cherri-3.hero img, .home-page::after {
+    .hero, .cherri-3.hero img {
         animation: none;
     }
 }
@@ -257,7 +257,6 @@ thead th {
 // The homepage photo spans the header row and hero, with the sidebar and page below.
 // On phones the open menu sits between the header and the hero, like the theme's.
 .home-page {
-    position: relative;
     isolation: isolate;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -285,28 +284,6 @@ thead th {
         linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
         url("/assets/home-hero.webp") 65% 37% / cover;
         mask-image: linear-gradient(to bottom, #000 75%, rgba(0, 0, 0, 0.55) 88%, transparent);
-    }
-
-    // Placed in the hero's grid area so it sits along the hero's bottom edge. The mask fades it
-    // out by that edge, or its blur would spill below and be cut off by the sidebar.
-    &::after {
-        content: "";
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        z-index: -1;
-        grid-column: 1 / -1;
-        grid-row: hero;
-        width: 100%;
-        height: 10rem;
-        mask-image: linear-gradient(transparent, #000 60%, transparent);
-        pointer-events: none;
-        background: linear-gradient(90deg, $red-100, $cherri-purple-300, $cherri-blue-300, $lightest-green,
-            $cherri-yellow-300, $red-100) 0 0 / 200% 100%;
-        filter: blur(3rem);
-        mix-blend-mode: screen;
-        opacity: 0.4;
-        animation: aurora-flow 20s linear infinite;
     }
 
     > .site-header {
@@ -420,13 +397,6 @@ thead th {
 
     p {
         color: rgba($white, 0.9);
-    }
-}
-
-// The gradient repeats its first color at the end, so shifting by one full width loops seamlessly
-@keyframes aurora-flow {
-    to {
-        background-position: -200% 0;
     }
 }
 
