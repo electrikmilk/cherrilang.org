@@ -5,6 +5,18 @@ layout: home
 nav_order: 1
 ---
 
+<div class="photo-hero">
+<div class="photo-hero-content">
+<img src="/assets/cherri_icon.png" width="96" height="96" alt="">
+<h1>Scale your Shortcut projects and maintain them long-term.</h1>
+<p><strong>Cherri</strong> (pronounced cherry) is a <a href="https://apps.apple.com/us/app/shortcuts/id1462947752" rel="noreferrer noopener" target="_blank">Siri Shortcuts</a> programming language that compiles directly to a signed Shortcut you can then run on your Apple devices.</p>
+<p class="fs-5 mb-0">
+<a href="https://playground.cherrilang.org" target="_blank" class="btn btn-primary hero-button"><svg class="btn-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-play"></use></svg>Try Cherri</a>
+<a href="/install" class="btn hero-button"><svg class="btn-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-download"></use></svg>Install</a>
+</p>
+</div>
+</div>
+
 <div class="box cherri-3 mb-6">
 <div class="intro">
 <img src="/assets/cherri_3_icon.webp" width="64" height="64" alt="">
@@ -12,16 +24,6 @@ nav_order: 1
 <p class="text-grey-dk-000">Three big upgrades to the language and its tools.</p>
 <a href="/whats-new" class="btn btn-primary fs-5 label-cherri-3">What's new?</a>
 </div>
-</div>
-
-<div class="hero">
-    <img src="/assets/cherri_icon.png" width="96" height="96" alt="Cherri Hero Image"/>
-    <h1>Scale your Shortcut projects and maintain them long-term.</h1>
-    <p class="text-grey-dk-000"><strong>Cherri</strong> (pronounced cherry) is a <a href="https://apps.apple.com/us/app/shortcuts/id1462947752" rel="noreferrer noopener" target="_blank">Siri Shortcuts</a> programming language that compiles directly to a signed Shortcut you can then run on your Apple devices.</p>
-    <p class="fs-5 mb-0">
-    <a href="https://playground.cherrilang.org" target="_blank" class="btn btn-primary hero-button">Try Cherri</a>
-    <a href="/install" class="btn hero-button">Install</a>
-    </p>
 </div>
 
 ```cherri

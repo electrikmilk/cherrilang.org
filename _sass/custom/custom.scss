@@ -183,7 +183,7 @@ thead th {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero, .cherri-3.hero img {
+    .hero, .cherri-3.hero img, body:has(.photo-hero)::after {
         animation: none;
     }
 }
@@ -234,6 +234,110 @@ thead th {
         & + & {
             margin-top: 0;
         }
+    }
+}
+
+.btn-icon {
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 0.4em;
+    vertical-align: -0.15em;
+}
+
+// The homepage photo and aurora sit behind the whole top of the page, sidebar and header included
+body:has(.photo-hero) {
+    &::before, &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        z-index: -1;
+        width: 100%;
+        pointer-events: none;
+    }
+
+    // Layers top to bottom: header scrim, sidebar scrim, overall dim, photo. The mask melts it into the page.
+    &::before {
+        top: 0;
+        height: 34rem;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 8rem),
+        linear-gradient(to right, rgba(0, 0, 0, 0.55), transparent 22rem),
+        linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+        url("/assets/home-hero.webp") center 30% / cover;
+        mask-image: linear-gradient(to bottom, #000 50%, rgba(0, 0, 0, 0.55) 72%, rgba(0, 0, 0, 0.15) 88%, transparent);
+    }
+
+    &::after {
+        top: -8rem;
+        height: 11rem;
+        background: linear-gradient(90deg, $red-100, $cherri-purple-300, $cherri-blue-300, $lightest-green,
+            $cherri-yellow-300, $red-100) 0 0 / 200% 100%;
+        filter: blur(3rem);
+        mix-blend-mode: screen;
+        opacity: 0.4;
+        animation: aurora-flow 20s linear infinite;
+    }
+
+    .side-bar {
+        background: transparent;
+    }
+
+    // Matches the theme's selector so it outranks its header background
+    .side-bar + .main .main-header {
+        background: transparent;
+    }
+}
+
+// The scrim follows the text block rather than the page so it stays centred behind it
+.photo-hero {
+    color: $white;
+    text-shadow: 0 0.1rem 0.75rem rgba(0, 0, 0, 0.6);
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent);
+
+    .btn {
+        text-shadow: none;
+    }
+
+    .btn:not(.btn-primary) {
+        color: $white;
+        background: rgba($white, 0.15);
+        box-shadow: none;
+        backdrop-filter: blur(0.5rem);
+
+        &:hover {
+            background: rgba($white, 0.25);
+        }
+    }
+}
+
+.photo-hero-content {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 6rem;
+    text-align: center;
+
+    img {
+        filter: drop-shadow(0 0.75rem 1.5rem rgba(0, 0, 0, 0.5));
+    }
+
+    h1 {
+        font-size: 2rem;
+        line-height: 1.15;
+        color: $white;
+
+        @include mq(md) {
+            font-size: 3rem;
+        }
+    }
+
+    p {
+        color: rgba($white, 0.9);
+    }
+}
+
+// The gradient repeats its first color at the end, so shifting by one full width loops seamlessly
+@keyframes aurora-flow {
+    to {
+        background-position: -200% 0;
     }
 }
 
@@ -326,7 +430,7 @@ thead th {
     border-bottom: 0;
 }
 
-.hero ~ h2 {
+.hero ~ h2, .photo-hero ~ h2 {
     font-size: 1.5rem;
     margin-top: 2.5rem;
 }
