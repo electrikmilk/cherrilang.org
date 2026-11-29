@@ -183,7 +183,7 @@ thead th {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero, .cherri-3.hero img, .photo-hero::after {
+    .hero, .cherri-3.hero img, .home-page::after {
         animation: none;
     }
 }
@@ -254,35 +254,47 @@ thead th {
     vertical-align: -0.15em;
 }
 
-// The homepage hero spans the full width above the sidebar and page
-.photo-hero {
+// The homepage photo spans the header row and hero, with the sidebar and page below.
+// On phones the open menu sits between the header and the hero, like the theme's.
+.home-page {
     position: relative;
     isolation: isolate;
-    overflow: hidden;
-    color: $white;
-    text-shadow: 0 0.1rem 0.75rem rgba(0, 0, 0, 0.6);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "brand" "header" "side" "hero" "main";
 
-    &::before, &::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        z-index: -1;
-        width: 100%;
-        pointer-events: none;
+    @include mq(md) {
+        grid-template-columns: $nav-width-md minmax(0, 1fr);
+        grid-template-areas: "brand header" "hero hero" "side main";
     }
 
-    // The mask melts the dimmed photo into the page below
+    // Same sidebar width as the theme's; the capital M stops Sass evaluating max() itself
+    @include mq(lg) {
+        grid-template-columns: Max(#{$nav-width}, calc((100% - #{$nav-width + $content-width}) / 2 + #{$nav-width})) minmax(0, 1fr);
+    }
+
+    // Layers top to bottom: header scrim, overall dim, photo. The mask melts it into the page.
     &::before {
-        top: 0;
-        height: 100%;
-        background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+        content: "";
+        grid-column: 1 / -1;
+        grid-row: brand-start / hero-end;
+        z-index: -1;
+        pointer-events: none;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent 8rem),
+        linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
         url("/assets/home-hero.webp") center 30% / cover;
-        mask-image: linear-gradient(to bottom, #000 60%, rgba(0, 0, 0, 0.55) 80%, rgba(0, 0, 0, 0.15) 92%, transparent);
+        mask-image: linear-gradient(to bottom, #000 75%, rgba(0, 0, 0, 0.55) 88%, transparent);
     }
 
     &::after {
+        content: "";
+        position: absolute;
         top: -8rem;
+        left: 0;
+        z-index: -1;
+        width: 100%;
         height: 11rem;
+        pointer-events: none;
         background: linear-gradient(90deg, $red-100, $cherri-purple-300, $cherri-blue-300, $lightest-green,
             $cherri-yellow-300, $red-100) 0 0 / 200% 100%;
         filter: blur(3rem);
@@ -290,6 +302,72 @@ thead th {
         opacity: 0.4;
         animation: aurora-flow 20s linear infinite;
     }
+
+    > .site-header {
+        grid-area: brand;
+    }
+
+    // As a grid item its theme z-index of 0 would trap the search results under the search overlay,
+    // and stretching it would make the aux nav's 100% height overflow it on phones
+    > .main-header {
+        z-index: 2;
+        display: none;
+        grid-area: header;
+        align-self: start;
+
+        &.nav-open {
+            display: block;
+        }
+    }
+
+    > .photo-hero {
+        grid-area: hero;
+    }
+
+    > .side-bar {
+        grid-area: side;
+    }
+
+    > .main {
+        grid-area: main;
+    }
+
+    @include mq(md) {
+        > .site-header {
+            justify-self: end;
+        }
+
+        > .main-header {
+            display: flex;
+            width: 100%;
+            max-width: $content-width;
+        }
+
+        // The theme fixes the sidebar to the top of the viewport, so below the hero it sticks once scrolled to instead
+        // The grid column sets its width, as the theme's percentage width would resolve against the column
+        > .side-bar {
+            position: sticky;
+            top: 0;
+            align-self: start;
+            width: auto;
+            height: 100vh;
+        }
+
+        // Matches the theme's selector so it outranks its sidebar offset
+        .side-bar + .main {
+            margin-left: 0;
+        }
+    }
+}
+
+// The theme fixes the page while searching, which would pull it out of the grid
+.search-active .home-page > .main {
+    position: relative;
+}
+
+.photo-hero {
+    color: $white;
+    text-shadow: 0 0.1rem 0.75rem rgba(0, 0, 0, 0.6);
 
     .btn {
         text-shadow: none;
@@ -311,7 +389,7 @@ thead th {
 .photo-hero-content {
     max-width: 48rem;
     margin: 0 auto;
-    padding: 5rem 1.25rem 6rem;
+    padding: 3rem 1.25rem 7rem;
     text-align: center;
     background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent);
 
@@ -331,27 +409,6 @@ thead th {
 
     p {
         color: rgba($white, 0.9);
-    }
-}
-
-// The theme fixes the sidebar to the top of the viewport, so below the hero it sticks once scrolled to instead
-.home-layout {
-    @include mq(md) {
-        display: flex;
-
-        .side-bar {
-            position: sticky;
-            top: 0;
-            flex: none;
-            align-self: flex-start;
-            height: 100vh;
-        }
-
-        // Matches the theme's selector so it outranks its sidebar offset
-        .side-bar + .main {
-            flex: 1 1 auto;
-            margin-left: 0;
-        }
     }
 }
 
@@ -451,7 +508,7 @@ thead th {
     border-bottom: 0;
 }
 
-.hero ~ h2, .home-layout main > h2 {
+.hero ~ h2, .home-page main > h2 {
     font-size: 1.5rem;
     margin-top: 2.5rem;
 }

@@ -3,8 +3,9 @@ layout: table_wrappers
 ---
 
 {%- comment -%}
-  The theme's default layout with the photo hero placed before the sidebar,
-  so the hero spans the full width and the sidebar and page sit below it.
+  The theme's default layout with its sidebar split up, so the site header,
+  search and aux links sit over the photo hero with the sidebar navigation
+  and page below it. The grid placement lives in _sass/custom/custom.scss.
 {%- endcomment -%}
 
 <!DOCTYPE html>
@@ -14,11 +15,29 @@ layout: table_wrappers
 <body>
   <a class="skip-to-main" href="#main-content">Skip to main content</a>
   {% include icons/icons.html %}
-  {% include home_hero.html %}
-  <div class="home-layout">
-    {% include components/sidebar.html %}
+  <div class="home-page">
+    <header class="site-header">
+      <a href="{{ '/' | relative_url }}" class="site-title lh-tight">{% include title.html %}</a>
+      <button id="menu-button" class="site-button btn-reset" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+      </button>
+    </header>
+    {% include components/header.html %}
+    {% include home_hero.html %}
+    <div class="side-bar">
+      {% include_cached components/site_nav.html %}
+      <div class="d-md-block d-none site-footer">
+      {% capture nav_footer_custom %}
+        {%- include nav_footer_custom.html -%}
+      {% endcapture %}
+      {% if nav_footer_custom != "" %}
+        {{ nav_footer_custom }}
+      {% else %}
+        This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+      {% endif %}
+      </div>
+    </div>
     <div class="main" id="top">
-      {% include components/header.html %}
       <div class="main-content-wrap">
         {% include components/breadcrumbs.html %}
         <div id="main-content" class="main-content">
