@@ -4,9 +4,21 @@ layout: default
 nav_order: 11
 ---
 
-# Donate
+# <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-heart"></use></svg> Donate {#donate}
 
-## Support the Project
+## Merch shop
+
+We have a Redbubble shop where you can support the project by purchasing a T-shirt, a Hat, a Mug, or other stuff.
+
+<div class="merch-ad">
+<a href="https://cherrilang.redbubble.com/" target="_blank">
+<img src="/assets/cherri-merch-ad.webp" width="1600" height="900" alt="Support Cherri: get yourself a T-shirt, hat, socks, stickers and more from the Cherri merch shop">
+</a>
+</div>
+
+<a href="https://cherrilang.redbubble.com/" target="_blank" class="btn btn-primary">Shop Merch on Redbubble</a>
+
+## Recurring donations
 
 ### RoutineHub Creator Program
 
@@ -20,25 +32,13 @@ You can support the project through my GitHub sponsors. You can give either a on
 
 <a href="https://github.com/sponsors/electrikmilk" target="_blank" class="btn btn-primary">Support on GitHub Sponsors</a>
 
-## One-Time Donation
+## One-time donation
 
 ### GitHub Sponsors
 
 You can give a one-time donation to the project through my GitHub sponsors. 
 
 <a href="https://github.com/sponsors/electrikmilk" target="_blank" class="btn btn-primary">Donate on GitHub Sponsors</a>
-
-### Merch Shop
-
-We have a Redbubble shop where you can support the project by purchasing a T-shirt, a Hat, a Mug, or other stuff.
-
-<div class="merch-ad">
-<a href="https://cherrilang.redbubble.com/" target="_blank">
-<img src="/assets/cherri-merch-ad.webp" width="1600" height="900" loading="lazy" alt="Support Cherri: get yourself a T-shirt, hat, socks, stickers and more from the Cherri merch shop">
-</a>
-</div>
-
-<a href="https://Cherrilang.redbubble.com" target="_blank" class="btn btn-primary">Shop Merch on Redbubble</a>
 
 ## Costs
 
