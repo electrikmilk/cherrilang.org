@@ -564,6 +564,27 @@ $hero-button-focus-ring: 0 0 0.5rem $white;
     }
 }
 
+.merch-ad {
+    margin-top: 2.5rem;
+
+    a {
+        display: block;
+        border-radius: 0.7rem;
+        overflow: hidden;
+    }
+
+    a:focus-visible {
+        outline: 0.2rem solid $white;
+        outline-offset: 0.2rem;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
 .benchmark-chart {
     padding: 1rem;
 
