@@ -374,3 +374,9 @@ makeVCard("Title", "Subtitle")
 <a href="/decompilation" class="btn hero-button">Import a Shortcut</a>
 </p>
 </div>
+
+<div class="merch-ad">
+<a href="https://cherrilang.redbubble.com/" target="_blank">
+<img src="/assets/cherri-merch-ad.webp" width="1600" height="900" loading="lazy" alt="Support Cherri: get yourself a T-shirt, hat, socks, stickers and more from the Cherri merch shop">
+</a>
+</div>
