@@ -32,6 +32,12 @@ You can give a one-time donation to the project through my GitHub sponsors.
 
 We have a Redbubble shop where you can support the project by purchasing a T-shirt, a Hat, a Mug, or other stuff.
 
+<div class="merch-ad">
+<a href="https://cherrilang.redbubble.com/" target="_blank">
+<img src="/assets/cherri-merch-ad.webp" width="1600" height="900" loading="lazy" alt="Support Cherri: get yourself a T-shirt, hat, socks, stickers and more from the Cherri merch shop">
+</a>
+</div>
+
 <a href="https://Cherrilang.redbubble.com" target="_blank" class="btn btn-primary">Shop Merch on Redbubble</a>
 
 ## Costs
