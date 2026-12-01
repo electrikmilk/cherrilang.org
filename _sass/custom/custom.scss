@@ -651,9 +651,17 @@ $hero-button-focus-ring: 0 0 0.5rem $white;
     }
 }
 
+.benchmark-plot {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.25rem;
+}
+
 .benchmark-axis-title {
-    display: block;
-    margin-bottom: 0.25rem;
+    // Rotated so it reads bottom to top like a y-axis title; sideways-lr does this natively but isn't widely supported yet
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-self: center;
     color: $grey-dk-000;
     font-size: 0.75rem;
 }
@@ -667,11 +675,12 @@ $hero-button-focus-ring: 0 0 0.5rem $white;
     background: linear-gradient(to left, $grey-dk-200 1px, transparent 1px) 0 0 / calc(100% / var(--tick-count)) 100% repeat-x;
 }
 
-.benchmark-axis-title + .benchmark-track {
+.benchmark-track:first-child {
     border-top: 1px solid $grey-dk-200;
 }
 
 .benchmark-axis {
+    grid-column: 2;
     position: relative;
     height: 1.5rem;
     border-top: 1px solid $grey-dk-100;
