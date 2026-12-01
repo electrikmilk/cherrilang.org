@@ -130,6 +130,15 @@ thead th {
     display: flex;
     gap: 0 0.75rem;
 
+    // Matches the theme's fs-3 utility, which can't be enlarged for touch screens because it uses !important
+    .btn {
+        font-size: $font-size-3;
+
+        @include mq(sm) {
+            font-size: $font-size-4;
+        }
+    }
+
     .code-copy {
         display: flex;
         align-items: center;
@@ -141,11 +150,11 @@ thead th {
         fill: currentColor;
     }
 
-    // Touch targets need 44px, which would cover the code, so the buttons get their own row instead
+    // Touch-sized buttons would cover the code, so they get their own row instead
     @media (pointer: coarse) {
         position: static;
         justify-content: flex-end;
-        gap: 0 0.5rem;
+        gap: 0 1rem;
         padding: 0.5rem;
         border: 1px solid $border-color;
         border-bottom: 0;
@@ -155,8 +164,9 @@ thead th {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 44px;
-            min-height: 44px;
+            min-width: 48px;
+            min-height: 36px;
+            font-size: $font-size-5;
         }
     }
 }
