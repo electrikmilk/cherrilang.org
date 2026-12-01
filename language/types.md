@@ -160,6 +160,31 @@ You can also get all of the keys or values in a dictionary using the `getKeys()`
 @values = getValues(@dictionary)
 ```
 
+#### Inline values
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Dictionary values can be inline action and function calls, and variable and constant references.
+
+```cherri
+#include 'actions/text'
+
+function greet(text name): text {
+    output("Hello, {@name}!")
+}
+
+@name = "Cherri"
+const version = 3
+
+@info = {
+    "name": @name,
+    "version": version,
+    "greeting": greet(@name),
+    "uppercase": uppercase(@name)
+}
+```
+
 ### Array
 
 An array is a variable that has been or will be populated with multiple iterable values.
@@ -207,6 +232,26 @@ You can get items from an array using the [list actions](/language/standard/basi
 ```
 
 Items in an array or added to an array cannot be removed. If you need a new array of items, iterate the array using `for`  and add only specific items using a conditional to a new array.
+
+#### Inline values
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Array items can be inline action and function calls, and variable and constant references.
+
+```cherri
+#include 'actions/text'
+
+function greet(text name): text {
+    output("Hello, {@name}!")
+}
+
+@name = "Cherri"
+const version = 3
+
+@items = [@name, version, greet(@name), uppercase(@name)]
+```
 
 #### Insert at an index
 
