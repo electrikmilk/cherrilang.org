@@ -101,6 +101,9 @@ cherri --install=@{package_author}/{package_name}
 
 The first time you install a package you'll be prompted to trust it. Once trusted, the package and all its dependencies are cloned to `./packages/@{package_author}/{package_name}/`.
 
+{: .note }
+Installing packages requires `git` to be installed and available in your `PATH`.
+
 ### List Packages
 
 ```bash
@@ -179,6 +182,10 @@ The package repository is missing `main.cherri`. Contact the package author.
 ### "unable to install: stat .../info.plist: no such file or directory"
 
 The package repository is missing `info.plist`. The package may not be properly formatted.
+
+### "git is required to install packages but was not found in PATH"
+
+Packages are cloned with `git`. Install Git and make sure it is available in your `PATH`.
 
 ### Clone failures
 
