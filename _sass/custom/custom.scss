@@ -381,7 +381,12 @@ thead th {
 
     // Layers top to bottom: header scrim, overall dim, photo. The mask melts it into the page.
     // The position keeps the splash, right of centre in the photo, in view at every width.
+    // Past 80rem the hero is so wide that the 1.25:1 photo zooms in, so a wider strip of the
+    // same photo takes over, framed like the 80rem view, and sized by height to keep that scale.
+    // Its position puts the splash where the narrow photo has it, until the photo's right edge
+    // reaches the screen's. 250px is the gap from the strip's centre to the splash at that scale.
     &::before {
+        --hero-photo: url("/assets/home-hero.webp") 65% 37% / cover;
         content: "";
         grid-column: 1 / -1;
         grid-row: brand-start / hero-end;
@@ -389,8 +394,12 @@ thead th {
         pointer-events: none;
         background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.4) 4rem, transparent 9rem),
         linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
-        url("/assets/home-hero.webp") 65% 37% / cover;
+        var(--hero-photo);
         mask-image: linear-gradient(to bottom, #000 75%, rgba(0, 0, 0, 0.55) 88%, transparent);
+
+        @media (min-width: 80rem) {
+            --hero-photo: url("/assets/home-hero-wide.webp") Max(50% - 250px, 100%) 50% / cover;
+        }
     }
 
     > .site-header {
