@@ -134,6 +134,7 @@ New actions for Clock, Photos, Reminders, Notes and more, plus new automation tr
 
 ## Also in Cherri 3
 
+- **Control flow output to variables** - Assign the output of `if`, `menu`, `repeat` and `for` statements to a variable, not just a constant.
 - **Import signed Shortcuts** - Import a signed Shortcut file straight into Cherri.
 - **Better includes** - Include paths resolve relative to the file that includes them.
 - **Faster includes** - Including files no longer rescans everything already included, so compile time grows in step with the number of includes. A project that includes 1,600 files compiles in under half a second, down from 23 seconds in Cherri 2.4, and files that include many standard library categories compile about 20% faster.

@@ -182,7 +182,7 @@ The `nothing()` actions are automatically added to the ending block of any state
 
 ## Control Flow Output
 
-Prepend an `if`, `menu`, `repeat`, or `for` statement with a constant statement to assign a reference to the output for later use.
+Prepend an `if`, `menu`, `repeat`, or `for` statement with a constant or variable assignment to assign the output for later use.
 
 Conditonals can be used to create conditional output to a reference:
 
@@ -235,3 +235,24 @@ const map = for item in @items {
 
 show("{map}")
 ```
+
+### Assign to a variable
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Control flow output can be assigned to a variable, which sets the variable to the output when the statement ends.
+
+```cherri
+@x = 5
+@label = "none"
+@label = if @x > 3 {
+    text("big")
+} else {
+    text("small")
+}
+
+show("{@label}")
+```
+
+The output type of control flow is not known, so it cannot be used with `+=`, `-=`, `*=` or `/=`.
