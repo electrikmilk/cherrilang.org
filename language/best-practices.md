@@ -71,6 +71,25 @@ Calling an action inline as the argument of another action uses its output direc
 alert(uppercase("text"), "Title")
 ```
 
+### Combine calculations into one expression
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+An expression with more than one operation compiles to a single Calculate Expression action. Writing each operation as its own step creates an action for every step.
+
+```cherri
+const a = 2
+const b = 3
+
+/* 1 action for the whole calculation */
+const oneAction = a * b + 5
+
+/* 2 actions, one for each step */
+const product = a * b
+const twoActions = product + 5
+```
+
 ### Default or optional values
 
 If an action has an optional argument and/or default value, avoid filling it in unless you need to specify a value. If you must fill it in to set the value of an argument after it, use `nil` as the value instead. The argument is not written to the Shortcut, resulting in a smaller Shortcut.
