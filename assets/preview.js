@@ -2,6 +2,13 @@
  * Copyright (c) Cherri
  */
 
+const spinnerSpokeCount = 8;
+const spinnerSpokes = Array.from({ length: spinnerSpokeCount }, (_, index) => {
+  const stepsBehindLead = (spinnerSpokeCount - index) % spinnerSpokeCount;
+  return `<line y1="-6" y2="-10" transform="rotate(${index * 45})" opacity="${1 - stepsBehindLead / 10}"/>`;
+}).join("");
+const spinnerSVG = `<svg viewBox="-12 -12 24 24" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linecap="round">${spinnerSpokes}</svg>`;
+
 window.onload = () => {
   const codes = document.querySelectorAll(".language-cherri:not(.no-preview)");
   codes.forEach((highlight) => {
@@ -27,7 +34,7 @@ window.onload = () => {
       const spinner = document.createElement("div");
       spinner.className = "preview-spinner";
       spinner.role = "status";
-      spinner.innerHTML = '<span class="sr-only">Loading preview</span>';
+      spinner.innerHTML = '<span class="sr-only">Loading preview</span>' + spinnerSVG;
       iframe.onload = () => spinner.remove();
 
       const frame = document.createElement("div");
