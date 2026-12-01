@@ -24,7 +24,17 @@ window.onload = () => {
       iframe.src = frameURL;
       iframe.title = "Shortcut Preview";
 
-      highlight.appendChild(iframe);
+      const spinner = document.createElement("div");
+      spinner.className = "preview-spinner";
+      spinner.role = "status";
+      spinner.innerHTML = '<span class="sr-only">Loading preview</span>';
+      iframe.onload = () => spinner.remove();
+
+      const frame = document.createElement("div");
+      frame.className = "preview-frame";
+      frame.append(iframe, spinner);
+
+      highlight.appendChild(frame);
       showPreview.remove();
 
       // A long code example can push the preview off screen
