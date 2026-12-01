@@ -66,6 +66,19 @@ Setting a value that will never change to a variable uses more actions and likel
 show("Number result: {@mutable}")
 ```
 
+### Call actions inline
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Calling an action inline as the argument of another action uses its output directly, the same as a constant, so no variable is needed. It compiles to the same actions as assigning the output to a constant, and one fewer than assigning it to a variable.
+
+```cherri
+#include 'actions/text'
+
+alert(uppercase("text"), "Title")
+```
+
 ### Default or optional values
 
 If an action has an optional argument and/or default value, avoid filling it in unless you need to specify a value. If you must fill it in to set the value of an argument after it, use `nil` as the value instead. The argument is not written to the Shortcut, resulting in a smaller Shortcut.
