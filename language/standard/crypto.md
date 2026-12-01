@@ -40,7 +40,13 @@ base64Decode(variable input): variable
 Base 64 encodes input.
 
 ```cherri
-base64Encode(variable encodeInput): text
+enum base64LineBreakMode {
+    'Every 76 Characters',
+    'Every 64 Characters',
+    'None',
+}
+
+base64Encode(variable encodeInput, base64LineBreakMode ?breakMode = "Every 76 Characters"): text
 ```
 {: .no-preview }
 

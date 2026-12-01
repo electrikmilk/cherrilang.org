@@ -217,7 +217,7 @@ getWallpaper()
 
 **Only supported on iOS/iPadOS.**
 
-**Requires version 16.2 or later.**
+Requires version 16.2 or later.
 
 ---
 
@@ -232,7 +232,7 @@ getAllWallpapers(): array
 
 **Only supported on iOS/iPadOS.**
 
-**Requires version 16.2 or later.**
+Requires version 16.2 or later.
 
 ---
 
@@ -316,7 +316,7 @@ setStageManagerMultitasking(bool ?automaticallyShowAndHideDock, bool ?showRecent
 ```
 {: .no-preview }
 
-**Requires version 26 or later.**
+Requires version 26 or later.
 
 ---
 
@@ -329,7 +329,7 @@ setWindowedMultitasking(bool ?automaticallyShowAndHideDock)
 ```
 {: .no-preview }
 
-**Requires version 26 or later.**
+Requires version 26 or later.
 
 ---
 
@@ -342,4 +342,4 @@ getMultitaskingMode(): text
 ```
 {: .no-preview }
 
-**Requires version 26 or later.**
+Requires version 26 or later.

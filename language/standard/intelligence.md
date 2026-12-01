@@ -100,7 +100,7 @@ askModel(text prompt, bool ?followUp = false, bool ?allowSearch = false, generat
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -122,7 +122,7 @@ askProModel(text prompt, bool ?followUp = false, bool ?allowSearch = false, gene
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -164,7 +164,7 @@ askDeviceModel(text prompt, bool ?followUp = false, generativeResultType ?result
 ```
 {: .no-preview }
 
-**Requires version 26 or later.**
+Requires version 26 or later.
 
 ---
 
@@ -186,7 +186,7 @@ askChatGPT(text prompt, bool ?followUp = false, generativeResultType ?resultType
 ```
 {: .no-preview }
 
-**Requires version 26 or later.**
+Requires version 26 or later.
 
 ---
 
@@ -214,7 +214,8 @@ askLLM(text prompt, LLMModel ?model = "Private Cloud Compute", bool ?followUp = 
 ```
 {: .no-preview }
 
-**Deprecated as of version 26.**
+{: .warning }
+Deprecated as of version 26.
 
 ---
 
@@ -236,7 +237,8 @@ askCloudLLM(text prompt, bool ?followUp = false, generativeResultType ?resultTyp
 ```
 {: .no-preview }
 
-**Deprecated as of version 26.**
+{: .warning }
+Deprecated as of version 26.
 
 ## Writing Tools
 

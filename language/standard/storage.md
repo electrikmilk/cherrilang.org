@@ -39,7 +39,7 @@ storeValue(text key, text value, bool ?global = false)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -52,7 +52,7 @@ getStoredValue(text key, bool ?global = false)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -65,4 +65,4 @@ deleteStoredValue(text key, bool ?global = false)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.

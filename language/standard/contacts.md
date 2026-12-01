@@ -52,6 +52,7 @@ enum contactDetail {
     'Company',
     'Job Title',
     'Department',
+    'Notes',
     'File Extension',
     'Creation Date',
     'File Path',
@@ -101,6 +102,7 @@ enum contactDetail {
     'Company',
     'Job Title',
     'Department',
+    'Notes',
     'File Extension',
     'Creation Date',
     'File Path',
@@ -134,6 +136,7 @@ enum contactDetail {
     'Company',
     'Job Title',
     'Department',
+    'Notes',
     'File Extension',
     'Creation Date',
     'File Path',
@@ -176,6 +179,7 @@ enum contactDetail {
     'Company',
     'Job Title',
     'Department',
+    'Notes',
     'File Extension',
     'Creation Date',
     'File Path',
@@ -255,7 +259,7 @@ facetimeCall(variable contact, facetimeCallType ?type = "Video")
 Get phone numbers from input.
 
 ```cherri
-getPhoneNumbers(variable input): array
+getPhoneNumbers(text input): array
 ```
 {: .no-preview }
 

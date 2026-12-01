@@ -40,6 +40,7 @@ enum deviceDetail {
     'Current Volume',
     'Current Brightness',
     'Current Appearance',
+    'Device Is Locked',
 }
 
 getDeviceDetail(deviceDetail detail)
@@ -82,7 +83,7 @@ getSelectedText(): text
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -95,7 +96,7 @@ lockScreen()
 ```
 {: .no-preview }
 
-**Requires version 17 or later.**
+Requires version 17 or later.
 
 ---
 
@@ -108,7 +109,7 @@ reboot()
 ```
 {: .no-preview }
 
-**Requires version 17 or later.**
+Requires version 17 or later.
 
 ---
 
@@ -130,7 +131,7 @@ shutdown()
 ```
 {: .no-preview }
 
-**Requires version 17 or later.**
+Requires version 17 or later.
 
 ---
 
@@ -179,7 +180,7 @@ setAlarmVolume(float volume)
 
 **Only supported on iOS/iPadOS.**
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -197,7 +198,7 @@ setAlertVolume(float volume)
 
 **Only supported on iOS/iPadOS.**
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -261,6 +262,37 @@ flashlightOn(float ?brightness = 0.5)
 
 ---
 
+---
+
+### Get Current App
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Get the current app.
+
+```cherri
+getCurrentApp()
+```
+{: .no-preview }
+
+Requires version 26 or later.
+
+---
+
+### Get Current Visible App
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Get the current visible apps.
+
+```cherri
+getVisibleApps()
+```
+{: .no-preview }
+
+Requires version 26 or later.
 ## Battery
 
 ### Connected to Charger
@@ -272,7 +304,7 @@ connectedToCharger(): bool
 ```
 {: .no-preview }
 
-**Requires version 16.2 or later.**
+Requires version 16.2 or later.
 
 ---
 
@@ -296,7 +328,7 @@ isCharging(): bool
 ```
 {: .no-preview }
 
-**Requires version 16.2 or later.**
+Requires version 16.2 or later.
 
 ---
 
@@ -309,7 +341,7 @@ getChargeLimit(): number
 ```
 {: .no-preview }
 
-**Requires version 26 or later.**
+Requires version 26 or later.
 
 ---
 

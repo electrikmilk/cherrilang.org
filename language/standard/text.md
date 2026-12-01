@@ -136,7 +136,7 @@ transcribeText(variable audio): text
 ```
 {: .no-preview }
 
-**Requires version 17 or later.**
+Requires version 17 or later.
 
 ## Regular Expressions
 
