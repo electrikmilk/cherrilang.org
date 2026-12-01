@@ -739,7 +739,8 @@ $hero-button-focus-ring: 0 0 0.5rem $white;
     font-size: 0.75rem;
 }
 
-.benchmark-track {
+.benchmark-track,
+.benchmark-group-heading {
     display: flex;
     align-items: center;
     padding: 0.375rem 0;
@@ -749,7 +750,8 @@ $hero-button-focus-ring: 0 0 0.5rem $white;
     background: linear-gradient(to left, $grey-dk-200 1px, transparent 1px) 0 0 / var(--tick-width) 100% repeat-x;
 }
 
-.benchmark-track:first-child {
+.benchmark-track:first-child,
+.benchmark-group:first-child .benchmark-group-heading {
     border-top: 1px solid $grey-dk-200;
 }
 
@@ -793,6 +795,37 @@ $hero-button-focus-ring: 0 0 0.5rem $white;
     font-style: italic;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+}
+
+.benchmark-bar-baseline {
+    background: darken($grey-dk-000, 8%);
+}
+
+.benchmark-bar-candidate {
+    background: $cherri-3-gradient;
+    color: $black-cherri;
+}
+
+.benchmark-group-heading {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.125rem 0.75rem;
+    padding: 0.625rem 0.5rem 0.125rem;
+}
+
+.benchmark-group-label {
+    font-weight: bold;
+}
+
+.benchmark-group-detail {
+    color: $grey-dk-000;
+    font-size: 0.8125rem;
+}
+
+.benchmark-speedup {
+    color: $lightest-green;
+    font-size: 0.8125rem;
+    font-weight: bold;
 }
 
 // clip-path instead of scale so the reveal doesn't squash the label or the rounded ends
@@ -908,7 +941,7 @@ $hero-button-focus-ring: 0 0 0.5rem $white;
 // :not(g) matches the theme's label selectors so this outranks their white text
 .label-cherri-3:not(g) {
     color: $black-cherri;
-    background: linear-gradient(135deg, $red-100, $cherri-purple-300);
+    background: $cherri-3-gradient;
 }
 
 div.highlighter-rouge div.highlight,
