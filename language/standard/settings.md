@@ -67,24 +67,6 @@ toggleAppearance()
 ```
 {: .no-preview }
 
-## Device
-
-### Set Brightness
-
-```cherri
-setBrightness(float brightness)
-```
-{: .no-preview }
-
----
-
-### Set Volume
-
-```cherri
-setVolume(float volume)
-```
-{: .no-preview }
-
 ## Display
 
 ### Set Night Shift
@@ -245,67 +227,7 @@ setWallpaper(variable input)
 ```
 {: .no-preview }
 
-## Wireless
-
-### Set Bluetooth
-
-```cherri
-setBluetooth(bool status)
-```
-{: .no-preview }
-
----
-
-### Set Cellular Data
-
-```cherri
-setCellularData(bool status)
-```
-{: .no-preview }
-
----
-
-### Set Wifi
-
-```cherri
-setWifi(bool status)
-```
-{: .no-preview }
-
----
-
-### Toggle Bluetooth
-
-```cherri
-toggleBluetooth()
-```
-{: .no-preview }
-
-### Toggle Cellular Data
-
-```cherri
-toggleCellularData()
-```
-{: .no-preview }
-
----
-
-### Toggle Wifi
-
-```cherri
-toggleWifi()
-```
-{: .no-preview }
 ## Multitasking
-
-### Set Multitasking Mode
-
-```cherri
-setMultitaskingMode(bool ?automaticallyShowAndHideDock = true)
-```
-{: .no-preview }
-
----
 
 ### Set Stage Manager Multitasking Mode
 

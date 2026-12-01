@@ -126,26 +126,6 @@ Requires version 27 or later.
 
 ---
 
-### Ask On-Device LLM
-
-Ask an On-Device LLM using a prompt. Follow up will open a follow-up prompt to the model.
-
-```cherri
-enum generativeResultType {
-    'Text',
-    'Number',
-    'Date',
-    'Boolean',
-    'List',
-    'Dictionary',
-}
-
-askDeviceLLM(text prompt, bool ?followUp = false, generativeResultType ?resultType = "Automatic")
-```
-{: .no-preview }
-
----
-
 ### Ask On-Device Model
 
 Ask an On-Device LLM using a prompt. Follow up will open a follow-up prompt to the model.
