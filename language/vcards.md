@@ -31,7 +31,7 @@ The example below uses this built-in action to make a vCard menu.
 /* Generate items */
 @items = []
 repeat i for 3 {
-    @items += makeVCard("Title {@i}", "Subtitle {@i}")
+    @items += makeVCard("Title {i}", "Subtitle {i}")
 }
 
 /* Flatten items to text */

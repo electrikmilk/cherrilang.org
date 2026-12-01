@@ -117,6 +117,8 @@ if @textVar == "test" || @intVar == 1 {
 
 ## Loops
 
+The index of `repeat` and the item of `for` are constants, so reference them without `@`.
+
 ### Repeat
 
 Use the following syntax:
@@ -124,7 +126,7 @@ Use the following syntax:
 ```cherri
 @items: array
 repeat i for 6 {
-    @items += "Item {@i}"
+    @items += "Item {i}"
 }
 ```
 
@@ -132,8 +134,8 @@ repeat i for 6 {
 
 ```cherri
 repeat i for 20 {
-	const divThree = @i % 3
-	const divFive = @i % 5
+	const divThree = i % 3
+	const divFive = i % 5
 	if divThree == 0 && divFive == 0 {
 		alert("FizzBuzz")
     }
@@ -144,7 +146,7 @@ repeat i for 20 {
 		alert("Buzz")
     }
 	if divThree != 0 && divFive != 0 {
-		alert("{@i}")
+		alert("{i}")
     }
 }
 ```
@@ -158,7 +160,7 @@ Use the following syntax:
 ```cherri
 @items = list("item 1","item 2","item 3")
 for item in @items {
-    alert(@item)
+    alert(item)
 }
 ```
 
@@ -219,7 +221,7 @@ Repeat and For will accumulate an array using the returned values.
 
 ```cherri
 const repeated = repeat i for 6 {
-    number(@i)
+    number(i)
 }
 
 show("{repeated}")
@@ -228,7 +230,7 @@ show("{repeated}")
 ```cherri
 @items = ["Item 1", "Item 2", "Item 3"]
 const map = for item in @items {
-    number(@item)
+    number(item)
 }
 
 show("{map}")

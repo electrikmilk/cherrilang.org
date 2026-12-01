@@ -385,7 +385,7 @@ Setting a variable's value type explicitly also compiles faster than having to i
 
 @builder: text
 for item in @list {
-    @builder += "{@item}"
+    @builder += "{item}"
 }
 
 /* This would have thrown an error if `@builder` was not of type text. */
