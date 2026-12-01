@@ -118,7 +118,7 @@ if @boolVarTrue == true {
 
 ### Dictionary
 
-You can declare a dictionary using valid JSON syntax.
+You can declare a dictionary using JSON-like syntax.
 
 ```cherri
 /* Empty dictionaries */
@@ -130,10 +130,11 @@ You can declare a dictionary using valid JSON syntax.
     "key1": "value {@text}",
     "key2": 5,
     "key3": true,
+    "key5": @text,
     "key4": [
         "item1",
         "item 2",
-        "item3"
+        "item3",
     ]
 }
 ```
@@ -163,8 +164,6 @@ You can also get all of the keys or values in a dictionary using the `getKeys()`
 
 An array is a variable that has been or will be populated with multiple iterable values.
 
-The contents of an array value must be valid JSON syntax.
-
 ```cherri
 /* Empty arrays */
 @x: array
@@ -187,7 +186,7 @@ for item in @items {
 ```
 
 {: .note }
-It is recommended to use a list() action instead of an array if you do not need to modify the list or include types other than strings.
+A [`list()`](/language/standard/scripting#list) action result outputs an array, but only text values can be used.
 
 You can easily append to an array using the `+=` syntax.
 
@@ -196,15 +195,9 @@ You can easily append to an array using the `+=` syntax.
 @x += 5
 ```
 
-This adds the output of the **Number** action with a value of 5 to the array variable `x`.
+So `@x` now contains a new item with a number value of `5`.
 
-So `x` now contains 1 item with a number value of `5`.
-
-Items in an array or added to an array cannot be removed. If you need a new array of items, iterate the array using `for`  and add only specific items using a conditional to a new array.
-
-Note that a [`list()`](/language/standard/scripting#list) action result is not an array — it is immutable and does not support `+=`. Use an `array` variable when you need to build a collection dynamically.
-
-You can get items from an array using the [list actions](/language/standard/basic#lists), such as `getFirstItem()`, `getLastItem()`, and `getListItem()`.
+You can get items from an array using the [list actions](/language/standard/basic#lists), such as `getFirstItem()`, `getLastItem()`, or to get a specific item `getListItem()`.
 
 ```cherri
 @array = ["Item 1", "Item 2", "Item 3"]
@@ -213,12 +206,14 @@ You can get items from an array using the [list actions](/language/standard/basi
 @second = getListItem(@array, 2)
 ```
 
+Items in an array or added to an array cannot be removed. If you need a new array of items, iterate the array using `for`  and add only specific items using a conditional to a new array.
+
 #### Insert at an index
 
 New in Cherri 3
 {: .label .label-cherri-3 }
 
-iOS 27 added new list actions, so you can now insert an item into an array at a specific index using `insertListItem()`. Keep in mind Shortcuts starts counting indexes at 1.
+iOS 27 added new list actions, so you can now insert an item into an array at a specific index using `insertListItem()`.
 
 ```cherri
 @array = ["Item 1", "Item 3"]
@@ -226,7 +221,7 @@ insertListItem(@array, "Item 2", 2)
 ```
 
 {: .important }
-`insertListItem()` requires version 27 or later.
+Shortcuts starts counting indexes at 1.
 
 ### Variable
 
