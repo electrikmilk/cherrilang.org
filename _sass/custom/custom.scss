@@ -152,9 +152,41 @@ thead th {
     box-shadow: 0 0 0.5rem $cherri-red;
 }
 
+// The theme scrolls overflowing aux links, which would clip the tooltip
+.aux-nav {
+    overflow: visible;
+}
+
 .aux-nav-icon {
     width: 1.5rem;
     height: 1.5rem;
+}
+
+.tooltip-trigger {
+    position: relative;
+}
+
+// Visually hidden rather than display: none so it stays the link's accessible name
+.tooltip {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    padding: 0.35rem 0.6rem;
+    border-radius: 0.4rem;
+    background: $grey-dk-300;
+    border: 0.1rem solid $grey-dk-100;
+    color: $white;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tooltip-trigger:is(:hover, :focus-visible):not(.tooltip-dismissed) .tooltip {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .header-button {

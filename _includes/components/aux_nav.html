@@ -2,12 +2,13 @@
   <ul class="aux-nav-list">
     {% for link in site.aux_links %}
       <li class="aux-nav-list-item">
-        <a href="{{ link.last }}" class="site-button" aria-label="{{ link.first }}"
+        <a href="{{ link.last }}" class="site-button tooltip-trigger"
           {% if site.aux_links_new_tab %}
           target="_blank" rel="noopener noreferrer"
           {% endif %}
         >
           <svg class="aux-nav-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-github"></use></svg>
+          <span class="tooltip">{{ link.first }}</span>
         </a>
       </li>
     {% endfor %}
