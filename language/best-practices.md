@@ -124,3 +124,7 @@ Notes on ensuring your Cherri code compiles as quickly as possible.
 ### Use raw text when possible
 
 [Raw text](types#raw-text) literals skip string interpolation other than escaped single quotes, so they compile faster than standard text literals when the text would otherwise contain variable references. Text without any variable references compiles no faster as raw text. They can be used as a substitute anywhere text can be used, and other than those limitations on contents should behave identically.
+
+### Include only what you use
+
+Includes you do not use do not change the compiled Shortcut, but they still add to compile time. Only include the standard library categories you call actions from.
