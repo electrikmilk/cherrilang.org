@@ -68,9 +68,9 @@ show("Number result: {@mutable}")
 
 ### Default or optional values
 
-If an action has an optional argument and/or default value, avoid filling it in unless you need to specify a value. If you must fill it in with its default value to set the value of an argument after it, use `nil` as the value instead. This will prevent the parameter from being set with any default value, resulting in a smaller Shortcut.
+If an action has an optional argument and/or default value, avoid filling it in unless you need to specify a value. If you must fill it in to set the value of an argument after it, use `nil` as the value instead. The argument is not written to the Shortcut, resulting in a smaller Shortcut.
 
-Keep in mind, that setting the value of an action argument to `nil` or not setting it if it has a default value or is optional, depending on the parameter, does not mean that the value for that argument will be empty in the Shortcut, but rather that it will use the default value for that argument.
+Keep in mind, `nil` does not make the value of that argument empty. Shortcuts will use its own default value for the argument.
 
 ## Fast compilation
 
