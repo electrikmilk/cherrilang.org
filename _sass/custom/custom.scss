@@ -96,8 +96,9 @@ thead th {
     font-weight: bold;
 }
 
+// flow-root instead of overflow: hidden so code action tooltips aren't clipped on short blocks
 .language-cherri {
-    overflow: hidden;
+    display: flow-root;
 
     &:has(iframe) div.highlight {
         border-bottom-left-radius: 0;
@@ -166,8 +167,9 @@ thead th {
     position: relative;
 }
 
-// Visually hidden rather than display: none so it stays the link's accessible name
-.tooltip {
+// A pseudo-element so it survives buttons that replace their own innerHTML, like the copy button
+.tooltip-trigger::after {
+    content: attr(data-tooltip);
     position: absolute;
     top: 100%;
     right: 0;
@@ -178,13 +180,14 @@ thead th {
     border: 0.1rem solid $grey-dk-100;
     color: $white;
     font-size: 0.8rem;
+    font-weight: normal;
     line-height: 1.2;
     white-space: nowrap;
     opacity: 0;
     pointer-events: none;
 }
 
-.tooltip-trigger:is(:hover, :focus-visible):not(.tooltip-dismissed) .tooltip {
+.tooltip-trigger:is(:hover, :focus-visible):not(.tooltip-dismissed)::after {
     opacity: 1;
     pointer-events: auto;
 }
