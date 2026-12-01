@@ -138,7 +138,7 @@ Constants can be used just like variables, except that they cannot be redefined 
 
 Array constants are not allowed, as creating an array value involves adding to a variable, and action outputs cannot be added to. Variable reference constants are also not allowed, as the value of a variable can change.
 
-**It is recommended to use constants when applicable, as it will produce a smaller Shortcut.**
+**It is recommended to use constants when applicable, as it will produce a smaller Shortcut.** See [best practices](best-practices#use-constants).
 
 ## Globals
 
