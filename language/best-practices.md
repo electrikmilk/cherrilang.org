@@ -128,3 +128,11 @@ Notes on ensuring your Cherri code compiles as quickly as possible.
 ### Include only what you use
 
 Includes you do not use do not change the compiled Shortcut, but they still add to compile time. Only include the standard library categories you call actions from.
+
+### Skip signing while you iterate
+
+Signing takes much longer than compiling a small Shortcut. Use `--skip-sign` while you iterate. It writes an unsigned Shortcut named `NAME_unsigned.shortcut`. Compile without it when you are ready to open or share the Shortcut.
+
+```bash
+cherri file.cherri --skip-sign
+```
