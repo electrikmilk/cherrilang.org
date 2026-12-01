@@ -53,6 +53,14 @@ Define the look of your Shortcut using one of the supported colors and glyphs.
 
 You can find all of the identifiers for each Shortcut glyph at [glyphs.cherrilang.org](https://glyphs.cherrilang.org/).
 
+To search for a glyph from the terminal, use `--glyph=` with part of its name:
+
+```bash
+cherri --glyph=apple
+```
+
+This prints every glyph identifier that contains the text. Without a value, `--glyph=` lists all of them.
+
 ## Input & Output Types
 
 You define input and output types for your Shortcut with [content item types](/language/types.html#content-item-types).
