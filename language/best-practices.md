@@ -72,29 +72,26 @@ If an action has an optional argument and/or default value, avoid filling it in 
 
 Keep in mind, `nil` does not make the value of that argument empty. Shortcuts will use its own default value for the argument.
 
+### Declare empty variables without an empty text value
+
+Declaring a variable with an empty text value, or only a text type, creates a Text action. Declaring it with no value, with `nil`, or with an empty array creates a smaller Nothing action instead.
+
+```cherri
+/* creates a Text action */
+@text = ""
+@typedText: text
+
+/* create a Nothing action, but no value type is set */
+@var
+@nilVar = nil
+
+/* creates a Nothing action, and sets the type to array */
+@array = []
+```
+
 ## Fast compilation
 
 Notes on ensuring your Cherri code compiles as quickly as possible.
-
-### Declare variable value types without empty typed values
-
-Whenever possible when declaring variables with empty values, rather than setting an empty value either do not set any value or type, set it to `nil`, or declare the type of the variable value.
-
-```cherri
-/* slowest, sets empty value of type */
-@text = ""
-@array = []
-@dict = {}
-
-/* faster, set the type of the variable with an empty value */
-@textVar: text
-
-/* explicitly sets the value to empty if you like, but no value type has been set */
-@var = nil
-
-/* fastest, but no value type set */
-@var
-```
 
 ### Use raw text when possible
 
