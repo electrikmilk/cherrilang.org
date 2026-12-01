@@ -228,17 +228,6 @@ getFileLink(variable file)
 
 ---
 
-### Get Folder Contacts
-
-Get contents of folder.
-
-```cherri
-getFolderContents(variable folder, bool ?recursive = false)
-```
-{: .no-preview }
-
----
-
 ### Get Parent Directory
 
 Get the parent directory of the input directory.
