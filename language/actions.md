@@ -17,6 +17,24 @@ Actions can be used just like you would call a function in another language
 alert("Hello, Cherri!")
 ```
 
+## Inline action and function calls
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+You can use an action or [function](/language/functions) call inline as an argument to an action. The inline call runs first, and its output is used as the argument.
+
+```cherri
+#include 'actions/text'
+
+function greet(text name): text {
+    output("Hello, {@name}!")
+}
+
+alert(uppercase("Hello, Cherri!"))
+alert(greet("Cherri"))
+```
+
 ## Standard Actions
 
 Below are categories of standard Shortcut actions currently supported. Keep in mind that actions in each category, other than the basic actions, need to be included.
