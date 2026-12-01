@@ -132,13 +132,74 @@ New actions for Clock, Photos, Reminders, Notes and more, plus new automation tr
 
 ---
 
+## Faster compiles
+
+Cherri 3 compiles the same code faster than Cherri 2.4, from a small shortcut to one with thousands of actions.
+
+{% assign comparison = site.data.benchmarks_comparison %}
+{% assign baseline_times_ms = comparison.workloads | map: "baseline_min_ms" %}
+{% assign candidate_times_ms = comparison.workloads | map: "candidate_min_ms" %}
+{% assign slowest_ms = baseline_times_ms | concat: candidate_times_ms | sort | last | times: 1.0 %}
+{% assign tick_steps_ms = "1,2,5,10,20,50,100,200,500,1000,2000,5000,10000" | split: "," %}
+{% comment %}Leave room after the slowest bar for its time label{% endcomment %}
+{% assign axis_max_ms = slowest_ms | divided_by: 0.8 %}
+{% for tick_step_text in tick_steps_ms %}
+{% assign tick_step_ms = tick_step_text | plus: 0 %}
+{% assign tick_count = axis_max_ms | divided_by: tick_step_ms | floor %}
+{% if tick_count <= 5 %}{% break %}{% endif %}
+{% endfor %}
+{% assign categories_workload = comparison.workloads | where: "id", "categories" | first %}
+{% assign categories_time_ratio = categories_workload.candidate_min_ms | divided_by: categories_workload.baseline_min_ms %}
+{% assign categories_percent_faster = 1.0 | minus: categories_time_ratio | times: 100 | round %}
+
+<figure class="box benchmark-chart">
+<figcaption>
+Time to compile the same code with Cherri {{ comparison.baseline.version }} and Cherri {{ comparison.candidate.version }}. Shorter is faster.
+</figcaption>
+<div class="benchmark-plot" style="--tick-width: {{ tick_step_ms | times: 100.0 | divided_by: axis_max_ms }}%">
+<span class="benchmark-axis-title">Code compiled</span>
+<div class="benchmark-bars">
+{%- for workload in comparison.workloads %}
+{%- assign speedup = workload.baseline_min_ms | times: 1.0 | divided_by: workload.candidate_min_ms | round: 1 %}
+<div class="benchmark-group">
+<div class="benchmark-group-heading"><span class="benchmark-group-label">{{ workload.label }}</span><span class="benchmark-group-detail">{% if workload.included_categories > 0 %}{{ workload.included_categories }} categories included{% else %}{% include number_with_commas.html number=workload.actions %} actions{% endif %}</span><span class="benchmark-speedup">{{ speedup }}x faster</span></div>
+<div class="benchmark-track"><span class="benchmark-bar benchmark-bar-candidate" style="width: {{ workload.candidate_min_ms | times: 100.0 | divided_by: axis_max_ms }}%">{{ comparison.candidate.version }}</span><span class="benchmark-time">{% include benchmark_time.html ms=workload.candidate_min_ms %}</span></div>
+<div class="benchmark-track"><span class="benchmark-bar benchmark-bar-baseline" style="width: {{ workload.baseline_min_ms | times: 100.0 | divided_by: axis_max_ms }}%">{{ comparison.baseline.version }}</span><span class="benchmark-time">{% include benchmark_time.html ms=workload.baseline_min_ms %}</span></div>
+</div>
+{%- endfor %}
+</div>
+<div class="benchmark-axis" aria-hidden="true">
+{%- for tick_index in (0..tick_count) %}
+{%- assign tick_ms = tick_index | times: tick_step_ms %}
+<span style="left: {{ tick_ms | times: 100.0 | divided_by: axis_max_ms }}%">{% include benchmark_time.html ms=tick_ms %}</span>
+{%- endfor %}
+</div>
+</div>
+</figure>
+
+<details class="benchmark-note">
+<summary>How these times were measured</summary>
+<p>Measured on {{ comparison.machine.cpu }}, {{ comparison.machine.os }}, {{ comparison.machine.go }}, on {{
+comparison.measured_on }}. Cherri {{ comparison.baseline.version }} was built from <code>{{ comparison.baseline.ref }}</code>
+at commit <code>{{ comparison.baseline.commit }}</code> and Cherri {{ comparison.candidate.version }} from
+<code>{{ comparison.candidate.ref }}</code> at commit <code>{{ comparison.candidate.commit }}</code>. Each time is the
+fastest wall-clock time of the whole cherri process, with signing skipped, out of {{ comparison.method.measured_runs }}
+runs after {{ comparison.method.warmup_runs }} warmup runs. The two versions ran alternately. Both compiled the same
+code, which mixes variables, constants, math, if/else, repeat and for-each loops, except that Cherri
+{{ comparison.baseline.version }} writes the repeat index as <code>@index</code>. Cherri {{ comparison.candidate.version }}
+compiles that code to slightly more actions, so the action counts shown are Cherri {{ comparison.candidate.version }}'s.
+Signing is done by Apple's tool and is not included.</p>
+</details>
+
+---
+
 ## Also in Cherri 3
 
 - **Control flow output to variables** - Assign the output of `if`, `menu`, `repeat` and `for` statements to a variable, not just a constant.
 - **Dictionary import question defaults** - Import questions can have a dictionary default value.
 - **Import signed Shortcuts** - Import a signed Shortcut file straight into Cherri.
 - **Better includes** - Include paths resolve relative to the file that includes them.
-- **Faster includes** - Including files no longer rescans everything already included, so compile time grows in step with the number of includes. A project that includes 1,600 files compiles in under half a second, down from 23 seconds in Cherri 2.4, and files that include many standard library categories compile about 20% faster.
+- **Faster includes** - Including files no longer rescans everything already included, so compile time grows in step with the number of includes. A project that includes 1,600 files compiles in under half a second, down from 23 seconds in Cherri 2.4, and a file that includes every standard library category compiles about {{ categories_percent_faster }}% faster.
 - **Package fixes and improvements** - Installing a package also installs its dependencies, and a package's files and includes stay inside its own folder.
 
 [View full release notes](https://github.com/electrikmilk/cherri/releases){: .btn .btn-primary .hero-button }
