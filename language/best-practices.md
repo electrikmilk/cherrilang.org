@@ -34,6 +34,8 @@ Here is an example of a pre-defined array.
 
 Here is what happens in the preview. The **Set Variable** action sets `someArray` with no value. Then each value gets its own action, which is input into an **Add to Variable** action to add it to `someArray`. The variable now holds multiple values, so you can use it with the `for` statement, for instance.
 
+This array compiles to 10 actions: a **Nothing** action and a **Set Variable** action, then a value action and an **Add to Variable** action for each of its four values. A dictionary compiles to 2, a **Dictionary** action and a **Set Variable** action, however many items it holds.
+
 Shortcuts runs a Dictionary action in one step, but for an array it has to add each pre-defined value one at a time. Unless you are unable to use a dictionary (which you can trust will be faster), be careful declaring large pre-defined arrays. With many large values (multiple dictionaries, etc.), this may impact runtime performance.
 
 This does not impact creating an empty array and adding values to it later in your Shortcut. It applies to arrays pre-defined, or added to, at the top of your Shortcut, which may then take slightly longer to start or perform actions.
@@ -57,6 +59,8 @@ Setting a value that will never change to a variable uses more actions and likel
 @mutable = 5
 show("Number result: {@mutable}")
 ```
+
+The constant compiles to two actions, **Number** and **Show Result**. The variable compiles to three, because it also needs a **Set Variable** action.
 
 ### Call actions inline
 
