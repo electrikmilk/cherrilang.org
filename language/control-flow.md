@@ -191,7 +191,7 @@ This is functionally equivilent to a ternary expression.
 ```cherri
 #include 'actions/network'
 
-@deviceModel = "{Device['Model']}"
+@deviceModel = "{Device['Device Model']}"
 const connectionName = if @deviceModel == "iPhone" {
     getCellularDetail("Carrier Name")
 } else {
