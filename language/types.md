@@ -54,8 +54,6 @@ text"
 
 Raw text cancels out interpolation, except for escaped single quotes. As a result, they compile much faster than standard text literals.
 
-One caveat to raw text is that it is not allowed in Dictionaries or Arrays. This is because a dictionary or array must be a valid JSON object.
-
 ### Number
 
 ```cherri
