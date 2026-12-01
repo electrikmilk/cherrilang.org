@@ -50,7 +50,7 @@ Install the [Cherri VSCode Extension](https://marketplace.visualstudio.com/items
 
 ### macOS App
 
-Build the [Cherri macOS app](https://github.com/electrikmilk/cherri-macos-app) for a native GUI with a built-in editor, one-click compilation, and project management.
+Download the [Cherri macOS app](https://github.com/electrikmilk/cherri-macos-app) for a native GUI with a built-in editor, one-click compilation & export, syntax highlighting, preview, autocomplete and action search.
 
 ---
 
