@@ -1,10 +1,10 @@
 {
-  "measured_on": "2026-11-29",
+  "measured_on": "2026-12-01",
   "cherri": {
     "version": "v3.0",
     "ref": "main",
-    "commit": "2a9a0b1",
-    "commit_date": "2026-11-28"
+    "commit": "4d76204",
+    "commit_date": "2026-12-01"
   },
   "machine": {
     "cpu": "Apple M1",
@@ -17,65 +17,65 @@
     "statistic": "median wall-clock time of the whole cherri process with signing skipped"
   },
   "headline": {
-    "text": "725 actions in 19 ms",
+    "text": "725 actions in 16 ms",
     "actions": 725,
-    "median_ms": 18.8,
-    "actions_per_second": 38662
+    "median_ms": 15.7,
+    "actions_per_second": 46141
   },
   "sizes": [
     {
       "actions": 29,
-      "median_ms": 12.3,
-      "min_ms": 11.8,
-      "actions_per_second": 2359
+      "median_ms": 11.2,
+      "min_ms": 10.6,
+      "actions_per_second": 2599
     },
     {
       "actions": 145,
-      "median_ms": 13.1,
-      "min_ms": 12.8,
-      "actions_per_second": 11078
+      "median_ms": 11.3,
+      "min_ms": 11.1,
+      "actions_per_second": 12816
     },
     {
       "actions": 290,
-      "median_ms": 14.2,
-      "min_ms": 13.7,
-      "actions_per_second": 20372
+      "median_ms": 12.4,
+      "min_ms": 12.1,
+      "actions_per_second": 23294
     },
     {
       "actions": 725,
-      "median_ms": 18.8,
-      "min_ms": 18.0,
-      "actions_per_second": 38662
+      "median_ms": 15.7,
+      "min_ms": 15.5,
+      "actions_per_second": 46141
     },
     {
       "actions": 986,
-      "median_ms": 24.3,
-      "min_ms": 21.2,
-      "actions_per_second": 40567
+      "median_ms": 17.4,
+      "min_ms": 17.3,
+      "actions_per_second": 56552
     },
     {
       "actions": 2001,
-      "median_ms": 40.3,
-      "min_ms": 32.3,
-      "actions_per_second": 49616
+      "median_ms": 24.7,
+      "min_ms": 24.4,
+      "actions_per_second": 81111
     },
     {
       "actions": 2987,
-      "median_ms": 47.4,
-      "min_ms": 46.0,
-      "actions_per_second": 62989
+      "median_ms": 32.0,
+      "min_ms": 31.2,
+      "actions_per_second": 93443
     },
     {
       "actions": 4002,
-      "median_ms": 69.0,
-      "min_ms": 63.8,
-      "actions_per_second": 57966
+      "median_ms": 43.0,
+      "min_ms": 39.8,
+      "actions_per_second": 92974
     },
     {
       "actions": 4988,
-      "median_ms": 92.6,
-      "min_ms": 89.3,
-      "actions_per_second": 53852
+      "median_ms": 49.9,
+      "min_ms": 47.8,
+      "actions_per_second": 99863
     }
   ]
 }
