@@ -32,19 +32,11 @@ Here is an example of a pre-defined array.
 @someArray = ["Test", 5, {}, 8]
 ```
 
-Let's go over what's happening in the preview.
+Here is what happens in the preview. The **Set Variable** action sets `someArray` with no value. Then each value gets its own action, which is input into an **Add to Variable** action to add it to `someArray`. The variable now holds multiple values, so you can use it with the `for` statement, for instance.
 
-We use the **Set Variable** action to set the variable `someArray` with no value.
+Shortcuts runs a Dictionary action in one step, but for an array it has to add each pre-defined value one at a time. Unless you are unable to use a dictionary (which you can trust will be faster), be careful declaring large pre-defined arrays. With many large values (multiple dictionaries, etc.), this may impact runtime performance.
 
-Then, for each value, we will create the appropriate action and input it into an **Add to Variable** action to add that value to the variable `someArray`.
-
-Even though it's not explicit, the value of the `someArray` variable is now an array. It will now treat the variable as having multiple values. You would be able to use the `for` statement with `someArray` for instance.
-
-However, unless you are unable to use a dictionary (which you can trust will be faster), be careful declaring large pre-defined arrays.
-
-Shortcuts will run a Dictionary action and move on, but for an array, Shortcuts will need to run through adding each value you have pre-defined for the array to contain to the assigned variable. Depending on if you have large pre-defined values (multiple dictionaries, etc.) and how many of them you have, this may impact runtime performance.
-
-To be clear, this does not at all impact creating an empty array and then later in your Shortcut adding values to it, this is primarily to address pre-defined top of Shortcut arrays or adding to an array that already exists at the top of your Shortcut, as your Shortcut may then take slightly longer to start or perform actions while adding a lot of items to an array that you pre-defined.
+This does not impact creating an empty array and adding values to it later in your Shortcut. It applies to arrays pre-defined, or added to, at the top of your Shortcut, which may then take slightly longer to start or perform actions.
 
 ## Small Shortcut File Size
 
