@@ -28,7 +28,7 @@ enum typeName {
 ```
 {: .no-preview }
 
-Each value is raw text (single quoted string). A trailing comma after the last value is allowed. The braces may also be on the same line as the name:
+Each value is raw text (single quoted string). A trailing comma after the last value is allowed when the closing brace is on its own line. The braces may also be on the same line as the name:
 
 ```cherri
 enum Colors {'Red', 'Green', 'Blue'}
