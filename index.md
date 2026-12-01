@@ -14,6 +14,8 @@ nav_order: 1
 </div>
 </div>
 
+## Hello World Example
+
 ```cherri
 /* Hello, Cherri! */
 
@@ -32,10 +34,6 @@ if roll == 6 {
     alert(greet("winner"), "Jackpot")
 } else if roll >= 4 {
     show("Nice roll: {roll}")
-} else {
-    repeat i for 7 - roll {
-        show("Try again ({i})")
-    }
 }
 ```
 
