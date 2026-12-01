@@ -25,7 +25,7 @@ nav_order: 1
 #include 'actions/math'
 
 function greet(text name) {
-    output("Hello, {@name}!")
+    output("Lucky you, {@name}!")
 }
 
 const roll = randomNumber(1, 6)
@@ -34,6 +34,8 @@ if roll == 6 {
     alert(greet("winner"), "Jackpot")
 } else if roll >= 4 {
     show("Nice roll: {roll}")
+} else {
+    show("Better luck next time!")
 }
 ```
 
