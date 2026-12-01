@@ -90,8 +90,8 @@ if roll == 6 {
 {% assign benchmarks = site.data.benchmarks %}
 {% assign headline_size = benchmarks.sizes | where: "actions", benchmarks.headline.actions | first %}
 {% assign slowest_ms = benchmarks.sizes | map: "min_ms" | sort | last | times: 1.0 %}
-{% comment %}Leave room after the slowest bar for its action count label{% endcomment %}
-{% assign axis_min_ms = slowest_ms | divided_by: 0.65 %}
+{% comment %}Leave room after the slowest bar for its time label{% endcomment %}
+{% assign axis_min_ms = slowest_ms | divided_by: 0.75 %}
 {% assign tick_steps_ms = "1,2,5,10,20,50,100,200,500,1000,2000,5000,10000" | split: "," %}
 {% for tick_step_text in tick_steps_ms %}
 {% assign tick_step_ms = tick_step_text | plus: 0 %}
@@ -111,8 +111,9 @@ actions in {% include benchmark_time.html ms=headline_size.min_ms %}, about {{ h
 divided_by: headline_size.min_ms | round }}k actions per second. Times vary with signing.
 </figcaption>
 <div class="benchmark-plot" style="--tick-count: {{ tick_count }}">
+<span class="benchmark-axis-title">Number of actions</span>
 {%- for size in benchmarks.sizes %}
-<div class="benchmark-track"><span class="benchmark-label">{% include number_with_commas.html number=size.actions %} actions</span><span class="benchmark-bar" style="width: {{ size.min_ms | times: 100.0 | divided_by: axis_max_ms }}%">{% include benchmark_time.html ms=size.min_ms %}</span></div>
+<div class="benchmark-track"><span class="benchmark-bar" style="width: {{ size.min_ms | times: 100.0 | divided_by: axis_max_ms }}%">{% include number_with_commas.html number=size.actions %}</span><span class="benchmark-time">{% include benchmark_time.html ms=size.min_ms %}</span></div>
 {%- endfor %}
 <div class="benchmark-axis" aria-hidden="true">
 {%- for tick_index in (0..tick_count) %}
