@@ -184,9 +184,7 @@ The `nothing()` actions are automatically added to the ending block of any state
 
 Prepend an `if`, `menu`, `repeat`, or `for` statement with a constant or variable assignment to assign the output for later use.
 
-Conditonals can be used to create conditional output to a reference:
-
-This is functionally equivilent to a ternary expression.
+Conditionals can be used to create conditional output to a reference:
 
 ```cherri
 #include 'actions/network'
@@ -256,3 +254,14 @@ show("{@label}")
 ```
 
 The output type of control flow is not known, so it cannot be used with `+=`, `-=`, `*=` or `/=`.
+
+### Single line
+
+The whole statement can be written on one line, which works for constants and variables.
+
+```cherri
+@x = 5
+const size = if @x > 3 { text("big") } else { text("small") }
+
+show("{size}")
+```
