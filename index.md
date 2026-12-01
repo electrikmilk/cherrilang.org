@@ -112,9 +112,11 @@ divided_by: headline_size.min_ms | round }}k actions per second. Times vary with
 </figcaption>
 <div class="benchmark-plot" style="--tick-count: {{ tick_count }}">
 <span class="benchmark-axis-title">Number of actions</span>
+<div class="benchmark-bars">
 {%- for size in benchmarks.sizes %}
 <div class="benchmark-track"><span class="benchmark-bar" style="width: {{ size.min_ms | times: 100.0 | divided_by: axis_max_ms }}%">{% include number_with_commas.html number=size.actions %}</span><span class="benchmark-time">{% include benchmark_time.html ms=size.min_ms %}</span></div>
 {%- endfor %}
+</div>
 <div class="benchmark-axis" aria-hidden="true">
 {%- for tick_index in (0..tick_count) %}
 {%- assign tick_ms = tick_index | times: tick_step_ms %}
