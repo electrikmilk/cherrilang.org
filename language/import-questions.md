@@ -32,6 +32,20 @@ prompt("Are you sure?")
 alert(name, "Hello")
 ```
 
+## Dictionary default values
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+The default value can also be a dictionary. A question with a dictionary default must be used in a dictionary argument, and a question with a text default cannot be. The dictionary cannot contain variables or action results.
+
+```cherri
+#question settings "Enter the settings" {"url": "", "draft": true}
+
+const config = dictionary(settings)
+```
+{: .no-preview }
+
 ## Storing Question Values
 
 To store the value of a question in a variable, use the action `text()` to store a question in a **Text** action. This is typically not recommended, as a string value is faster and easier, but questions require an action parameter to be bound to.
