@@ -105,6 +105,13 @@ thead th {
         border-bottom-right-radius: 0;
     }
 
+    @media (pointer: coarse) {
+        .code-actions + div.highlight {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
+    }
+
     iframe {
         display: block;
         height: 300px;
@@ -132,6 +139,25 @@ thead th {
         width: 1.2em;
         height: 1.2em;
         fill: currentColor;
+    }
+
+    // Touch targets need 44px, which would cover the code, so the buttons get their own row instead
+    @media (pointer: coarse) {
+        position: static;
+        justify-content: flex-end;
+        gap: 0 0.5rem;
+        padding: 0.5rem;
+        border: 1px solid $border-color;
+        border-bottom: 0;
+        border-radius: $border-radius $border-radius 0 0;
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            min-height: 44px;
+        }
     }
 }
 
