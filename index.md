@@ -48,7 +48,7 @@ if roll == 6 {
 <div class="box feature-card">
 <svg aria-hidden="true" focusable="false"><use xlink:href="#svg-layers"></use></svg>
 <h3 id="maintain-large-projects">Maintain large projects</h3>
-<p>Includes and functions keep large Shortcut projects easy to maintain.</p>
+<p>Includes, functions, and more keep large Shortcut projects smaller so they're easier to maintain.</p>
 </div>
 <div class="box feature-card">
 <svg aria-hidden="true" focusable="false"><use xlink:href="#svg-git-branch"></use></svg>
@@ -68,7 +68,7 @@ if roll == 6 {
 <div class="box feature-card">
 <svg aria-hidden="true" focusable="false"><use xlink:href="#svg-bug"></use></svg>
 <h3 id="easier-debugging">Easier debugging</h3>
-<p>Code maps 1-1 to Shortcut actions wherever possible, so each action traces back to your code.</p>
+<p>Cherri is designed to translate naturally into Shortcut actions as much as possible.</p>
 </div>
 <div class="box feature-card">
 <svg aria-hidden="true" focusable="false"><use xlink:href="#svg-feather"></use></svg>
@@ -100,12 +100,14 @@ if roll == 6 {
 
 ## How fast is it?
 
+Cherri on average compiles in under a second, offset only by signing.
+
+<figure class="box benchmark-chart">
+<figcaption>
 Cherri {{ benchmarks.cherri.version }} compiles {% include number_with_commas.html number=headline_size.actions %}
 actions in {% include benchmark_time.html ms=headline_size.min_ms %}, about {{ headline_size.actions | times: 1.0 |
 divided_by: headline_size.min_ms | round }}k actions per second. Times vary with signing.
-
-<figure class="box benchmark-chart">
-<figcaption>Fastest compile time by number of actions</figcaption>
+</figcaption>
 <div class="benchmark-plot" style="--tick-count: {{ tick_count }}">
 {%- for size in benchmarks.sizes %}
 <span class="benchmark-label">{% include number_with_commas.html number=size.actions %} actions</span>
