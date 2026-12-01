@@ -13,9 +13,10 @@ window.onload = () => {
     }
 
     const showPreview = document.createElement("button");
-    showPreview.classList.add("btn", "btn-primary", "fs-3");
+    showPreview.classList.add("btn", "btn-primary", "fs-3", "tooltip-trigger");
     showPreview.innerHTML = "&#x25B6;";
-    showPreview.title = 'Run Preview';
+    showPreview.ariaLabel = "Run preview";
+    showPreview.dataset.tooltip = "Run preview";
     showPreview.onclick = () => {
       const iframe = document.createElement("iframe");
       iframe.frameBorder = "0";
@@ -41,8 +42,8 @@ window.onload = () => {
     // Just the Docs adds this before window.onload, except outside secure contexts where clipboard access is unavailable
     const copyButton = highlight.querySelector(":scope > button");
     if (copyButton) {
-      copyButton.classList.add("btn", "fs-3", "code-copy");
-      copyButton.title = "Copy";
+      copyButton.classList.add("btn", "fs-3", "code-copy", "tooltip-trigger");
+      copyButton.dataset.tooltip = "Copy to clipboard";
       tryMe.before(copyButton);
     }
 
