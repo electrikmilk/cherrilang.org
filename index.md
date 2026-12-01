@@ -90,15 +90,14 @@ if roll == 6 {
 {% assign benchmarks = site.data.benchmarks %}
 {% assign headline_size = benchmarks.sizes | where: "actions", benchmarks.headline.actions | first %}
 {% assign slowest_ms = benchmarks.sizes | map: "min_ms" | sort | last | times: 1.0 %}
-{% comment %}Leave room after the slowest bar for its time label{% endcomment %}
-{% assign axis_min_ms = slowest_ms | divided_by: 0.75 %}
 {% assign tick_steps_ms = "1,2,5,10,20,50,100,200,500,1000,2000,5000,10000" | split: "," %}
+{% comment %}Leave room after the slowest bar for its time label{% endcomment %}
+{% assign axis_max_ms = slowest_ms | divided_by: 0.8 %}
 {% for tick_step_text in tick_steps_ms %}
 {% assign tick_step_ms = tick_step_text | plus: 0 %}
-{% assign tick_count = axis_min_ms | divided_by: tick_step_ms | ceil %}
+{% assign tick_count = axis_max_ms | divided_by: tick_step_ms | floor %}
 {% if tick_count <= 5 %}{% break %}{% endif %}
 {% endfor %}
-{% assign axis_max_ms = tick_count | times: tick_step_ms %}
 
 ## How fast is it?
 
@@ -110,7 +109,7 @@ Cherri {{ benchmarks.cherri.version }} compiles {% include number_with_commas.ht
 actions in {% include benchmark_time.html ms=headline_size.min_ms %}, about {{ headline_size.actions | times: 1.0 |
 divided_by: headline_size.min_ms | round }}k actions per second. Times vary with signing.
 </figcaption>
-<div class="benchmark-plot" style="--tick-count: {{ tick_count }}">
+<div class="benchmark-plot" style="--tick-width: {{ tick_step_ms | times: 100.0 | divided_by: axis_max_ms }}%">
 <span class="benchmark-axis-title">Number of actions</span>
 <div class="benchmark-bars">
 {%- for size in benchmarks.sizes %}
