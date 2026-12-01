@@ -17,7 +17,7 @@ Three big upgrades to the language and its tools.
 <a
     href="https://playground.cherrilang.org"
     target="_blank"
-    class="btn btn-primary">
+    class="btn btn-primary hero-button">
     <svg class="btn-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-play"></use></svg> Try Cherri 3
 </a> [Install](/install){: .btn .hero-button }
 {: .fs-5 }
