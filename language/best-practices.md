@@ -98,4 +98,4 @@ Whenever possible when declaring variables with empty values, rather than settin
 
 ### Use raw text when possible
 
-[Raw text](types#raw-text) literals compile faster than standard text literals because they skip string interpolation other than escaped single quotes. They can be used as a substitute anywhere text can be used, and other than those limitations on contents should behave identically.
+[Raw text](types#raw-text) literals skip string interpolation other than escaped single quotes, so they compile faster than standard text literals when the text would otherwise contain variable references. Text without any variable references compiles no faster as raw text. They can be used as a substitute anywhere text can be used, and other than those limitations on contents should behave identically.

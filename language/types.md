@@ -52,7 +52,7 @@ text"
 @raw = 'i\'m text'
 ```
 
-Raw text cancels out interpolation, except for escaped single quotes. As a result, they compile much faster than standard text literals.
+Raw text cancels out interpolation, except for escaped single quotes. As a result, they compile faster than standard text literals when the text would otherwise contain variable references.
 
 ### Number
 
