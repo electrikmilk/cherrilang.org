@@ -651,14 +651,11 @@ $hero-button-focus-ring: 0 0 0.5rem $white;
     }
 }
 
-.benchmark-label {
-    // Comes first in the markup so screen readers read the count before the time
-    order: 1;
-    margin-left: 0.5rem;
-    font-size: 0.875rem;
-    font-weight: bold;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
+.benchmark-axis-title {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: $grey-dk-000;
+    font-size: 0.75rem;
 }
 
 .benchmark-track {
@@ -670,7 +667,7 @@ $hero-button-focus-ring: 0 0 0.5rem $white;
     background: linear-gradient(to left, $grey-dk-200 1px, transparent 1px) 0 0 / calc(100% / var(--tick-count)) 100% repeat-x;
 }
 
-.benchmark-track:first-child {
+.benchmark-axis-title + .benchmark-track {
     border-top: 1px solid $grey-dk-200;
 }
 
@@ -704,11 +701,19 @@ $hero-button-focus-ring: 0 0 0.5rem $white;
     border-radius: 0 0.3rem 0.3rem 0;
     background: linear-gradient(to right, darken($cherri-green, 10%), $lightest-green);
     color: #000;
-    font-style: italic;
+    font-size: 0.8125rem;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
     text-align: right;
     white-space: nowrap;
+}
+
+.benchmark-time {
+    margin-left: 0.375rem;
     font-size: 0.8125rem;
+    font-style: italic;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 // clip-path instead of scale so the reveal doesn't squash the label or the rounded ends
