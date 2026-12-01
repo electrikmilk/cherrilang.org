@@ -13,7 +13,7 @@ window.onload = () => {
     }
 
     const showPreview = document.createElement("button");
-    showPreview.classList.add("btn", "btn-primary", "fs-3", "tooltip-trigger");
+    showPreview.classList.add("btn", "btn-primary", "tooltip-trigger");
     showPreview.innerHTML = "&#x25B6;";
     showPreview.ariaLabel = "Run preview";
     showPreview.dataset.tooltip = "Run preview";
@@ -31,7 +31,7 @@ window.onload = () => {
     const tryMe = document.createElement("a");
     tryMe.href = "https://playground.cherrilang.org/?code=" + encodedSrc;
     tryMe.target = "_blank";
-    tryMe.classList.add("btn", "fs-3");
+    tryMe.classList.add("btn");
     tryMe.innerText = "Edit";
     tryMe.title = "Edit in Playground";
 
@@ -42,7 +42,7 @@ window.onload = () => {
     // Just the Docs adds this before window.onload, except outside secure contexts where clipboard access is unavailable
     const copyButton = highlight.querySelector(":scope > button");
     if (copyButton) {
-      copyButton.classList.add("btn", "fs-3", "code-copy", "tooltip-trigger");
+      copyButton.classList.add("btn", "code-copy", "tooltip-trigger");
       copyButton.dataset.tooltip = "Copy to clipboard";
       tryMe.before(copyButton);
     }
