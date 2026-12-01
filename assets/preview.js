@@ -26,6 +26,10 @@ window.onload = () => {
 
       highlight.appendChild(iframe);
       showPreview.remove();
+
+      // A long code example can push the preview off screen
+      const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      iframe.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
     };
 
     const tryMe = document.createElement("a");
