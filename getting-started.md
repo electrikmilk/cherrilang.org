@@ -46,7 +46,7 @@ If you want to try Cherri without installing anything, visit [playground.cherril
 
 ### VS Code
 
-Install the [Cherri VSCode Extension](https://marketplace.visualstudio.com/items?itemName=electrikmilk.cherri-vscode-extension) for syntax highlighting, file icons, and snippets. Search "Cherri" in the Extensions panel (Cmd+Shift+X / Ctrl+Shift+X).
+Install the [Cherri VSCode Extension](https://marketplace.visualstudio.com/items?itemName=electrikmilk.cherri-vscode-extension) for syntax highlighting and file icons. Search "Cherri" in the Extensions panel (Cmd+Shift+X / Ctrl+Shift+X).
 
 ### macOS App
 
