@@ -150,6 +150,15 @@ getValue(@dictionary, "key")
 @value = @dictionary['key']
 ```
 
+You can also get all of the keys or values in a dictionary using the `getKeys()` and `getValues()` [dictionary actions](/language/standard/basic#dictionaries).
+
+```cherri
+@dictionary = {"key1": "value1", "key2": "value2"}
+
+@keys = getKeys(@dictionary)
+@values = getValues(@dictionary)
+```
+
 ### Array
 
 An array is a variable that has been or will be populated with multiple iterable values.
@@ -194,6 +203,30 @@ So `x` now contains 1 item with a number value of `5`.
 Items in an array or added to an array cannot be removed. If you need a new array of items, iterate the array using `for`  and add only specific items using a conditional to a new array.
 
 Note that a [`list()`](/language/standard/scripting#list) action result is not an array — it is immutable and does not support `+=`. Use an `array` variable when you need to build a collection dynamically.
+
+You can get items from an array using the [list actions](/language/standard/basic#lists), such as `getFirstItem()`, `getLastItem()`, and `getListItem()`.
+
+```cherri
+@array = ["Item 1", "Item 2", "Item 3"]
+
+@first = getFirstItem(@array)
+@second = getListItem(@array, 2)
+```
+
+#### Insert at an index
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+iOS 27 added new list actions, so you can now insert an item into an array at a specific index using `insertListItem()`. Keep in mind Shortcuts starts counting indexes at 1.
+
+```cherri
+@array = ["Item 1", "Item 3"]
+insertListItem(@array, "Item 2", 2)
+```
+
+{: .important }
+`insertListItem()` requires version 27 or later.
 
 ### Variable
 
