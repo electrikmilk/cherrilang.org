@@ -105,7 +105,7 @@ homeLocation()
 
 **Only supported on iOS/iPadOS.**
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -118,6 +118,23 @@ location(text location)
 ```
 {: .no-preview }
 
+---
+
+### Work Location
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Get the work location of whoever runs the shortcut.
+
+```cherri
+workLocation()
+```
+{: .no-preview }
+
+**Only supported on iOS/iPadOS.**
+
+Requires version 27 or later.
 ## Addresses
 
 ### Get Addresses
@@ -257,21 +274,3 @@ Remove a location from the Weather app.
 removeWeatherLocation(variable location)
 ```
 {: .no-preview }
-
----
-
-### Work Location
-
-New in Cherri 3
-{: .label .label-cherri-3 }
-
-Get the work location of whoever runs the shortcut.
-
-```cherri
-workLocation()
-```
-{: .no-preview }
-
-**Only supported on iOS/iPadOS.**
-
-**Requires version 27 or later.**

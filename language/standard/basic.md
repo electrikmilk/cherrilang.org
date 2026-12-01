@@ -151,7 +151,7 @@ enum inputType {
     'Date and Time',
 }
 
-prompt(text prompt, inputType ?inputType = "Text", text ?defaultValue, text ?multiline = true)
+prompt(text prompt, inputType ?inputType = "Text", text ?defaultValue, bool ?multiline = true)
 ```
 {: .no-preview }
 
@@ -308,6 +308,20 @@ setValue(variable dictionary, text key, text value): dictionary
 ```
 {: .no-preview }
 
+---
+
+### Dictionary
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Make a dictionary from `items`. Use this to bind an import question to a dictionary, otherwise a dictionary literal should be used.
+
+```cherri
+dictionary(dictionary items): dictionary
+```
+{: .no-preview }
+
 ## Items
 
 ### Get Name
@@ -315,7 +329,7 @@ setValue(variable dictionary, text key, text value): dictionary
 Get the name of an item.
 
 ```cherri
-getName(variable item)
+getName(variable item): text
 ```
 {: .no-preview }
 
@@ -344,7 +358,7 @@ addListItem(variable list, text item)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -426,7 +440,7 @@ insertListItem(variable list, text item, number index)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -435,7 +449,7 @@ insertListItem(variable list, text item, number index)
 Create an immutable array of text.
 
 ```cherri
-list(text ...listItem)
+list(text ...listItem): array
 ```
 {: .no-preview }
 
@@ -453,7 +467,7 @@ prependListItem(variable list, text item)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ## Numbers
 
@@ -496,5 +510,32 @@ Returns a random number between `min` and `max`.
 
 ```cherri
 randomNumber(number min, number max): number
+```
+{: .no-preview }
+## Shortcuts
+
+### Run Self
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Run the current Shortcut with optional output.
+
+```cherri
+runSelf(variable output)
+```
+{: .no-preview }
+
+---
+
+### Run Shortcut
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Run Shortcut with name `shortcutName`, providing it with `input`.
+
+```cherri
+run(text shortcutName, variable input)
 ```
 {: .no-preview }

@@ -119,7 +119,7 @@ findVPNs(vpnSortBy ?sortBy, abcSortOrder ?orderBy, number ?limit)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -135,7 +135,7 @@ getCurrentVPN()
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ## Wireless
 
@@ -182,7 +182,7 @@ getEthernetDetail(ethernetDetail detail)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 

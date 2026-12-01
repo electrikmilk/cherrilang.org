@@ -45,7 +45,7 @@ deleteAlbums(variable albums)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -70,7 +70,7 @@ enhancePhotos(variable photos)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -86,7 +86,7 @@ favoritePhotos(variable photos)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -107,7 +107,7 @@ findAlbums(albumOrderings ?orderBy, number ?limit)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -177,7 +177,7 @@ hidePhotos(variable photos)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -193,7 +193,7 @@ openPhoto(variable photo)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -256,7 +256,7 @@ unenhancePhotos(variable photos)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -272,7 +272,7 @@ unfavoritePhotos(variable photos)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.
 
 ---
 
@@ -288,4 +288,4 @@ unhidePhotos(variable photos)
 ```
 {: .no-preview }
 
-**Requires version 27 or later.**
+Requires version 27 or later.

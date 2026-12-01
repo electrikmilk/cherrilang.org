@@ -35,7 +35,7 @@ getApps(): array
 
 **Only supported on macOS.**
 
-**Requires version 18 or later.**
+Requires version 18 or later.
 
 ---
 
@@ -50,7 +50,7 @@ makeDiskImage(text name, variable contents, bool ?encrypt = false)
 
 **Only supported on macOS.**
 
-**Requires version 15 or later.**
+Requires version 15 or later.
 
 ---
 
@@ -77,7 +77,7 @@ makeSizedDiskImage(text name, variable contents, storageUnit ?diskSize = qty(1, 
 
 **Only supported on macOS.**
 
-**Requires version 15 or later.**
+Requires version 15 or later.
 
 ---
 
@@ -108,7 +108,7 @@ displaySleep()
 
 **Only supported on macOS.**
 
-**Requires version 17 or later.**
+Requires version 17 or later.
 
 ---
 
@@ -123,7 +123,7 @@ sleep()
 
 **Only supported on macOS.**
 
-**Requires version 17 or later.**
+Requires version 17 or later.
 
 ---
 

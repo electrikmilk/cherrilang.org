@@ -77,7 +77,7 @@ makeShortcut(text name, bool ?open = true)
 ```
 {: .no-preview }
 
-**Requires version 16.4 or later.**
+Requires version 16.4 or later.
 
 ---
 
@@ -123,4 +123,4 @@ searchShortcuts(text query)
 ```
 {: .no-preview }
 
-**Requires version 16.4 or later.**
+Requires version 16.4 or later.
