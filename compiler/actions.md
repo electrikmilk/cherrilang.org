@@ -37,17 +37,13 @@ Action definitions, raw actions wrapped in functions, or copy-pastes can then be
 
 ## Built-in Definitions
 
-If an action needs additional logic, conditional parameters, etc., then it will need to be defined in code in the compiler, which will require some understanding of Go.
+If an action needs additional logic, conditional parameters, etc., then that logic will need to be written in code in the compiler, which will require some understanding of Go.
 
-It might be a little complicated to understand at first, but it's mostly an analog to action definitions, just in a Go struct. Standard actions are defined in one place, [`actions_std.go`](https://github.com/electrikmilk/cherri/blob/main/actions_std.go).
+It might be a little complicated to understand at first, but it's mostly an analog to action definitions, just in a Go struct. Standard actions are declared in Cherri in the [`actions`](https://github.com/electrikmilk/cherri/tree/main/actions) directory, and their Go logic is in [`actions_std.go`](https://github.com/electrikmilk/cherri/blob/main/actions_std.go).
 
 Only standard actions should be defined in the compiler. Do not add 3rd-party actions as Go code, as they would become outdated. Define them with [action definitions](/language/action-definitions) in a Cherri package instead.
 
-Actions are added to a map that accepts a key of type `string` and a value of type `actionDefinition`.
-
-An action definition consists of the identifier, the parameter definitions, and an optional `check` function of custom
-type `paramCheck` that is called when the action is checked at parsing, and `make` of the custom type `makeParams`
-that returns the parameters for the action.
+Actions are kept in the `actions` map, which has a key of type `string` and a value of type `*actionDefinition`.
 
 ```go
 type actionDefinition struct {
@@ -57,9 +53,10 @@ type actionDefinition struct {
 	overrideIdentifier string
 	parameters         []parameterDefinition
 	check              checkFunc
-	make               paramsFunc
+	makeParams         paramsFunc     // makeParams overrides automatic handling of arguments for custom logic based on the arguments collected.
+	appendParams       map[string]any // appendParams allows for adding additional parameters not based on the provided arguments without affecting automatic handling.
+	appendParamsFunc   paramsFunc     // appendParamsFunc allows for adding additional parameters based on the provided arguments without disabling automatic handling.
 	decomp             func(action *ShortcutAction) (arguments []string)
-	addParams          paramsFunc
 	appIntent          appIntent
 	outputType         tokenType
 	defaultAction      bool // Default action for this identifier during decompilation.
@@ -67,39 +64,66 @@ type actionDefinition struct {
 	nonMacOnly         bool
 	minVersion         float64
 	maxVersion         float64
-	setKey             string
-	builtin            bool // builtin is based on if the action was in the actions map when it was first initialized.
+	parsed             bool // parsed is false for an action defined only in Go, and is how a second Cherri definition of the same name is detected as a duplicate.
+	internal           bool // internal marks a Cherri declaration that attaches to the logic of a compiler-defined action.
 }
 ```
 
 All types and helper functions associated with constructing actions and checking parsed argument inputs, etc. are
 in [`action.go`](https://github.com/electrikmilk/cherri/blob/main/action.go).
 
-Here is an example of a simple action definition:
+### Internal actions
+
+Keep only the logic in Go, and declare the action in Cherri with `internal`. The declaration inherits the `check`, `makeParams`, `appendParamsFunc` and `decomp` of the Go entry with the same name. Everything else comes from the declaration.
+
+For example, this Go entry:
 
 ```go
-actions["takePhoto"] = actionDefinition{
-     parameters: []parameterDefinition{
-		{
-			field:     "showPreview",
-			validType: Bool,
-			key:     "WFCameraCaptureShowPreview",
-			defaultValue: true,
-		},
-	},
-	addParams: func(_ []actionArgument) map[string]any {
+"url": {
+	makeParams: func(args []actionArgument) map[string]any {
+		var urlItems []any
+		for _, item := range args {
+			urlItems = append(urlItems, paramValue(item, String))
+		}
+
 		return map[string]any{
-			"WFPhotoCount": 1
+			"Show-WFURLActionURL": true,
+			"WFURLActionURL":      urlItems,
 		}
 	},
-}
+	decomp: decompInfiniteURLAction,
+},
 ```
 
-All of these options are optional, as long as the key matches the identifier you could have an action definition as simple as:
+is declared in Cherri as:
 
-```go
-actions["identifier"] = actionDefinition{}
+```cherri
+action internal url(text ...url)
 ```
+{: .no-preview }
+
+- The compiler errors on a declaration matching a Go entry without `internal`, or on `internal` with no Go entry.
+- In an internal declaration, a parameter without `: 'key'` has no plist key. Write the key for parameters that should be written under their own name.
+- Variadic parameters (`text ...url`, or `text ...?except` to allow zero values) are only allowed in internal actions, must be last, and cannot have a default value.
+
+Actions in the `builtin` documentation category, such as `makeVCard` and `embedFile`, cannot be declared in Cherri and are defined entirely in Go.
+
+### `doc`
+
+The documentation of the action: its title, description, warning, category and subcategory.
+
+### `identifier`
+
+The identifier is the unique ending of the action's `WFWorkflowActionIdentifier`.
+
+The identifier is optional if the name of the action lowercased already matches it. If no `identifier` is defined, the name is used instead, and its case is changed to lowercase.
+
+In a declaration, the identifier is the quoted raw string before the name:
+
+```cherri
+action 'alert' showAlert(text message: 'WFAlertActionMessage')
+```
+{: .no-preview }
 
 ### `appIdentifier`
 
@@ -107,42 +131,19 @@ This sets the base bundle identifier of the action that will be prepended to the
 
 This is meant for stock apps not defined in Shortcuts. 3rd-party actions from user-installed apps should not be added to the compiler. Define them with action definitions in a Cherri package instead.
 
-### `overrideIdentifer`
+### `overrideIdentifier`
 
-This requires the full bundle identifier. This is used for `rawAction` to allow it to override the identifier completely with the collected identifier string.
+The full identifier, used verbatim. This is used for `rawAction` to allow it to override the identifier completely with the collected identifier string, and for declarations with a full identifier.
 
-### `identifier`
+### `appIntent`
 
-The identifier is the unique ending of the action's `WFWorkflowActionIdentifier`.
+The app intent of the action, which adds the `AppIntentDescriptor` parameter. It is set by referencing an app intent in a declaration.
 
-The identifier is optional if the key of the item in the `action` map matches it, even in camelCase, as if no `identifier` is defined; not only is the key used instead, but its case will be changed to lowercase.
-
-So there is no need to do the below example, remove the ident property, and the key will be used instead.
-
-```go
-// DON'T:
-actions["takePhoto"] = actionDefinition{
-     identifier: "takephoto",
-     // ...
-}
-```
-
-`identifier` exists so that you can do this:
-
-```go
-// DO:
-actions["takeMorePhotos"] = actionDefinition{
-     identifier: "takephoto",
-     // ...
-}
-```
+[Learn more](/language/action-definitions#app-intents){: .btn }
 
 ### `parameters`
 
-Parameters are defined using a `parameterDefinition` for each parameter. It has two main fields, one that defines the argument
-`name` for the action, which will be used in error messages. The other defines the valid type for the argument; this is compared against the
-value type of the argument received in parsing. This is also used to know the minimum number of arguments for the action. Both of these
-checks happen during parsing, right after parsing the arguments for the action.
+Parameters are defined using a `parameterDefinition` for each parameter. Its `name` is used in documentation and error messages, and its `validType` is compared against the value type of the argument received in parsing. The parameters are also used to know the required arguments for the action. These checks happen during parsing, right after parsing the arguments for the action.
 
 Parameters correlate almost directly to arguments.
 
@@ -151,87 +152,91 @@ type parameterDefinition struct {
 	name         string
 	validType    tokenType
 	key          string
-	defaultValue actionArgument
+	defaultValue any
+	enum         string
+	qty          bool
+	ref          bool
 	optional     bool
 	infinite     bool
+	literal      bool
 }
 ```
 
-The `name` is surface level, and is mainly used as a name for the argument to show in documentation, warnings, and errors.
+| Field          | Declaration | Description                                                                                                                                                         |
+|----------------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `name`         | `message`   | The name of the argument shown in documentation, warnings, and errors.                                                                                              |
+| `validType`    | `text`      | The type that the argument should match or evaluate to. If it is `Variable`, the type check is much more forgiving and acts more like any type could be entered. |
+| `key`          | `: 'key'`   | The key in `WFWorkflowActionParameters` the argument is written to.                                                                                                |
+| `defaultValue` | `= value`   | The default value. The argument is not required, and the user is warned if the value they enter is the same as the default.                                         |
+| `enum`         | enum type   | The name of the enumeration the value is restricted to.                                                                                                             |
+| `qty`          | `#`         | The argument is a quantity.                                                                                                                                         |
+| `ref`          | `&`         | The argument accepts a reference.                                                                                                                                   |
+| `optional`     | `?`         | The argument is not required.                                                                                                                                       |
+| `infinite`     | `...`       | Any number of arguments can be entered for this parameter.                                                                                                          |
+| `literal`      | `!`         | The argument must be a literal value, not a variable.                                                                                                               |
 
-The `validType` specifies the type that the argument that was entered should match or evaluate to. If a `Variable` type is entered, the type check is much more forgiving and acts more like any type could be entered.
-
-The `key` is used if there is no need to process arguments. If you use `key` to specify the key of this action parameter, do not add a `make` to the action definition, otherwise this is pointless and will be ignored.
-
-The `defaultValue` allows for specifying a default value as an `actionArgument` type. This is used in the case that `optional` is set to `true` to compare the value that was entered to warn the user if the value that they entered for this argument is the same as the default value.
-
-The `optional` determines whether this parameter is completely optional for this action. This defaults to false. It will not write a key value pair for this parameter if it is optional and no argument value is given.
+If `makeParams` is not set, the parameter value for each argument is made automatically using its `key`. Nothing is written for an argument that is not given, is `nil`, or whose parameter has no key.
 
 The Shortcuts app does this with many parameters that it has a default value for, if an actions parameter is not specified, it fills in the gap and goes with the default value for that parameter for that action, as defined in the Shortcuts app itself for that action. This should be done when possible, as it makes for a much smaller Shortcut file on average.
 
-The `infinite` determines whether or not the user can enter as many arguments of this definition indefinitely after the first argument.
-
 ### `check`
 
-This field takes a `paramCheck` which is a function that accepts a slice of `actionArguments`.
+This field takes a `checkFunc`, which is a function that accepts the collected arguments (`[]actionArgument`) and the action definition. It is called when the action is checked at parsing.
 
-### `make`
+### `makeParams`
 
-This field takes a `makeParams` which is a function that accepts a slice of `actionArguments` and must return a slice
-of `plistData`. These usually contain the `argumentValue(key,args,argsIndex)` function, which handles the argument value
-based on its definition.
+This field takes a `paramsFunc`, which is a function that accepts the collected arguments and returns a `map[string]any`. It overrides the automatic handling of arguments, and what it returns is added to the `WFWorkflowActionParameters` dictionary for the action.
 
-For a variable-only argument, use the `variableInput(key,value)` function. `variableInput(key,value)` is used when a parameter uses an input value, usually with the key `WFInput`, these are parameters whose values must be inserted as a variable value.
+Use `argumentValue(args, idx)` to convert an argument based on its parameter definition, or `paramValue(arg, handleAs)` to convert it as a specific type.
 
-You can also obviously directly add a `plistData` value to this slice. This slice will be used as the value of
-`WFWorkflowActionParameters` dictionary for the action.
+### `appendParams`
 
-If the action has multiple arguments without a variable-only argument, it's best to return the output of `argumentValues()`
-instead. This function takes a reference to the `args` and an unlimited strings argument of the keys for each parameter.
+Parameters that are always added to the action, without affecting automatic handling. In a declaration, this is the dictionary after the definition:
 
-If it is not necessary to process arguments before they are used as parameter values, simply add the key of the argument to the parameter definition like this:
-
-```go
-actions["takePhoto"] = actionDefinition{
-     parameters: []parameterDefinition{
-		{
-			name:     "showPreview",
-			validType: Bool,
-			key: "WFCameraCaptureShowPreview"
-			defaultValue: actionArgument{
-				valueType: Bool,
-				value:     true,
-			},
-		},
-	},
+```cherri
+action 'output' outputOrClipboard(text output: 'WFOutput') {
+    "WFNoOutputSurfaceBehavior": "Copy to Clipboard"
 }
 ```
+{: .no-preview }
 
-If you do this, the parameter value for that argument will be done for you; just make sure to not add the `make` property and add the `key` property to each of your parameter definitions. This is done to help make defining actions simpler and faster.
+### `appendParamsFunc`
 
-### `addParams`
+This takes a `paramsFunc` like `makeParams`, but only adds to the parameters of the action based on the arguments, without disabling automatic handling. Check the length of `args` before accessing an argument, as it may not have been given.
 
-This is similar to `make`, but instead of determining the parameters output for this action, this only adds to those parameters. This is particularly useful if `make` isn't needed. Still, you need to set hard coded parameters for the action in addition to the automatic parameters set when `make` is not set.
+### `decomp`
+
+Used for decompilation. It receives the action from the Shortcut and returns its arguments.
+
+[Learn more](/compiler/decompilation){: .btn }
 
 ### `outputType`
 
-Sets the output type for this action. This is used to type-check the usage of the output.
+Sets the output type for this action. This is used to type-check the usage of the output. In a declaration, add `: type` after the parameters.
+
+### `defaultAction`
+
+If multiple action definitions use the same identifier, this action is used by default during decompilation if no other actions match better. Set with the `default` keyword.
 
 ### `macOnly`
 
-Sets whether or not this action is a macOS-only action. This is mainly used if `#define mac false` is set, so that we can error out and inform the user they are using a Mac-only action in a non-Mac Shortcut.
+Sets whether or not this action is a macOS-only action. This is mainly used if `#define mac false` is set, so that we can error out and inform the user they are using a Mac-only action in a non-Mac Shortcut. Set with `mac` in a declaration.
 
 ### `nonMacOnly`
 
-Sets whether or not this action is a iOS/iPadOS-only action. This is mainly used if `#define mac true` is set, so that we can error out and inform the user they are using a non-macOS-only action in a non-Mac Shortcut.
+Sets whether or not this action is a iOS/iPadOS-only action. This is mainly used if `#define mac true` is set, so that we can error out and inform the user they are using a non-macOS-only action in a macOS Shortcut. Set with `!mac` in a declaration.
 
 ### `minVersion`
 
-Sets the minimum version this action was added in. This is only relevant if the user sets `#define version 16.2`; for example, if the version set does not exceed our `minVersion`, we will error out and inform the user they are using an action that is not in their target version.
+Sets the minimum version this action was added in. If the version set with `#define version` is lower than `minVersion`, we error out and inform the user they are using an action that is not in their target version.
 
-### `setKey`
+### `maxVersion`
 
-Set key is used for toggle-set actions, actions whose only function is to toggle or set something in the same format, but sometimes with a different key, hence this property.
+Sets the version after which this action was removed or significantly modified. If the target version is higher than `maxVersion`, we error out, otherwise the user is warned that the action has been deprecated.
+
+### `parsed` and `internal`
+
+These are set by the compiler. `parsed` is false for an action defined only in Go, and is how a second Cherri definition of the same name is detected as a duplicate. `internal` marks a declaration that attaches to the logic of a compiler-defined action.
 
 ---
 
