@@ -252,7 +252,7 @@ if @price * @quantity > 50 {
 New in Cherri 3
 {: .label .label-cherri-3 }
 
-`else if` compiles to the Shortcuts Otherwise If action instead of nested ifs. Requires iOS 27 or later.
+`else if` compiles to the Shortcuts Otherwise If action. You can chain as many `else if` branches as you need. Requires iOS 27 or later.
 
 ```cherri
 @intVar = 5
@@ -261,8 +261,10 @@ if @intVar > 6 {
     alert("Greater than 6")
 } else if @intVar > 3 {
     alert("Greater than 3")
+} else if @intVar > 1 {
+    alert("Greater than 1")
 } else {
-    alert("3 or less")
+    alert("1 or less")
 }
 ```
 
