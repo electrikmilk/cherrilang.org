@@ -102,7 +102,7 @@ rawAction("is.workflow.actions.notification", {
 
 ## Native else if
 
-`else if` now compiles to the Shortcuts Otherwise If action instead of nested ifs.
+`else if` now compiles to the Shortcuts Otherwise If action. You can chain as many `else if` branches as you need.
 
 Requires iOS 27 or later.
 {: .text-grey-dk-000 .fs-3 }
@@ -114,6 +114,8 @@ if roll == 6 {
     alert("You rolled a 6!", "Jackpot")
 } else if roll >= 4 {
     show("Nice roll: {roll}")
+} else if roll >= 2 {
+    show("Not bad: {roll}")
 } else {
     show("Better luck next time: {roll}")
 }
