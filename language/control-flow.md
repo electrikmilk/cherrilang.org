@@ -37,7 +37,8 @@ The first operand of the if statement must be a variable. The second can optiona
 New in Cherri 3
 {: .label .label-cherri-3 }
 
-Chain conditions with `else if`, which compiles to the Otherwise If conditional in Shortcuts.
+Chain conditions with `else if`, which compiles to the Otherwise If conditional in Shortcuts. You can chain as many
+`else if` branches as you need.
 
 ```cherri
 @intVar = 5
@@ -45,8 +46,10 @@ if @intVar > 6 {
     alert("Greater than 6")
 } else if @intVar > 3 {
     alert("Greater than 3")
+} else if @intVar > 1 {
+    alert("Greater than 1")
 } else {
-    alert("3 or less")
+    alert("1 or less")
 }
 ```
 
