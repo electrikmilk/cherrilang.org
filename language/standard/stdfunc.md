@@ -39,7 +39,7 @@ repeat i for 3 {
   @items += makeVCard("Title", "Subtitle")
 }
 
-chooseFromVCard(items, "Choose From Items")
+chooseFromVCard(@items, "Choose From Items")
 ```
 
 ---
@@ -57,7 +57,6 @@ runJS(text script)
 ```ruby
 #include 'stdfunc'
 
-#include 'actions/scripting'
 #include 'actions/text'
 #include 'actions/web'
 
@@ -73,7 +72,9 @@ const jsResult = runJS(code)
 show(jsResult)
 ```
 
-You can also use [`base64File()`](/language/standard/builtin#base64-encode-file) to encode a large JS file into your Shortcut without needing to paste it.
+**Embedded JS File**
+
+You can also use [`embedFile()`](/language/standard/builtin#base64-encode-file) to encode a large JS file into your Shortcut without needing to paste it.
 
 `index.js`
 ```
@@ -90,7 +91,11 @@ output('Hello, World!');
 ```
 #include 'stdfunc'
 
-const jsFile = base64File("path/to/index.js")
+#include 'actions/crypto'
+#include 'actions/text'
+#include 'actions/web'
+
+const jsFile = embedFile("path/to/index.js")
 const jsCode = base64Decode(jsFile)
 
 @result = runJS(jsCode)
