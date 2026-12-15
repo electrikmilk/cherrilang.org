@@ -120,7 +120,7 @@ if @textVar == "test" || @intVar == 1 {
 
 ## Loops
 
-The index of `repeat` and the item of `for` are constants, so reference them without `@`.
+The index of `repeat` and the item and index of `for` are constants, so reference them without `@`. They can only be used inside their loop.
 
 ### Repeat
 
@@ -169,11 +169,36 @@ for item in @items {
 
 `list` must be an iterable variable.
 
+To also get the position of the item, name an index after the item, separated with a comma. The index starts at 1.
+
+```cherri
+@items = list("item 1","item 2","item 3")
+for item, position in @items {
+    alert("{position}: {item}")
+}
+```
+
+{: .important }
+The item and the index need different names.
+
+### Nested loops
+
+Shortcuts numbers the index and item of a loop after how deeply the loop is nested in other loops, whether they are `repeat` or `for` loops. The index of a `repeat` inside of a `for` is the second index, not the index of the `for`. Cherri does this for you, so each name refers to the loop it was declared in.
+
+```cherri
+@letters = list("a", "b", "c")
+for letter, position in @letters {
+    repeat count for 2 {
+        alert("{letter} {position} {count}")
+    }
+}
+```
+
+A name can be used again by another loop, as it is only known inside its own loop.
+
 ### Repeat Globals
 
-The `repeat` and `for` statements create variables as the `RepeatIndex` and `RepeatItem` globals need to be numbered after more than one nested repeat.
-
-The globals `RepeatIndex` and `RepeatItem` are still available, but it is recommended to use the variables these statements create.
+The globals `RepeatIndex` and `RepeatItem` are still available, but it is recommended to use the variables that `repeat` and `for` create, as the globals always refer to the outermost loop.
 
 ## Nesting
 
