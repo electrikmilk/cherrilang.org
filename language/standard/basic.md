@@ -351,10 +351,10 @@ setName(variable item, text name, bool ?includeFileExtension = false)
 New in Cherri 3
 {: .label .label-cherri-3 }
 
-Add `item` to the end of `list`.
+Returns a new list with `item` added to the end of `list`. The original `list` does not change.
 
 ```cherri
-addListItem(variable list, text item)
+addListItem(variable list, text item): array
 ```
 {: .no-preview }
 
@@ -433,10 +433,13 @@ getRandomItem(variable list): variable
 New in Cherri 3
 {: .label .label-cherri-3 }
 
-Add `item` to `list` at `index`. Keep in mind Shortcuts starts counting indexes at 1.
+{: .warning }
+Keep in mind Shortcuts starts counting indexes at 1.
+
+Returns a new list with `item` added to `list` at `index`. The original `list` does not change.
 
 ```cherri
-insertListItem(variable list, text item, number index)
+insertListItem(variable list, text item, number index): array
 ```
 {: .no-preview }
 
@@ -460,10 +463,10 @@ list(text ...listItem): array
 New in Cherri 3
 {: .label .label-cherri-3 }
 
-Add `item` to the beginning of `list`.
+Returns a new list with `item` added to the beginning of `list`. The original `list` does not change.
 
 ```cherri
-prependListItem(variable list, text item)
+prependListItem(variable list, text item): array
 ```
 {: .no-preview }
 
