@@ -136,7 +136,7 @@ New actions for Clock, Photos, Reminders, Notes and more, plus new automation tr
 
 ## Faster compiles
 
-Cherri 3 compiles the same code faster than Cherri 2.4, from a small shortcut to one with thousands of actions.
+Cherri 3 compiles the same code 2x faster on average than Cherri v2.4, from a small shortcut to one with thousands of actions.
 
 {% assign comparison = site.data.benchmarks_comparison %}
 {% assign baseline_times_ms = comparison.workloads | map: "baseline_min_ms" %}
