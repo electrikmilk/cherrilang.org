@@ -49,7 +49,7 @@ cherri --derive-uuids main.cherri
 
 Of course, you can still build and run the compiler on any platform that the Go programming language will compile on. Cherri will skip signing the compiled Shortcut, but it will still compile. I don't build for those platforms, so no one gets confused and thinks Shortcuts compiled with Cherri on other platforms can be imported and run on any Apple device.
 
-Also, the compiler is developed on macOS and tested on macOS, Linux, and Windows.
+Also, the compiler is mainly developed and tested on macOS, so no big guarantees can be made for other platforms.
 
 ## Why No Mobile App?
 
