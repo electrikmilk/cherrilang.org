@@ -29,13 +29,11 @@ This makes the project relatively independent of Apple platforms, as while it st
 
 Apple required signing in 2015; Shortcuts compiled since have required a macOS-specific binary that uses a proprietary archive format in order to run. Cherri is macOS-based, so as long as you are signed into iCloud, the `shortcuts` binary is currently bundled with macOS. Jellycuts, our playground site, and Linux binaries bypass this only through the HubSign signing service.
 
-You can use the optional `--hubsign` argument on Unix-like systems to specify to use the remote service HubSign provided by [RoutineHub](https://routinehub.co) to sign the compiled Shortcut so you can then move it onto an Apple device through the iCloud web app or a file server. By default, on non-macOS platforms, this service is used.
+You can use the optional `--hubsign` argument on Windows and Unix-like systems to specify to use the remote service HubSign provided by [RoutineHub](https://routinehub.co) to sign the compiled Shortcut so you can then move it onto an Apple device through the iCloud web app or a file server. By default, on non-macOS platforms, this service is used.
 
 HubSign requires a RoutineHub API key, which you provide using the `--routinehub-api-key=` argument. Without one, the compiler exits with an error instead of signing.
 
 You can use an alternative or local server running [shortcut-signing-server](https://github.com/scaxyz/shortcut-signing-server) using the `--signing-server=` argument.
-
-This may not work on Windows; you may experience issues.
 
 ## How Do I Get Reproducible Compiled Output?
 
@@ -51,7 +49,7 @@ cherri --derive-uuids main.cherri
 
 Of course, you can still build and run the compiler on any platform that the Go programming language will compile on. Cherri will skip signing the compiled Shortcut, but it will still compile. I don't build for those platforms, so no one gets confused and thinks Shortcuts compiled with Cherri on other platforms can be imported and run on any Apple device.
 
-Also, the compiler is currently developed and tested on macOS only, so it will otherwise work best on a Unix-like system that can compile Go code, like Linux or BSD.
+Also, the compiler is developed on macOS and tested on macOS, Linux, and Windows.
 
 ## Why No Mobile App?
 
