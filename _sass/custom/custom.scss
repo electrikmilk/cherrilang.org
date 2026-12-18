@@ -119,6 +119,8 @@ thead th {
         border: 1px solid $border-color;
         border-top: 0;
         border-radius: 0 0 $border-radius $border-radius;
+        // Previews follow the system setting instead of inheriting the site's dark scheme
+        color-scheme: light dark;
     }
 }
 
