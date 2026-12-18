@@ -177,6 +177,31 @@ repeat i for @count > 1 ? 3 : 1 {
 A conditional value has to be written on one line. It cannot be used inside the `{}` of a string, in parentheses within
 an expression, or as a menu item title. Assign it to a constant first.
 
+## Avoid duplicated actions
+
+Writing an expression, ternary or `??` inline saves lines of code, but writing the same one twice adds more actions to the
+Shortcut that do the same thing, so the same expression or check runs twice. Assign it to a constant or variable and use
+that instead.
+
+```cherri
+@score = 80
+@name = ""
+
+/* The Shortcut gets two copies of this ternary's actions */
+alert(@score >= 60 ? "Pass" : "Fail")
+show(@score >= 60 ? "Pass" : "Fail")
+
+/* The Shortcut gets one copy, and both actions use its result */
+const grade = @score >= 60 ? "Pass" : "Fail"
+alert(grade)
+show(grade)
+
+/* The same applies to nil coalescing */
+const displayName = @name ?? "Guest"
+alert(displayName)
+show(displayName)
+```
+
 ## Variables in arrays and dictionaries
 
 Use variables and constants as items in arrays and as values in dictionaries.
