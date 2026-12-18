@@ -251,6 +251,20 @@ const version = 3
 @items = [@name, version, greet(@name), uppercase(@name)]
 ```
 
+#### Multiple lines
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Arrays can span multiple lines, and the last item can be followed by a comma.
+
+```cherri
+@items = [
+    "Item 1",
+    "Item 2",
+]
+```
+
 #### Insert at an index
 
 New in Cherri 3
