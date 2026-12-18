@@ -70,8 +70,20 @@ if @intVar > 6 {
 {: .important }
 `else if` requires version 27 or later. Using it with a lower minimum version is an error.
 
-An `else if` condition cannot use a value that needs its own action, like an action call or an expression. Assign it to a
-constant before the `if` statement.
+An `else if` condition can use values that need their own action, like action calls and expressions.
+
+```cherri
+@items = list("a", "b", "c")
+if count(@items) == 1 {
+    alert("One item")
+} else if count(@items) + 1 > 3 {
+    alert("More than 2 items")
+}
+```
+
+{: .warning }
+These actions run before the `if` statement, so they run even when an earlier branch is taken. To run one only when the
+earlier conditions are false, nest an `if` statement inside `else`.
 
 ### Conditional Operators
 

@@ -174,8 +174,8 @@ repeat i for @count > 1 ? 3 : 1 {
 }
 ```
 
-A conditional value has to be written on one line. It cannot be used inside the `{}` of a string, in parentheses within an
-expression, or in an `else if` condition. Assign it to a constant first.
+A conditional value has to be written on one line. It cannot be used inside the `{}` of a string or in parentheses within
+an expression. Assign it to a constant first.
 
 ## Variables in arrays and dictionaries
 
