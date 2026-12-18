@@ -68,6 +68,20 @@ Fires when the battery reaches a given percentage. `value` is a whole number.
 alert("Battery is at 30%")
 ```
 
+#### Above or below a level
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Start `value` with `>` to fire when the battery rises above the level, or `<` when it falls below it.
+
+```cherri
+#trigger battery >80
+#trigger battery <20
+
+alert("Check your battery")
+```
+
 ### Stage manager
 
 Fires when Stage Manager is toggled. `value` is one of:
@@ -124,19 +138,22 @@ Fires when an external display connects or disconnects. `value` is one of:
 alert("External display connected")
 ```
 
-### Charging
+### Charger
 
-Fires when the device starts or stops charging. `value` is one of:
+Fires when the device is connected to or disconnected from a charger. `value` is one of:
 
 - `connect`
 - `disconnect`
 - `both`
 
 ```cherri
-#trigger charging connect
+#trigger charger connect
 
-alert("Started charging")
+alert("Charger connected")
 ```
+
+{: .note }
+Cherri 2.4 named this trigger `charging`.
 
 ### Keyboard
 
@@ -204,4 +221,21 @@ Fires when Low Power Mode is turned on or off. `value` is one of:
 #trigger lowPowerMode on
 
 alert("Low Power Mode turned on")
+```
+
+### iPhone Duo
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Fires when iPhone Duo is opened or closed. `value` is one of:
+
+- `open`
+- `closed`
+- `either`
+
+```cherri
+#trigger duo open
+
+alert("iPhone Duo opened")
 ```
