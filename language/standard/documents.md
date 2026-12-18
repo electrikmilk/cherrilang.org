@@ -254,6 +254,7 @@ Label a file.
 
 ```cherri
 enum fileLabel {
+    'none',
     'red',
     'orange',
     'yellow',
@@ -471,21 +472,5 @@ Print input to a printer.
 
 ```cherri
 print(variable input)
-```
-{: .no-preview }
-
-## QR Codes
-
-### Make QR Code
-
-```cherri
-enum QRCodeErrorCorrection {
-    'Low',
-    'Medium',
-    'Quartile',
-    'High',
-}
-
-makeQRCode(text input, QRCodeErrorCorrection ?errorCorrection = "Medium", color ?foregroundColor = color(0.0, 0.0, 0.0, 1.0), color ?backgroundColor = color(2.0, 2.0, 2.0, 1.0))
 ```
 {: .no-preview }
