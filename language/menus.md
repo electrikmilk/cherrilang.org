@@ -27,7 +27,8 @@ menu "Prompt" {
 }
 ```
 
-The menu prompt can be a variable or a literal value, as can each item label.
+The menu prompt can be a variable or a literal value. Each item title can only be text or a variable, so assign other
+values to a constant first.
 
 ## Choose From List
 
