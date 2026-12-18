@@ -104,6 +104,20 @@ stop()
 
 ## Control Flow
 
+### Get Variable
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Output the value of `variable`. Only intended as the output of a control flow branch, like the decompiled output of a ternary; elsewhere, reference the variable directly.
+
+```cherri
+getVariable(variable variable): variable
+```
+{: .no-preview }
+
+---
+
 ### Wait
 
 Wait a specified number of seconds.
