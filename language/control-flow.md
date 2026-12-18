@@ -30,7 +30,21 @@ if @intVar > 6 {
 If statements are not required to contain the else statement, but do require the ending curly brace, as in other
 languages.
 
-The first operand of the if statement must be a variable. The second can optionally be a variable.
+The first operand of a condition cannot be a literal value. The second can optionally be a variable.
+
+### Action calls in conditions
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Either operand of a condition can be an action call. The action runs before the `if` statement.
+
+```cherri
+@items = list("a", "b", "c")
+if count(@items) > 2 {
+    alert("More than 2 items")
+}
+```
 
 ### Else if
 
@@ -55,6 +69,9 @@ if @intVar > 6 {
 
 {: .important }
 `else if` requires version 27 or later. Using it with a lower minimum version is an error.
+
+An `else if` condition cannot use a value that needs its own action, like an action call or an expression. Assign it to a
+constant before the `if` statement.
 
 ### Conditional Operators
 
