@@ -36,7 +36,7 @@ In this example, we use an LLM action (any LLM action will work) to prompt the L
 ```cherri
 #include 'actions/intelligence'
 
-askCloudLLM("You are a helpful assistant.", true)
+askModel("You are a helpful assistant.", true)
 ```
 
 
@@ -47,8 +47,8 @@ Chain multiple LLMs together to do multiple steps of private inference.
 ```cherri
 #include 'actions/intelligence'
 
-const clipboardSummary = askCloudLLM("Summarize the following text: {Clipboard}")
-const topic = askCloudLLM("Return the topic described in the text: {clipboardSummary}")
+const clipboardSummary = askModel("Summarize the following text: {Clipboard}")
+const topic = askModel("Return the topic described in the text: {clipboardSummary}")
 ```
 
 ## Image Playground
