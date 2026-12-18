@@ -18,7 +18,7 @@ nav_order: 4
 
 ### Text
 
-```ruby
+```cherri
 @variable = "text"
 @text = "text {@variable} \n"
 ```
@@ -34,13 +34,13 @@ Text literals support the interpolation of variables and escape characters.
 
 For example:
 
-```ruby
+```cherri
 @multi = "multi\nline\ntext"
 ```
 
 Multiline text is also supported, however:
 
-```ruby
+```cherri
 @multi = "multi
 line
 text"
@@ -48,23 +48,21 @@ text"
 
 ### Raw Text
 
-```ruby
+```cherri
 @raw = 'i\'m text'
 ```
 
-Raw text cancels out interpolation, except for escaped single quotes. As a result, they compile much faster than standard text literals.
-
-One caveat to raw text is that it is not allowed in Dictionaries or Arrays. This is because a dictionary or array must be a valid JSON object.
+Raw text cancels out interpolation, except for escaped single quotes. As a result, they compile faster than standard text literals when the text would otherwise contain variable references.
 
 ### Number
 
-```ruby
+```cherri
 @number = 42
 ```
 
 ### Float
 
-```ruby
+```cherri
 @float = 0.5
 ```
 
@@ -78,7 +76,7 @@ Expressions are numeric values or variable references that are separated by any 
 - `/` Divide
 - `%` Modulus
 
-```ruby
+```cherri
 @expression = 54 + (6 * 7)
 @number = 42
 @number = 54 * @number + (6 * 7)
@@ -87,29 +85,29 @@ Expressions are numeric values or variable references that are separated by any 
 
 Only two operands will compile to a **Math** action:
 
-```ruby
+```cherri
 @expression = 54 + 6
 ```
 
 #### Action calls
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-cherri-3 }
 
-In a future release, expressions can contain action calls. See [Operators](/language/operators#action-calls) for expressions used inside other statements.
+Expressions can contain action calls. See [Operators](/language/operators#action-calls) for expressions used inside other statements.
 
 ### Boolean
 
 Booleans translate to a number value of `1` for `true` and `0` for `false`.
 
-```ruby
+```cherri
 @boolVarTrue = true
 @boolVarFalse = false
 ```
 
 Booleans can be used in conditionals.
 
-```ruby
+```cherri
 @boolVarTrue = true
 if @boolVarTrue == true {
     /* ... */
@@ -118,9 +116,9 @@ if @boolVarTrue == true {
 
 ### Dictionary
 
-You can declare a dictionary using valid JSON syntax.
+You can declare a dictionary using JSON-like syntax.
 
-```ruby
+```cherri
 /* Empty dictionaries */
 @x: dictionary
 @y = {}
@@ -130,17 +128,18 @@ You can declare a dictionary using valid JSON syntax.
     "key1": "value {@text}",
     "key2": 5,
     "key3": true,
+    "key5": @text,
     "key4": [
         "item1",
         "item 2",
-        "item3"
+        "item3",
     ]
 }
 ```
 
 You can access a dictionary value by key:
 
-```ruby
+```cherri
 @dictionary = {}
 
 // allows for variable references
@@ -150,13 +149,45 @@ getValue(@dictionary, "key")
 @value = @dictionary['key']
 ```
 
+You can also get all of the keys or values in a dictionary using the `getKeys()` and `getValues()` [dictionary actions](/language/standard/basic#dictionaries).
+
+```cherri
+@dictionary = {"key1": "value1", "key2": "value2"}
+
+@keys = getKeys(@dictionary)
+@values = getValues(@dictionary)
+```
+
+#### Inline values
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Dictionary values can be inline action and function calls, and variable and constant references.
+
+```cherri
+#include 'actions/text'
+
+function greet(text name): text {
+    output("Hello, {@name}!")
+}
+
+@name = "Cherri"
+const version = 3
+
+@info = {
+    "name": @name,
+    "version": version,
+    "greeting": greet(@name),
+    "uppercase": uppercase(@name)
+}
+```
+
 ### Array
 
 An array is a variable that has been or will be populated with multiple iterable values.
 
-The contents of an array value must be valid JSON syntax.
-
-```ruby
+```cherri
 /* Empty arrays */
 @x: array
 @y = []
@@ -170,7 +201,7 @@ The contents of an array value must be valid JSON syntax.
 
 You can use the [`for`](control-flow#repeat-with-each) statement to iterate over the values contained in the array variable.
 
-```ruby
+```cherri
 @items = ["Item 1", "Item 2"]
 for item in @items {
     /* ... */
@@ -178,22 +209,76 @@ for item in @items {
 ```
 
 {: .note }
-It is recommended to use a list() action instead of an array if you do not need to modify the list or include types other than strings.
+A [`list()`](/language/standard/scripting#list) action result outputs an array, but only text values can be used.
 
 You can easily append to an array using the `+=` syntax.
 
-```ruby
+```cherri
 @x: array
 @x += 5
 ```
 
-This adds the output of the **Number** action with a value of 5 to the array variable `x`.
+So `@x` now contains a new item with a number value of `5`.
 
-So `x` now contains 1 item with a number value of `5`.
+You can get items from an array using the [list actions](/language/standard/basic#lists), such as `getFirstItem()`, `getLastItem()`, or to get a specific item `getListItem()`.
+
+```cherri
+@array = ["Item 1", "Item 2", "Item 3"]
+
+@first = getFirstItem(@array)
+@second = getListItem(@array, 2)
+```
 
 Items in an array or added to an array cannot be removed. If you need a new array of items, iterate the array using `for`  and add only specific items using a conditional to a new array.
 
-Note that a [`list()`](/language/standard/scripting#list) action result is not an array — it is immutable and does not support `+=`. Use an `array` variable when you need to build a collection dynamically.
+#### Inline values
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Array items can be inline action and function calls, and variable and constant references.
+
+```cherri
+#include 'actions/text'
+
+function greet(text name): text {
+    output("Hello, {@name}!")
+}
+
+@name = "Cherri"
+const version = 3
+
+@items = [@name, version, greet(@name), uppercase(@name)]
+```
+
+#### Multiple lines
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Arrays can span multiple lines, and the last item can be followed by a comma.
+
+```cherri
+@items = [
+    "Item 1",
+    "Item 2",
+]
+```
+
+#### Insert at an index
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+iOS 27 added new list actions, so you can now insert an item into an array at a specific index using `insertListItem()`.
+
+```cherri
+@array = ["Item 1", "Item 3"]
+insertListItem(@array, "Item 2", 2)
+```
+
+{: .important }
+Shortcuts starts counting indexes at 1.
 
 ### Variable
 
@@ -203,9 +288,11 @@ A variable is a type of value that can be accepted for a custom action or define
 
 Actions have output types. View the [actions](/language/actions) documentation to check the output type of an action, or use the `--action=` argument in the CLI.
 
-```ruby
+```cherri
 #include 'actions/calendar'
+#include 'actions/contacts'
 #include 'actions/location'
+#include 'actions/web'
 
 @urls = url("https://apple.com","https://google.com")
 @list = list("Item 1","Item 2","Item 3")
@@ -219,11 +306,12 @@ Actions have output types. View the [actions](/language/actions) documentation t
 
 A quantity pairs a numeric value with a unit string. Actions that take duration, size, or similar measured arguments use this type.
 
-```
+```cherri
 qty(number value, text unit)
 ```
+{: .no-preview }
 
-```ruby
+```cherri
 #include 'actions/calendar'
 
 adjustDate("October 5, 2022", "Add", qty(3, "hr"))
@@ -233,7 +321,7 @@ The unit string must match what the action expects. See each action's parameter 
 
 Quantity values support comparison operators in conditionals:
 
-```ruby
+```cherri
 #include 'actions/calendar'
 
 @elapsed = currentDate()
@@ -252,27 +340,29 @@ Prefix an enum type with `#` in an action definition parameter to make it a quan
 
 Some actions use a color type for a value. 
 
-```
+```cherri
 color foreground = color(1.0, 0.0, 0.0, 1.0)
 ```
+{: .no-preview }
 
 Arguments defined as:
 
-```
+```cherri
 color(float red = 0.0, float green 0.0, float blue = 0.0, float alpha = 1.0)
 ```
+{: .no-preview }
 
 ### Empty
 
 You can declare a variable with no value
 
-```ruby
+```cherri
 @empty
 ```
 
 Or more explicitly, set the value as `nil`
 
-```ruby
+```cherri
 @empty = nil
 ```
 
@@ -282,10 +372,11 @@ However, if, due to the value being optional, it has a default, it will be set t
 
 `nil` can skip an argument that is optional to set an argument after it.
 
-```
+```cherri
 @media = nil
 setMetadata(media, nil, "Title")
 ```
+{: .no-preview }
 
 `nil` is also faster to compile than empty text `""`, array, etc.
 
@@ -297,7 +388,7 @@ This is particularly useful for creating a variable and then appending to it, th
 
 Setting a variable's value type explicitly also compiles faster than having to infer the types from empty values like `""`, `[]`, or `{}`.
 
-```ruby
+```cherri
 @t: text
 @num: number
 @list: array
@@ -308,7 +399,7 @@ Setting a variable's value type explicitly also compiles faster than having to i
 
 @builder: text
 for item in @list {
-    @builder += "{@item}"
+    @builder += "{item}"
 }
 
 /* This would have thrown an error if `@builder` was not of type text. */
@@ -331,21 +422,21 @@ You can do the following type coercions. See [value types](#value-types) and [co
 
 ### Text
 
-```ruby
+```cherri
 @var = 5
 @textVar = @var.text
 ```
 
 To coerce another value to text, simply reference it as an inline variable just as you would in Shortcuts.
 
-```ruby
+```cherri
 @var = 5
 @textVar = "{@var}"
 ```
 
 Or you can use...
 
-```ruby
+```cherri
 #include 'actions/text'
 
 @var = 5
@@ -354,7 +445,7 @@ Or you can use...
 
 Or if you need to set the text value explicitly to a variable:
 
-```ruby
+```cherri
 @n = 5
 const var = number(@n)
 @textVar = text("{var}")
@@ -362,27 +453,27 @@ const var = number(@n)
 
 ### Number
 
-```ruby
+```cherri
 @var = "5"
 @textVar = @var.number
 @inlineVar = "{@var.number}"
 ```
 
-```ruby
+```cherri
 @textVar = "5"
 @numVar = getNumbers(@textVar)
 ```
 
 The `number()` action should only coerce another value to a number, as an integer produces the same output.
 
-```ruby
+```cherri
 @textVar = "5"
 @numVar = number(@textVar)
 ```
 
 ### Dictionary
 
-```ruby
+```cherri
 @var
 @textVar = getDictionary(@var)
 ```
@@ -391,7 +482,7 @@ The `number()` action should only coerce another value to a number, as an intege
 
 Any type from the [Content Item Types](#content-item-types) table can be used as a coercion suffix, not just `text` and `number`.
 
-```ruby
+```cherri
 @var
 @contact = @var.contact
 @dated = @var.date
@@ -402,7 +493,7 @@ Any type from the [Content Item Types](#content-item-types) table can be used as
 
 This also composes with dictionary key access:
 
-```ruby
+```cherri
 @dictionary = {"Count": "5"}
 @getAs = @dictionary['Count'].number
 ```

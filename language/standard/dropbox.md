@@ -26,40 +26,43 @@ nav_order: 8
 
 ### Append to Dropbox File
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-cherri-3 }
 
 Append text to a Dropbox text file at `filePath`. Requires user to setup Dropbox account in Shortcuts app.
 
-```
+```cherri
 appendDropboxFile(text filePath, text input, bool ?onNewLine = false)
 ```
+{: .no-preview }
 
 ---
 
 ### Get Dropbox File
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-cherri-3 }
 
 Get the file at `path` in Dropbox. Requires user to setup Dropbox account in Shortcuts app.
 
-```
+```cherri
 getDropboxFile(text path, bool ?errorIfNotFound = true)
 ```
+{: .no-preview }
 
 ---
 
 ### Prepend to Dropbox File
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-cherri-3 }
 
 Prepend text to a Dropbox text file at `filePath`. Requires user to setup Dropbox account in Shortcuts app.
 
-```
+```cherri
 prependDropboxFile(text filePath, text input, bool ?onNewLine = false)
 ```
+{: .no-preview }
 
 ---
 
@@ -67,9 +70,10 @@ prependDropboxFile(text filePath, text input, bool ?onNewLine = false)
 
 Save a file to Dropbox. Requires user to setup Dropbox account in Shortcuts app.
 
-```
+```cherri
 saveToDropbox(variable file, text path, bool ?overwrite = false)
 ```
+{: .no-preview }
 
 ---
 
@@ -77,19 +81,21 @@ saveToDropbox(variable file, text path, bool ?overwrite = false)
 
 Prompt to save a file to Dropbox. Requires user to setup Dropbox account in Shortcuts app.
 
-```
+```cherri
 saveToDropboxPrompt(variable file, bool ?overwrite = false)
 ```
+{: .no-preview }
 
 ---
 
 ### Select Dropbox File
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-cherri-3 }
 
 Prompt the user to select one or optionally multiple files from Dropbox, starting at `initialPath`. Requires user to setup Dropbox account in Shortcuts app.
 
-```
+```cherri
 selectDropboxFile(text ?initialPath, bool ?selectMultiple = false)
 ```
+{: .no-preview }

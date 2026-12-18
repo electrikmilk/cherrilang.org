@@ -37,11 +37,7 @@ if tokenAhead(Var) {
 }
 ```
 
-If the token `Var` is in the upcoming characters, this function will return true and advance past those characters plus
-one to account for spaces so that this function can be chained.
-
-A helpful alias for this function is `tokensAhead(v ...tokenType) bool`. This allows for checking if one of the tokens
-given is ahead instead of doing `tokenAhead(...) || tokenAhead(...) || ...`, etc.
+If the token `Var` is in the upcoming characters, this function will return true and advance past those characters.
 
 ### `isChar(tokenChar rune)`
 

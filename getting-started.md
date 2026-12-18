@@ -4,7 +4,7 @@ layout: default
 nav_order: 2
 ---
 
-# Getting Started with Cherri
+# Getting started with Cherri
 {: .no_toc }
 
 This guide will walk you through installing Cherri, writing your first Shortcut, and running it on your Apple device.
@@ -32,35 +32,35 @@ While you can compile Shortcuts on any platform, **macOS is recommended** for th
 
 ## Installation
 
-### Install on your machine (Recommended)
+### Install on your machine (recommended)
 
 Install the [Cherri](https://cherrilang.org/install) binary on your machine to run from a Terminal or IDE.
 
-### Alternative: Try the Web Playground
+### Alternative: try the web playground
 
 If you want to try Cherri without installing anything, visit [playground.cherrilang.org](https://playground.cherrilang.org) to write, compile, and export Shortcuts directly from your browser!
 
 ---
 
-## Editor Setup
+## Editor setup
 
 ### VS Code
 
 Install the [Cherri VSCode Extension](https://marketplace.visualstudio.com/items?itemName=electrikmilk.cherri-vscode-extension) for syntax highlighting and file icons. Search "Cherri" in the Extensions panel (Cmd+Shift+X / Ctrl+Shift+X).
 
-### macOS App
+### macOS app
 
 Download the [Cherri macOS app](https://github.com/electrikmilk/cherri-macos-app) for a native GUI with a built-in editor, one-click compilation & export, syntax highlighting, preview, autocomplete and action search.
 
 ---
 
-## Your First Shortcut
+## Your first Shortcut
 
-### Step 1: Create a Cherri File
+### Step 1: Create a Cherri file
 
 Create a new file called `hello.cherri`:
 
-```ruby
+```cherri
 /* Hello, World! Shortcut */
 
 #define glyph smileyFace
@@ -81,16 +81,18 @@ Mutable variables use `@variable` syntax, which creates a Set Variable action in
 
 ### Step 2: Compile
 
-```console
+```bash
 cherri hello.cherri
 ```
 
 No output means success (Unix convention). The compiled `hello.shortcut` file is ready to transfer.
 
 {: .note }
-On macOS, Shortcuts are signed automatically. On Linux or Windows, add `--hubsign` to sign via RoutineHub's service, or `--signing-server=URL` for a custom server.
+On macOS, Shortcuts are signed automatically. On Linux or Windows, Shortcuts are signed with RoutineHub's
+[HubSign](https://routinehub.co/membership) service, which requires a RoutineHub API key: add
+`--routinehub-api-key=KEY`. To use a custom server instead, add `--signing-server=URL`.
 
-### Step 3: Transfer to Your Device
+### Step 3: Transfer to your device
 
 **macOS:** Run with `--open` to import directly into Shortcuts, or double-click `hello.shortcut` in Finder.
 
@@ -98,9 +100,9 @@ On macOS, Shortcuts are signed automatically. On Linux or Windows, add `--hubsig
 
 ---
 
-## Adding Variables and Logic
+## Adding variables and logic
 
-```ruby
+```cherri
 #define glyph personSpeech
 #define color purple
 
@@ -117,13 +119,13 @@ if @name {
 show("{@greeting}")
 ```
 
-Compile and transfer to your device — it will ask for your name and greet you personally.
+Compile and transfer to your device - it will ask for your name and greet you personally.
 
 ---
 
-## Using Standard Actions
+## Using standard actions
 
-```ruby
+```cherri
 #include 'actions/device'
 
 #define glyph phone
@@ -139,9 +141,9 @@ show("Device: {deviceName}\nModel: {model}\nOS: {osVersion}\nBattery: {battery}%
 
 ---
 
-## Working with Functions
+## Working with functions
 
-```ruby
+```cherri
 #define glyph calculator
 #define color green
 
@@ -161,46 +163,47 @@ const product = multiply(4, 7)
 show("5 + 3 = {sum}\n4 × 7 = {product}")
 ```
 
-Functions run in an isolated Shortcut instance via `runSelf()` — see [Isolated Scope](/language/functions#isolated-scope) for what this means for variable access.
+Functions run in an isolated Shortcut instance via `runSelf()` - see [Isolated Scope](/language/functions#isolated-scope) for what this means for variable access.
 
 ---
 
-## Debugging Tips
+## Debugging tips
 
-### Use Debug Mode
+### Use debug mode
 
-```console
+```bash
 cherri hello.cherri --debug
 ```
 
 Prints stack traces, verbose compilation info, and outputs a `.plist` file for inspection.
 
-### Add Show Actions
+### Add show actions
 
-```ruby
+```cherri
 @number = 42
 show("Debug: number = {@number}")
 ```
 
-### Check Variable Types
+### Check variable types
 
-```ruby
+```cherri
 @myVar: text
 @myVar += "test"
 ```
 
-### Use Nothing Actions
+### Use nothing actions
 
 If an action produces output that nothing else consumes, add `nothing()` to prevent Shortcuts from implicitly passing the result forward as input:
 
-```
+```cherri
 someAction()
 nothing()  // discard unused output
 ```
+{: .no-preview }
 
 ---
 
-## Common First-Time Issues
+## Common first-time issues
 
 ### "Command not found: cherri"
 
@@ -208,28 +211,31 @@ The `cherri` binary is not in your PATH. Make sure you've followed the installat
 
 ### "Shortcut won't import on my device"
 
-The Shortcut may not be signed. On non-macOS platforms, add `--hubsign` when compiling.
+The Shortcut may not be signed. On non-macOS platforms, add `--routinehub-api-key=KEY` when compiling to sign with
+HubSign.
 
 ### "Undefined action error"
 
 Add the appropriate `#include` at the top of your file:
 
+```cherri
+#include 'actions/web'  // For web requests
 ```
-#include 'actions/network'  // For web requests
-```
+{: .no-preview }
 
 ### "Type mismatch error"
 
 Declare types explicitly:
 
-```
+```cherri
 @myNumber: number
 @myText: text
 ```
+{: .no-preview }
 
 ---
 
-## Next Steps
+## Next steps
 
 - [Variables, Constants & Globals](/language/variables-constants-globals)
 - [Control Flow](/language/control-flow)
@@ -238,5 +244,5 @@ Declare types explicitly:
 - [Standard Library](/language/standard/stdfunc)
 - [Action Definitions](/language/action-definitions)
 - [Best Practices](/language/best-practices)
-- [Migration Guide](/migration) — convert existing Shortcuts to Cherri
+- [Migration Guide](/migration) - convert existing Shortcuts to Cherri
 - [FAQ](/faq) · [GitHub Issues](https://github.com/electrikmilk/cherri/issues) · [Playground](https://playground.cherrilang.org)

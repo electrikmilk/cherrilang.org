@@ -16,9 +16,10 @@ nav_order: 20
 
 You can easily create a vCard Text action using the built-in action `makeVCard()`.
 
-```
+```cherri
 makeVCard(text title, text subtitle, text ?base64Image)
 ```
+{: .no-preview }
 
 It uses the arguments at compile time using `title` as the name, the `subtitle` as the `ORG`, and `base64Image` as the `PHOTO`.
 
@@ -26,11 +27,11 @@ It uses the arguments at compile time using `title` as the name, the `subtitle` 
 
 The example below uses this built-in action to make a vCard menu.
 
-```ruby
+```cherri
 /* Generate items */
 @items = []
 repeat i for 3 {
-    @items += makeVCard("Title {@i}", "Subtitle {@i}")
+    @items += makeVCard("Title {i}", "Subtitle {i}")
 }
 
 /* Flatten items to text */
@@ -55,7 +56,7 @@ This accepts base64 encoded image data.
 
 To use a local image file, use the output of the built-in [embedFile()](/language/standard/builtin#base64-encode-file) action to encode that file, then use it in a VCard using a variable reference.
 
-```ruby
+```cherri
 #include 'actions/device'
 
 /* (Declared for the demo) */

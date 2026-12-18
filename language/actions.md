@@ -13,8 +13,26 @@ actions to reduce the number of arguments and complexity. Some arguments are opt
 
 Actions can be used just like you would call a function in another language
 
-```ruby
+```cherri
 alert("Hello, Cherri!")
+```
+
+## Inline action and function calls
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+You can use an action or [function](/language/functions) call inline as an argument to an action. The inline call runs first, and its output is used as the argument.
+
+```cherri
+#include 'actions/text'
+
+function greet(text name): text {
+    output("Hello, {@name}!")
+}
+
+alert(uppercase("Hello, Cherri!"))
+alert(greet("Cherri"))
 ```
 
 ## Standard Actions
@@ -27,9 +45,10 @@ Below are categories of standard Shortcut actions currently supported. Keep in m
 
 Each action page shows a call signature like this:
 
-```
+```cherri
 downloadURL(text url, dictionary! ?headers): variable
 ```
+{: .no-preview }
 
 | Part | Meaning |
 |---|---|

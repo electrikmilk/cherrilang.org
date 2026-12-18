@@ -12,4 +12,4 @@ gem "logger"
 
 gem "sass-embedded", "~> 1.77.0"
 
-gem "just-the-docs"
+gem "just-the-docs", "0.12.0"

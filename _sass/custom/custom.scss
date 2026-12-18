@@ -13,6 +13,16 @@ $link-color-on-surface: lighten($link-color, 8%) !default;
 html, body, input, textarea, select, button {
     accent-color: $red-100;
     caret-color: $red-100;
+}
+
+a, .btn {
+    transition-property: color, background-color, box-shadow, text-decoration-color, filter;
+    transition-duration: $transition-duration * 0.5;
+    transition-timing-function: ease;
+}
+
+// outline-color doesn't inherit, so it has to target the focused element itself
+:focus-visible {
     outline-color: $red-100;
 }
 
@@ -40,10 +50,6 @@ h1, h2, h3 {
     margin-bottom: -3.5px;
 }
 
-.code-example {
-    padding-bottom: 0;
-}
-
 // The syntax theme's comment color and $link-color fail contrast on $code-background-color
 .highlight {
     .c, .cm, .cp, .c1, .cs {
@@ -60,13 +66,87 @@ a code, td a, th a {
     color: $link-color-on-surface;
 }
 
-.language-ruby, .language-javascript {
-    overflow: hidden;
+// Side-by-side buttons in text are only separated by a space character
+p > .btn + .btn {
+    @include mq(md) {
+        margin-left: 0.5rem;
+    }
+}
+
+.table-wrapper {
+    border-radius: 0.7rem;
+    border: 0.1rem solid;
+    border-color: $grey-dk-100 $grey-dk-200 $grey-dk-250;
+    box-shadow: none;
+}
+
+table {
+    border-spacing: 0;
+}
+
+th, td {
+    border-left-color: $grey-dk-250;
+    border-bottom-color: $grey-dk-250;
+}
+
+thead th {
+    background: $grey-dk-250;
+    border-left-color: $grey-dk-200;
+    border-bottom-color: $grey-dk-200;
+    font-weight: bold;
+}
+
+// flow-root instead of overflow: hidden so code action tooltips aren't clipped on short blocks
+.language-cherri {
+    display: flow-root;
+
+    &:has(iframe) div.highlight {
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+
+    @media (pointer: coarse) {
+        .code-actions + div.highlight {
+            border-top-left-radius: 0;
+            border-top-right-radius: 0;
+        }
+    }
 
     iframe {
+        display: block;
         height: 300px;
         width: 100%;
-        margin-bottom: -0.5rem;
+        border: 1px solid $border-color;
+        border-top: 0;
+        border-radius: 0 0 $border-radius $border-radius;
+    }
+}
+
+.preview-frame {
+    position: relative;
+}
+
+.preview-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 2rem;
+    height: 2rem;
+    margin: -1rem 0 0 -1rem;
+    color: $body-text-color;
+
+    // Stepping one spoke at a time instead of rotating smoothly matches the iOS activity indicator
+    svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        animation: preview-spin 0.8s steps(8) infinite;
+    }
+}
+
+@keyframes preview-spin {
+    to {
+        transform: rotate(360deg);
     }
 }
 
@@ -77,16 +157,106 @@ a code, td a, th a {
     z-index: 1;
     display: flex;
     gap: 0 0.75rem;
+
+    // Matches the theme's fs-3 utility, which can't be enlarged for touch screens because it uses !important
+    .btn {
+        font-size: $font-size-3;
+
+        @include mq(sm) {
+            font-size: $font-size-4;
+        }
+    }
+
+    .code-copy {
+        display: flex;
+        align-items: center;
+    }
+
+    .copy-icon {
+        width: 1.2em;
+        height: 1.2em;
+        fill: currentColor;
+    }
+
+    // Touch-sized buttons would cover the code, so they get their own row instead
+    @media (pointer: coarse) {
+        position: static;
+        justify-content: flex-end;
+        gap: 0 0.75rem;
+        padding: 0.5rem;
+        border: 1px solid $border-color;
+        border-bottom: 0;
+        border-radius: $border-radius $border-radius 0 0;
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            min-height: 32px;
+            font-size: $font-size-5;
+        }
+    }
 }
 
 // The theme's white text fails contrast on $red-100
 .btn-primary {
     font-weight: bold;
     @include btn-color($black-cherri, $btn-primary-color);
+
+    // Gradients can't be transitioned, so hover keeps the resting gradient and darkens it with a filter
+    &:hover {
+        background-color: darken($btn-primary-color, 2%);
+        background-image: linear-gradient(lighten($btn-primary-color, 5%), darken($btn-primary-color, 2%));
+        filter: brightness(0.92);
+    }
 }
 
-.btn:focus {
+// Replaces every state of the theme's hard-coded rgba(blue, 0.25) focus ring
+.btn:focus, .btn:focus:hover, .btn.selected:focus {
     box-shadow: 0 0 0.5rem $cherri-red;
+}
+
+// The theme scrolls overflowing aux links, which would clip the tooltip
+.aux-nav {
+    overflow: visible;
+}
+
+.aux-nav-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.tooltip-trigger {
+    position: relative;
+}
+
+// A pseudo-element so it survives buttons that replace their own innerHTML, like the copy button
+.tooltip-trigger::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    padding: 0.35rem 0.6rem;
+    // A transparent top border spaces it from the trigger while keeping the gap hoverable, so the
+    // visible border is an inset shadow and the top radii are taller to round the visible corners
+    border-top: 0.4rem solid transparent;
+    border-radius: 0.4rem / 0.8rem 0.8rem 0.4rem 0.4rem;
+    background: $grey-dk-300 padding-box;
+    box-shadow: inset 0 0 0 0.1rem $grey-dk-100;
+    color: $white;
+    font-size: 0.8rem;
+    font-weight: normal;
+    line-height: 1.2;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tooltip-trigger:is(:hover, :focus-visible):not(.tooltip-dismissed)::after {
+    opacity: 1;
+    pointer-events: auto;
 }
 
 .header-button {
@@ -101,7 +271,7 @@ a code, td a, th a {
     margin: -1rem -1rem 2rem -1rem;
     border: 0.1rem solid;
     border-color: $grey-dk-100 $grey-dk-200 $grey-dk-250;
-    animation: aurora 10s ease-in-out infinite;
+    animation: aurora 20s ease-in-out infinite;
 
     @include mq(md) {
         margin-right: 0;
@@ -110,35 +280,309 @@ a code, td a, th a {
     }
 }
 
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-0.75rem) rotate(2deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero, .cherri-3.hero img {
+        animation: none;
+    }
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 1rem;
+    align-items: center;
+    margin: 1rem 0;
+
+    img {
+        grid-row: span 2;
+    }
+
+    h1, p {
+        margin: 0;
+    }
+
+    // A 44px touch target while it's full width on phones
+    .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        grid-column: 1 / -1;
+        margin-top: 1rem;
+    }
+
+    @include mq(md) {
+        grid-template-columns: auto 1fr auto;
+
+        .btn {
+            display: inline-block;
+            min-height: 0;
+            grid-column: 3;
+            grid-row: 1 / span 2;
+            margin-top: 0;
+        }
+    }
+}
+
+// Stacked full-width on phones with a 44px touch target
 .hero-button {
-    display: block;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+
+    & + & {
+        margin-top: 0.5rem;
+    }
 
     @include mq(md) {
         display: inline-block;
+        min-height: 0;
+
+        & + & {
+            margin-top: 0;
+        }
+    }
+}
+
+.btn-icon {
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 0.4em;
+    vertical-align: -0.15em;
+}
+
+// The homepage photo spans the header row and hero, with the sidebar and page below.
+// On phones the open menu sits between the header and the hero, like the theme's.
+.home-page {
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "brand" "header" "side" "hero" "main";
+
+    @include mq(md) {
+        grid-template-columns: $nav-width-md minmax(0, 1fr);
+        grid-template-areas: "brand header" "hero hero" "side main";
+    }
+
+    // Same sidebar width as the theme's; the capital M stops Sass evaluating max() itself
+    @include mq(lg) {
+        grid-template-columns: Max(#{$nav-width}, calc((100% - #{$nav-width + $content-width}) / 2 + #{$nav-width})) minmax(0, 1fr);
+    }
+
+    // Layers top to bottom: header scrim, overall dim, photo. The mask melts it into the page.
+    // The position keeps the splash, right of centre in the photo, in view at every width.
+    // Past 80rem the hero is so wide that the 1.25:1 photo zooms in, so a wider strip of the
+    // same photo takes over, framed like the 80rem view, and sized by height to keep that scale.
+    // Its position puts the splash where the narrow photo has it, until the photo's right edge
+    // reaches the screen's. 250px is the gap from the strip's centre to the splash at that scale.
+    &::before {
+        --hero-photo: url("/assets/home-hero.webp") 65% 37% / cover;
+        content: "";
+        grid-column: 1 / -1;
+        grid-row: brand-start / hero-end;
+        z-index: -1;
+        pointer-events: none;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.4) 4rem, transparent 9rem),
+        linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
+        var(--hero-photo);
+        mask-image: linear-gradient(to bottom, #000 75%, rgba(0, 0, 0, 0.55) 88%, transparent);
+
+        @media (min-width: 80rem) {
+            --hero-photo: url("/assets/home-hero-wide.webp") Max(50% - 250px, 100%) 50% / cover;
+        }
+    }
+
+    > .site-header {
+        grid-area: brand;
+    }
+
+    // As a grid item its theme z-index of 0 would trap the search results under the search overlay,
+    // and stretching it would make the aux nav's 100% height overflow it on phones
+    > .main-header {
+        z-index: 2;
+        display: none;
+        grid-area: header;
+        align-self: start;
+
+        &.nav-open {
+            display: block;
+        }
+
+        // White for contrast against the photo
+        .search-input, .search-input::placeholder, .search-icon, .aux-nav .site-button {
+            color: $white;
+        }
+    }
+
+    > .photo-hero {
+        grid-area: hero;
+    }
+
+    > .side-bar {
+        grid-area: side;
+    }
+
+    // The theme's auto margins would size it to its content instead of the grid column, so long
+    // code lines would widen the page on phones and centre it in the column on desktop
+    > .main {
+        grid-area: main;
+        margin: 0;
+    }
+
+    @include mq(md) {
+        > .site-header {
+            justify-self: end;
+        }
+
+        > .main-header {
+            display: flex;
+            width: 100%;
+            max-width: $content-width;
+        }
+
+        // The theme fixes the sidebar to the top of the viewport, so below the hero it sticks once scrolled to instead
+        // The grid column sets its width, as the theme's percentage width would resolve against the column
+        > .side-bar {
+            position: sticky;
+            top: 0;
+            align-self: start;
+            width: auto;
+            height: 100vh;
+        }
+    }
+}
+
+// The theme fixes the page while searching, which would pull it out of the grid
+.search-active .home-page > .main {
+    position: relative;
+}
+
+// Liquid glass from Framework7's iOS theme, as used in the playground. The dark glass is used
+// in both site themes because the hero photo is always dark.
+$glass-bg-color: rgba(50, 50, 50, 0.5);
+$glass-shadow: inset -2px -2px 0.5px -2.5px rgba(255, 255, 255, 0.4),
+    inset 3px 3px 0.5px -3.5px rgba(255, 255, 255, 0.4),
+    inset 2px 2px 0.5px -2px #262626,
+    inset -2px -2px 0.5px -2px #262626,
+    inset 0 0 5px 1px #141414,
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    inset 0 0 10px 0 rgba(255, 255, 255, 0.075),
+    inset 0 0 24px 0 rgba(255, 255, 255, 0.05),
+    0 0 25px 0 rgba(0, 0, 0, 0.15);
+// Framework7's light FAB glass, which keeps the fill opaque so the label stays readable
+$glass-shadow-tinted: inset -3px -3px 0 -3.5px #fff,
+    inset 3px 3px 0 -3.5px #fff,
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.5),
+    inset 3px 3px 10px -2px $cherri-red,
+    inset -3px -3px 10px -2px $cherri-red,
+    inset 0 0 5px 1px #fff,
+    0 0 15px 4px rgba(0, 0, 0, 0.2);
+$hero-button-focus-ring: 0 0 0.5rem $white;
+
+.photo-hero {
+    color: $white;
+    text-shadow: 0 0.1rem 0.75rem rgba(0, 0, 0, 0.6);
+
+    .btn {
+        text-shadow: none;
+        border-radius: 9999px;
+        backdrop-filter: saturate(180%) blur(16px);
+    }
+
+    .btn-primary {
+        color: $white;
+        background-color: darken($cherri-red, 2%);
+        background-image: linear-gradient(lighten($cherri-red, 5%), darken($cherri-red, 2%));
+        box-shadow: $glass-shadow-tinted;
+
+        &:hover {
+            color: $white;
+            background-color: darken($cherri-red, 2%);
+            background-image: linear-gradient(lighten($cherri-red, 5%), darken($cherri-red, 2%));
+        }
+
+        &:focus {
+            box-shadow: $glass-shadow-tinted, $hero-button-focus-ring;
+        }
+    }
+
+    .btn:not(.btn-primary) {
+        color: $white;
+        background: $glass-bg-color;
+        box-shadow: $glass-shadow;
+
+        &:hover {
+            background: rgba(80, 80, 80, 0.5);
+        }
+
+        &:focus {
+            box-shadow: $glass-shadow, $hero-button-focus-ring;
+        }
+    }
+}
+
+// The scrim follows the text block rather than the hero so it stays centred behind it
+.photo-hero-content {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 7rem 1.25rem 7rem;
+    text-align: center;
+    background: radial-gradient(closest-side, rgba(0, 0, 0, 0.75), transparent);
+
+    img {
+        filter: drop-shadow(0 0.75rem 1.5rem rgba(0, 0, 0, 0.5));
+    }
+
+    h1 {
+        font-size: 2rem;
+        line-height: 1.15;
+        color: $white;
+
+        @include mq(md) {
+            font-size: 3rem;
+        }
+    }
+
+    p {
+        color: rgba($white, 0.9);
     }
 }
 
 @keyframes aurora {
-    0% {
-        box-shadow: 0 0 150px #f96e6566;
+    0%, 100% {
+        box-shadow: -2rem 0 150px rgba($red-100, 0.5),
+        2rem 0 150px rgba($cherri-purple-300, 0.45);
     }
-    25% {
-        box-shadow: -1rem 1rem 150px #ff3b4a55;
+    20% {
+        box-shadow: -1rem 1.5rem 150px rgba($cherri-yellow-300, 0.4),
+        1rem -1.5rem 150px rgba($red-100, 0.5);
     }
-    50% {
-        box-shadow: 1rem -1rem 150px #f9a86555;
+    40% {
+        box-shadow: 1.5rem 1rem 150px rgba($lightest-green, 0.4),
+        -1.5rem -1rem 150px rgba($cherri-yellow-300, 0.4);
     }
-    75% {
-        box-shadow: 2rem -1rem 150px #c4322666;
+    60% {
+        box-shadow: 2rem -1rem 150px rgba($cherri-blue-300, 0.45),
+        -2rem 1rem 150px rgba($lightest-green, 0.4);
     }
-    100% {
-        box-shadow: 0 0 150px #f96e6566;
+    80% {
+        box-shadow: 0 -1.5rem 150px rgba($cherri-purple-300, 0.45),
+        0 1.5rem 150px rgba($cherri-blue-300, 0.45);
     }
 }
 
 .box {
-    background: $black-cherri-deep;
+    background: $black-cherri-surface;
     border-radius: 0.7rem;
     margin: 1rem 0;
     padding: 0.1rem 1rem;
@@ -150,7 +594,60 @@ a code, td a, th a {
     }
 }
 
-.hero ~ h2 {
+.cherri-3 {
+    border-color: transparent;
+    background: radial-gradient(circle at 50% 0, rgba($red-100, 0.25), transparent 22rem) padding-box,
+    linear-gradient(darken($black-cherri, 20%), darken($black-cherri, 20%)) padding-box,
+    linear-gradient(135deg, $red-100, $cherri-purple-dark-mode 55%, $red-100) border-box;
+
+    &.hero {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+
+        img {
+            filter: drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.5)) drop-shadow(0 0 2.5rem rgba($red-100, 0.35));
+            animation: float 7s ease-in-out infinite;
+        }
+
+        > div > :last-child {
+            margin-bottom: 0;
+        }
+
+        h1 {
+            margin-top: 0;
+            background: linear-gradient(135deg, $red-100, $cherri-purple-000);
+            background-clip: text;
+            color: transparent;
+        }
+
+        @include mq(md) {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+            text-align: start;
+
+            img {
+                width: 13rem;
+                height: auto;
+            }
+        }
+    }
+}
+
+// Repeats .nav-list-item to outrank the theme's $nav-child-link-color rule on nested items
+.nav-list .nav-list-item .nav-list-link.active,
+.nav-list-item .nav-list .nav-list-item .nav-list-link.active {
+    color: $white;
+}
+
+.nav-category {
+    color: $grey-dk-000;
+    letter-spacing: 0.1em;
+    border-bottom: 0;
+}
+
+.hero ~ h2, .home-page main > h2 {
     font-size: 1.5rem;
     margin-top: 2.5rem;
 }
@@ -164,6 +661,236 @@ a code, td a, th a {
 
     > li::before {
         content: none;
+    }
+}
+
+.get-started {
+    margin-top: 2.5rem;
+    padding: 1.5rem 1rem;
+    text-align: center;
+
+    h2 {
+        margin-top: 0;
+    }
+
+    p:first-of-type {
+        max-width: 36rem;
+        margin-inline: auto;
+        text-wrap: balance;
+    }
+}
+
+.merch-ad {
+    margin: 1rem 0;
+
+    a {
+        display: block;
+        border-radius: 0.7rem;
+        overflow: hidden;
+    }
+
+    a:focus-visible {
+        outline: 0.2rem solid $white;
+        outline-offset: 0.2rem;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+.benchmark-chart {
+    padding: 1rem;
+
+    figcaption {
+        color: $grey-dk-000;
+        margin-bottom: 0.5rem;
+    }
+}
+
+.benchmark-note {
+    color: $grey-dk-000;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+
+    code {
+        color: $body-text-color;
+    }
+
+    summary {
+        cursor: pointer;
+    }
+}
+
+.benchmark-plot {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.25rem;
+}
+
+.benchmark-axis-title {
+    // Rotated so it reads bottom to top like a y-axis title; sideways-lr does this natively but isn't widely supported yet
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    align-self: center;
+    color: $grey-dk-000;
+    font-size: 0.75rem;
+}
+
+.benchmark-track,
+.benchmark-group-heading {
+    display: flex;
+    align-items: center;
+    padding: 0.375rem 0;
+    border-left: 1px solid $grey-dk-100;
+    border-right: 1px solid $grey-dk-200;
+    // Each tile draws its line on its right edge, so a line lands on every tick after zero
+    background: linear-gradient(to left, $grey-dk-200 1px, transparent 1px) 0 0 / var(--tick-width) 100% repeat-x;
+}
+
+.benchmark-track:first-child,
+.benchmark-group:first-child .benchmark-group-heading {
+    border-top: 1px solid $grey-dk-200;
+}
+
+.benchmark-axis {
+    grid-column: 2;
+    position: relative;
+    height: 1.5rem;
+    border-top: 1px solid $grey-dk-100;
+    color: $grey-dk-000;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+
+    span {
+        position: absolute;
+        top: 0.25rem;
+        transform: translateX(-50%);
+
+        &:first-child {
+            transform: none;
+        }
+    }
+}
+
+.benchmark-bar {
+    flex: none;
+    min-width: max-content;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0 0.3rem 0.3rem 0;
+    background: linear-gradient(to right, darken($cherri-green, 10%), $lightest-green);
+    color: #000;
+    font-size: 0.8125rem;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.benchmark-time {
+    margin-left: 0.375rem;
+    font-size: 0.8125rem;
+    font-style: italic;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.benchmark-bar-baseline {
+    background: darken($grey-dk-000, 8%);
+}
+
+.benchmark-bar-candidate {
+    background: $cherri-3-gradient;
+    color: $black-cherri;
+}
+
+.benchmark-group-heading {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.125rem 0.75rem;
+    padding: 0.625rem 0.5rem 0.125rem;
+}
+
+.benchmark-group-label {
+    font-weight: bold;
+}
+
+.benchmark-group-detail {
+    color: $grey-dk-000;
+    font-size: 0.8125rem;
+}
+
+.benchmark-speedup {
+    color: $lightest-green;
+    font-size: 0.8125rem;
+    font-weight: bold;
+}
+
+// clip-path instead of scale so the reveal doesn't squash the label or the rounded ends
+@keyframes benchmark-bar-grow {
+    from {
+        clip-path: inset(0 100% 0 0 round 0 0.3rem 0.3rem 0);
+    }
+
+    to {
+        clip-path: inset(0 0 0 0 round 0 0.3rem 0.3rem 0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        .benchmark-plot {
+            view-timeline: --benchmark-plot;
+        }
+
+        .benchmark-bar {
+            animation: benchmark-bar-grow auto ease-out backwards;
+            animation-timeline: --benchmark-plot;
+            animation-range: entry 25% entry 100%;
+        }
+    }
+}
+
+.heading-icon {
+    width: 1.1em;
+    height: 1.1em;
+    margin-right: 0.35em;
+    vertical-align: -0.15em;
+    color: $link-color;
+}
+
+.feature-grid {
+    display: grid;
+    gap: 1rem;
+    margin: 1rem 0;
+
+    @include mq(sm) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq(lg) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature-card {
+        margin: 0;
+        padding: 1rem;
+
+        svg {
+            width: 1.75rem;
+            height: 1.75rem;
+            color: $link-color-on-surface;
+        }
+
+        h3 {
+            margin: 0.5rem 0 0.25rem;
+        }
+
+        p {
+            margin: 0;
+        }
     }
 }
 
@@ -208,4 +935,76 @@ a code, td a, th a {
 
 .label:not(g) {
     font-weight: bold;
+}
+
+// Dark text, as white fails contrast on the light end of the gradient
+// :not(g) matches the theme's label selectors so this outranks their white text
+.label-cherri-3:not(g) {
+    color: $black-cherri;
+    background: $cherri-3-gradient;
+}
+
+div.highlighter-rouge div.highlight,
+figure.highlight pre {
+    border-color: $border-color;
+}
+
+// Syntax colors from the dark editor theme of the Cherri macOS app (CodeTheme.swift),
+// applied to the tokens of the Cherri lexer in _plugins/cherri_lexer.rb.
+// Comments are lightened slightly to pass 4.5:1 contrast on the code background.
+$syntax-text: #dedee0;
+$syntax-comment: lighten(#828c96, 3%);
+$syntax-variable: #f96e65;
+$syntax-function: #47c2e6;
+$syntax-keyword: #cc85cf;
+$syntax-string: #80cc6b;
+$syntax-number: #f2b866;
+$syntax-operator: #b3b8c7;
+$syntax-definition: #6b9eff;
+
+.language-cherri .highlight {
+    color: $syntax-text;
+
+    span {
+        font-style: normal;
+        font-weight: normal;
+    }
+
+    .n, .p, .w {
+        color: $syntax-text;
+    }
+
+    .c1, .cm {
+        color: $syntax-comment;
+        font-style: italic;
+    }
+
+    .cp, .k, .kt {
+        color: $syntax-keyword;
+    }
+
+    .nv {
+        color: $syntax-variable;
+    }
+
+    .nf {
+        color: $syntax-function;
+    }
+
+    .na {
+        color: $syntax-definition;
+    }
+
+    .s1, .s2 {
+        color: $syntax-string;
+    }
+
+    .mi, .mf, .kc {
+        color: $syntax-number;
+    }
+
+    .o {
+        color: $syntax-operator;
+        font-weight: normal;
+    }
 }

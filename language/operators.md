@@ -22,15 +22,15 @@ Cherri supports arithmetic and assignment operators on numeric values and variab
 
 Arithmetic expressions operate on numbers and produce a result that can be stored in a constant or variable.
 
-| Operator | Description |
-|---|---|
-| `+` | Addition |
-| `-` | Subtraction |
-| `*` | Multiplication |
-| `/` | Division |
-| `%` | Modulus (remainder) |
+| Operator | Description         |
+|----------|---------------------|
+| +        | Addition            |
+| -        | Subtraction         |
+| *        | Multiplication      |
+| /        | Division            |
+| %        | Modulus (remainder) |
 
-```ruby
+```cherri
 const sum = 10 + 5
 const difference = 10 - 5
 const product = 10 * 5
@@ -40,18 +40,20 @@ const remainder = 10 % 3
 
 Both operands can be variables:
 
-```ruby
+```cherri
 @a = 10
 @b = 3
 const result = @a % @b
 ```
 
-Future release
-{: .label .label-purple }
+### Using expressions
+
+New in Cherri 3
+{: .label .label-cherri-3 }
 
 An expression can start with a variable or a constant, no parentheses needed:
 
-```ruby
+```cherri
 @a = 10
 const result = @a % 3
 const scaled = result * 2
@@ -59,15 +61,16 @@ const scaled = result * 2
 
 Parentheses set the order of operations, at the start of an expression or after an operator.
 
-```ruby
+```cherri
 @a = 10
 const grouped = (@a + 5) * 2
 const groupedAfterOperator = 2 * (@a + 5)
 ```
 
-Expressions can be used wherever a value is expected, including action arguments, array and dictionary items, and repeat counts.
+Expressions can be used wherever a value is expected, including action arguments, array and dictionary items, and repeat
+counts.
 
-```ruby
+```cherri
 @a = 10
 const doubled = number(@a * 2)
 @values = [@a + 1, @a + 2]
@@ -76,11 +79,13 @@ repeat i for 3 + 1 {
 }
 ```
 
-An expression used inside another statement is added as its own action just before that statement, and the statement uses that action's output. One operation between two operands uses a **Math** action. Anything longer uses a **Calculate Expression** action.
+An expression used inside another statement is added as its own action just before that statement, and the statement
+uses that action's output. One operation between two operands uses a **Math** action. Anything longer uses a **Calculate
+Expression** action.
 
 Expressions also work as conditional values:
 
-```ruby
+```cherri
 @a = 10
 if @a + 1 > 10 {
     show("Greater")
@@ -89,12 +94,12 @@ if @a + 1 > 10 {
 
 ### Action calls
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-cherri-3 }
 
-In a future release, an action call can be used as an operand. The action runs first and its output is used in the expression:
+An action call can be used as an operand. The action runs first and its output is used in the expression:
 
-```ruby
+```cherri
 @items = list("a", "b", "c")
 const nextCount = count(@items) + 1
 ```
@@ -103,15 +108,15 @@ const nextCount = count(@items) + 1
 
 Assignment operators modify a variable in place.
 
-| Operator | Description |
-|---|---|
-| `=` | Set value |
-| `+=` | Add to |
-| `-=` | Subtract from |
-| `*=` | Multiply by |
-| `/=` | Divide by |
+| Operator | Description   |
+|----------|---------------|
+| `=`      | Set value     |
+| `+=`     | Add to        |
+| `-=`     | Subtract from |
+| `*=`     | Multiply by   |
+| `/=`     | Divide by     |
 
-```ruby
+```cherri
 @n = 10
 @n += 5
 @n -= 2
@@ -119,12 +124,14 @@ Assignment operators modify a variable in place.
 @n /= 2
 ```
 
-Future release
-{: .label .label-purple }
+### Assigning variables and expressions
+
+New in Cherri 3
+{: .label .label-cherri-3 }
 
 The value can also be a variable, an expression, or an action call:
 
-```ruby
+```cherri
 @n = 10
 @a = 3
 @items = list("a", "b")
@@ -138,7 +145,7 @@ The value can also be a variable, an expression, or an action call:
 
 When used on an array variable, `+=` appends an item rather than performing numeric addition.
 
-```ruby
+```cherri
 @items: array
 @items += "first"
 @items += "second"
@@ -146,4 +153,8 @@ When used on an array variable, `+=` appends an item rather than performing nume
 
 ## Conditional and logical operators
 
-Conditional operators (`==`, `!=`, `contains`, `>`, etc.) and logical operators (`&&`, `||`) are used in `if` statements and are covered in [Control Flow](/language/control-flow).
+Conditional operators (`==`, `!=`, `contains`, `>`, etc.) and logical operators (`&&`, `||`) are used in `if` statements
+and are covered in [Control Flow](/language/control-flow).
+
+They can also create a value, including with the ternary (`? :`) and nil coalescing (`??`) operators. See
+[Conditional values](/language/expressions#conditional-values).

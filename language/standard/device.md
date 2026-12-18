@@ -28,7 +28,7 @@ nav_order: 6
 
 Get a detail about current device.
 
-```
+```cherri
 enum deviceDetail {
     'Device Name',
     'Device Hostname',
@@ -40,10 +40,12 @@ enum deviceDetail {
     'Current Volume',
     'Current Brightness',
     'Current Appearance',
+    'Device Is Locked',
 }
 
 getDeviceDetail(deviceDetail detail)
 ```
+{: .no-preview }
 
 ---
 
@@ -51,9 +53,10 @@ getDeviceDetail(deviceDetail detail)
 
 Get the content currently on-screen.
 
-```
+```cherri
 getOnScreenContent()
 ```
+{: .no-preview }
 
 ---
 
@@ -61,9 +64,26 @@ getOnScreenContent()
 
 Get the current orientation of the device.
 
-```
+```cherri
 getOrientation(): text
 ```
+{: .no-preview }
+
+---
+
+### Get Selected Text
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Get the text currently selected.
+
+```cherri
+getSelectedText(): text
+```
+{: .no-preview }
+
+Requires version 27 or later.
 
 ---
 
@@ -71,11 +91,12 @@ getOrientation(): text
 
 Lock the device screen.
 
-```
+```cherri
 lockScreen()
 ```
+{: .no-preview }
 
-**Requires version 17 or later.**
+Requires version 17 or later.
 
 ---
 
@@ -83,19 +104,21 @@ lockScreen()
 
 Power off the device, then power it on again.
 
-```
+```cherri
 reboot()
 ```
+{: .no-preview }
 
-**Requires version 17 or later.**
+Requires version 17 or later.
 
 ---
 
 ### Set Airplane Mode
 
-```
+```cherri
 setAirplaneMode(bool status)
 ```
+{: .no-preview }
 
 ---
 
@@ -103,19 +126,21 @@ setAirplaneMode(bool status)
 
 Power off the device.
 
-```
+```cherri
 shutdown()
 ```
+{: .no-preview }
 
-**Requires version 17 or later.**
+Requires version 17 or later.
 
 ---
 
 ### Toggle Airplane Mode
 
-```
+```cherri
 toggleAirplaneMode()
 ```
+{: .no-preview }
 
 ---
 
@@ -123,9 +148,10 @@ toggleAirplaneMode()
 
 Vibrate the device. Only applies to Apple devices with the haptic engine.
 
-```
+```cherri
 vibrate()
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**
 
@@ -133,17 +159,67 @@ vibrate()
 
 Open the control center on the device.
 
-```
+```cherri
 showControlCenter()
 ```
+{: .no-preview }
+
+---
+
+### Set Alarm Volume
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Set the volume of alarms and timers.
+
+```cherri
+setAlarmVolume(float volume)
+```
+{: .no-preview }
+
+**Only supported on iOS/iPadOS.**
+
+Requires version 27 or later.
+
+---
+
+### Set Alert Volume
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Set the volume of alerts and system sounds.
+
+```cherri
+setAlertVolume(float volume)
+```
+{: .no-preview }
+
+**Only supported on iOS/iPadOS.**
+
+Requires version 27 or later.
+
+---
+
+### Set Ringtone Volume
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+```cherri
+setRingtoneVolume(float volume)
+```
+{: .no-preview }
 
 ---
 
 ### Set Volume
 
-```
+```cherri
 setVolume(float volume)
 ```
+{: .no-preview }
 
 ---
 
@@ -151,9 +227,10 @@ setVolume(float volume)
 
 Toggle the flashlight on the device with optional brightness setting.
 
-```
+```cherri
 toggleFlashlight(float ?brightness = 0.5)
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**
 
@@ -163,9 +240,10 @@ toggleFlashlight(float ?brightness = 0.5)
 
 Turn off the flashlight on the device.
 
-```
+```cherri
 flashlightOff()
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**
 
@@ -175,25 +253,58 @@ flashlightOff()
 
 Turn on the flashlight on the device with optional brightness setting.
 
-```
+```cherri
 flashlightOn(float ?brightness = 0.5)
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**
 
 ---
 
+---
+
+### Get Current App
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Get the current app.
+
+```cherri
+getCurrentApp()
+```
+{: .no-preview }
+
+Requires version 26 or later.
+
+---
+
+### Get Current Visible App
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Get the current visible apps.
+
+```cherri
+getVisibleApps()
+```
+{: .no-preview }
+
+Requires version 26 or later.
 ## Battery
 
 ### Connected to Charger
 
 Determines if the device is currently connected to a charger.
 
-```
+```cherri
 connectedToCharger(): bool
 ```
+{: .no-preview }
 
-**Requires version 16.2 or later.**
+Requires version 16.2 or later.
 
 ---
 
@@ -201,9 +312,10 @@ connectedToCharger(): bool
 
 Get the current level of charge of the device battery.
 
-```
+```cherri
 getBatteryLevel()
 ```
+{: .no-preview }
 
 ---
 
@@ -211,11 +323,12 @@ getBatteryLevel()
 
 Determines if the device is currently charging.
 
-```
+```cherri
 isCharging(): bool
 ```
+{: .no-preview }
 
-**Requires version 16.2 or later.**
+Requires version 16.2 or later.
 
 ---
 
@@ -223,19 +336,21 @@ isCharging(): bool
 
 Returns the current charge limit of the device battery.
 
-```
+```cherri
 getChargeLimit(): number
 ```
+{: .no-preview }
 
-**Requires version 26 or later.**
+Requires version 26 or later.
 
 ---
 
 ### Set Low Power Mode
 
-```
+```cherri
 setLowPowerMode(bool status)
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**
 
@@ -243,9 +358,10 @@ setLowPowerMode(bool status)
 
 ### Toggle Low Power Mode
 
-```
+```cherri
 toggleLowPowerMode()
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**
 
@@ -253,7 +369,7 @@ toggleLowPowerMode()
 
 ### Get Website & App Activity
 
-```
+```cherri
 enum deviceUsageType {
     'all',
     'app',
@@ -273,15 +389,17 @@ enum usageDuration {
 
 getDeviceUsage(deviceUsageType ?usageType = "all", variable ?device, usageDuration ?during = "today", text ?startTime, text ?startTime)
 ```
+{: .no-preview }
 ## Apps
 
 ### Hide App
 
 Hide an app.
 
-```
+```cherri
 hideApp(text appID)
 ```
+{: .no-preview }
 
 ---
 
@@ -289,9 +407,10 @@ hideApp(text appID)
 
 Hide multiple apps. Allows exception.
 
-```
+```cherri
 hideAllApps(text ...?except)
 ```
+{: .no-preview }
 
 ---
 
@@ -302,9 +421,10 @@ This will quit all the apps running on the device without asking to save changes
 
 Kills all apps. Allows exceptions.
 
-```
+```cherri
 killAllApps(text ...?except)
 ```
+{: .no-preview }
 
 ---
 
@@ -315,9 +435,10 @@ This will not ask to save changes!
 
 Kill an app.
 
-```
+```cherri
 killApp(text appID)
 ```
+{: .no-preview }
 
 ---
 
@@ -325,9 +446,10 @@ killApp(text appID)
 
 Open an app.
 
-```
+```cherri
 openApp(text appID)
 ```
+{: .no-preview }
 
 ---
 
@@ -335,9 +457,10 @@ openApp(text appID)
 
 Quits all apps. Allows exceptions.
 
-```
+```cherri
 quitAllApps(text ...?except)
 ```
+{: .no-preview }
 
 ---
 
@@ -345,9 +468,10 @@ quitAllApps(text ...?except)
 
 Quit an app.
 
-```
+```cherri
 quitApp(text appID)
 ```
+{: .no-preview }
 
 ---
 
@@ -355,7 +479,7 @@ quitApp(text appID)
 
 Split apps across the screen.
 
-```
+```cherri
 enum appSplitRatio {
     'half',
     'thirdByTwo',
@@ -363,70 +487,79 @@ enum appSplitRatio {
 
 splitApps(text firstAppID, text secondAppID, appSplitRatio ?ratio = "half")
 ```
+{: .no-preview }
 
 ## Connectivity
 
 ### Set Airplane Mode
 
-```
+```cherri
 setAirplaneMode(bool status)
 ```
+{: .no-preview }
 
 ---
 
 ### Set Bluetooth
 
-```
+```cherri
 setBluetooth(bool status)
 ```
+{: .no-preview }
 
 ---
 
 ### Set Cellular Data
 
-```
+```cherri
 setCellularData(bool status)
 ```
+{: .no-preview }
 
 ---
 
 ### Set Wifi
 
-```
+```cherri
 setWifi(bool status)
 ```
+{: .no-preview }
 
 ---
 
 ### Toggle Airplane Mode
 
-```
+```cherri
 toggleAirplaneMode()
 ```
+{: .no-preview }
 
 ---
 
 ### Toggle Bluetooth
 
-```
+```cherri
 toggleBluetooth()
 ```
+{: .no-preview }
 
 ---
 
 ### Toggle Cellular Data
 
-```
+```cherri
 toggleCellularData()
 ```
+{: .no-preview }
 
 ---
 
 ### Toggle Wifi
 
-```
+```cherri
 toggleWifi()
 ```
+{: .no-preview }
 
 ## Display
 
@@ -434,25 +567,28 @@ toggleWifi()
 
 Get the current orientation of the device.
 
-```
+```cherri
 getOrientation(): text
 ```
+{: .no-preview }
 
 ---
 
 ### Set Brightness
 
-```
+```cherri
 setBrightness(float brightness)
 ```
+{: .no-preview }
 
 ---
 
 ### Set Orientation Lock
 
-```
+```cherri
 setOrientationLock(bool status)
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**
 
@@ -460,9 +596,10 @@ setOrientationLock(bool status)
 
 ### Toggle Orientation Lock
 
-```
+```cherri
 toggleOrientationLock()
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**
 
@@ -472,17 +609,19 @@ toggleOrientationLock()
 
 Searches passwords in the Passwords app.
 
-```
+```cherri
 searchPasswords(text query)
 ```
+{: .no-preview }
 
 ## Personal Hotspot
 
 ### Set Personal Hotspot
 
-```
+```cherri
 setHotspot(bool status)
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**
 
@@ -490,9 +629,10 @@ setHotspot(bool status)
 
 ### Toggle Personal Hotspot
 
-```
+```cherri
 toggleHotspot()
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**
 
@@ -502,9 +642,10 @@ toggleHotspot()
 
 Dismisses Siri.
 
-```
+```cherri
 dismissSiri()
 ```
+{: .no-preview }
 
 ---
 
@@ -512,8 +653,9 @@ dismissSiri()
 
 Returns to the device home screen.
 
-```
+```cherri
 returnToHomescreen()
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**

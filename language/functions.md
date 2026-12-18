@@ -26,7 +26,7 @@ This abstraction is injected at the top of your Shortcut. [The first comment is 
 
 Define your action, then reference the action to run the contents of the function, isolated from the rest of your Shortcut:
 
-```ruby
+```cherri
 function add(number op1, number op2) {
   const result = @op1 + @op2
   output("{result}")
@@ -41,11 +41,12 @@ Keep in mind that if a function is used, the compiler will inject some actions a
 
 You can define arguments for your function that you provide later when referencing it.
 
-```
+```cherri
 function myAction(text message) {
     // ...
 }
 ```
+{: .no-preview }
 
 Read the [types](types) reference for all types you can use for arguments.
 
@@ -57,31 +58,34 @@ Each argument is currently defined and treated as a variable.
 
 Add a `?` before the argument name to mark it as optional, meaning it is not required to be filled in. Otherwise, the compiler will complain if the argument is not filled in when the function is called.
 
-```
+```cherri
 function myAction(text ?message) {
     // ...
 }
 ```
+{: .no-preview }
 
 ### Literal
 
 Add a `!` after the type of the argument name to mark it as requiring a literal value, for parameters that do not accept a variable value.
 
-```
+```cherri
 function myAction(text! message) {
     // ...
 }
 ```
+{: .no-preview }
 
 ### Default Value
 
 You can optionally use an assignment operator to set a default value for the argument. The compiler will warn against using the default value for this argument, as that will make for a smaller shortcut.
 
-```
+```cherri
 function myAction(text message = "Hello, World!") {
     // ...
 }
 ```
+{: .no-preview }
 
 ## Function Behavior
 
@@ -91,23 +95,25 @@ This is not required, but if you would like to return a value from your function
 
 Then, inside the body of your function, use the `output()` action to return a result.
 
-```
+```cherri
 function myFunc() {
   output("Hello!")
 }
 
 @result = myFunc()
 ```
+{: .no-preview }
 
 ### Output Type
 
 You can define an output type for your function so that an error can be thrown if the output is used where that type is not expected.
 
-```
+```cherri
 function sum(number op1, number op2): number {
     // ...
 }
 ```
+{: .no-preview }
 
 ### Output Type Coercion
 
@@ -120,7 +126,7 @@ Functions run in a completely separate Shortcut instance via `runSelf()`. Variab
 {: .important }
 All data a function needs must be passed as arguments. Referencing an outer `@variable` inside a function body will produce a compiler error.
 
-```ruby
+```cherri
 @greeting = "Hello"
 
 function greet(text name) {
@@ -138,7 +144,7 @@ It is possible to call other functions within the body of a function. You can th
 {: .warning }
 Misuse of recursion can cause a Shortcut to infinitely loop.
 
-```ruby
+```cherri
 function fibonacci(number n): number {
     if @n <= 1 {
         output("{@n}")
@@ -162,7 +168,7 @@ Note that when the compiler reaches your first explicit comment action, if you a
 
 This is primarily to still be able to add an instructional or contact comment at the top of a Shortcut while also using the functions abstraction.
 
-```ruby
+```cherri
 #include 'stdfunc'
 
 #include 'actions/text'
@@ -183,7 +189,7 @@ This is a part of the language that does not translate 1-1, but for the function
 
 The semantics of this may change over time, but it roughly translates to this in Cherri:
 
-```ruby
+```cherri
 if ShortcutInput {
     const inputType = typeOf(ShortcutInput)
     if inputType == "Dictionary" {
@@ -218,7 +224,7 @@ At the end, just in case no output was defined in the function body that was cal
 
 Then, when you reference the function described `add(number, number)`
 
-```ruby
+```cherri
 function add(number op1, number op2) {
   const result = @op1 + @op2
   output("{result}")
@@ -229,7 +235,7 @@ add(2,2)
 
 It will create tokens in the compiler for a **Dictionary** and a **Run Shortcut** action equivalent to this:
 
-```ruby
+```cherri
 const addCherriCall = {
     "cherri_functions": 1,
     "function": "add",

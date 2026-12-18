@@ -28,17 +28,19 @@ nav_order: 9
 
 Get current user location.
 
-```
+```cherri
 currentLocation()
 ```
+{: .no-preview }
 
 ---
 
 ### Get Current Location
 
-```
+```cherri
 getCurrentLocation()
 ```
+{: .no-preview }
 
 ---
 
@@ -46,7 +48,7 @@ getCurrentLocation()
 
 Get a detail about a location.
 
-```
+```cherri
 enum locationDetail {
     'Name',
     'URL',
@@ -64,6 +66,46 @@ enum locationDetail {
 
 getLocationDetail(variable location, locationDetail detail)
 ```
+{: .no-preview }
+
+---
+
+### Get Travel Time
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Get the travel time to `destination` using `mode`, starting at `start` or the current location. Avoiding tolls and highways are new in version 27.
+
+```cherri
+enum travelMode {
+    'Driving',
+    'Walking',
+    'Transit',
+    'Biking',
+}
+
+getTravelTime(travelMode mode, variable destination, variable ?start, bool ?avoidTolls = false, bool ?avoidHighways = false): number
+```
+{: .no-preview }
+
+---
+
+### Home Location
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Get the home location of whoever runs the shortcut.
+
+```cherri
+homeLocation()
+```
+{: .no-preview }
+
+**Only supported on iOS/iPadOS.**
+
+Requires version 27 or later.
 
 ---
 
@@ -71,19 +113,38 @@ getLocationDetail(variable location, locationDetail detail)
 
 Create a location value.
 
-```
+```cherri
 location(text location)
 ```
+{: .no-preview }
 
+---
+
+### Work Location
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Get the work location of whoever runs the shortcut.
+
+```cherri
+workLocation()
+```
+{: .no-preview }
+
+**Only supported on iOS/iPadOS.**
+
+Requires version 27 or later.
 ## Addresses
 
 ### Get Addresses
 
 Get addresses from `input`.
 
-```
+```cherri
 getAddresses(variable input)
 ```
+{: .no-preview }
 
 ---
 
@@ -91,9 +152,10 @@ getAddresses(variable input)
 
 Create a location value with an address.
 
-```
+```cherri
 streetAddress(text addressLine2, text addressLine2, text city, text state, text country, number zipCode)
 ```
+{: .no-preview }
 
 ## Maps
 
@@ -101,9 +163,10 @@ streetAddress(text addressLine2, text addressLine2, text city, text state, text 
 
 Get the halfway point between two locations.
 
-```
+```cherri
 getHalfwayPoint(variable firstLocation, variable secondLocation)
 ```
+{: .no-preview }
 
 ---
 
@@ -111,9 +174,10 @@ getHalfwayPoint(variable firstLocation, variable secondLocation)
 
 Get a link for a location.
 
-```
+```cherri
 getMapsLink(variable location)
 ```
+{: .no-preview }
 
 ---
 
@@ -121,9 +185,10 @@ getMapsLink(variable location)
 
 Open a location in maps.
 
-```
+```cherri
 openInMaps(variable location)
 ```
+{: .no-preview }
 
 ## Weather
 
@@ -131,9 +196,10 @@ openInMaps(variable location)
 
 Add a location to Weather app.
 
-```
+```cherri
 addWeatherLocation(variable location)
 ```
+{: .no-preview }
 
 ---
 
@@ -141,9 +207,10 @@ addWeatherLocation(variable location)
 
 Get the current weather for a location.
 
-```
+```cherri
 getCurrentWeather(text ?location = "Current Location")
 ```
+{: .no-preview }
 
 ---
 
@@ -151,7 +218,7 @@ getCurrentWeather(text ?location = "Current Location")
 
 Get a detail about a weather forecast.
 
-```
+```cherri
 enum weatherDetail {
     'Name',
     'Air Pollutants',
@@ -179,6 +246,7 @@ enum weatherDetail {
 
 getWeatherDetail(variable weather, weatherDetail detail)
 ```
+{: .no-preview }
 
 ---
 
@@ -186,7 +254,7 @@ getWeatherDetail(variable weather, weatherDetail detail)
 
 Get various types of weather forecast for a location.
 
-```
+```cherri
 enum weatherForecastTypes {
     'Daily',
     'Hourly',
@@ -194,6 +262,7 @@ enum weatherForecastTypes {
 
 getWeatherForecast(weatherForecastTypes ?type = "Daily", text ?location = "Current Location")
 ```
+{: .no-preview }
 
 ---
 
@@ -201,6 +270,7 @@ getWeatherForecast(weatherForecastTypes ?type = "Daily", text ?location = "Curre
 
 Remove a location from the Weather app.
 
-```
+```cherri
 removeWeatherLocation(variable location)
 ```
+{: .no-preview }

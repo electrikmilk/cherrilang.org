@@ -23,11 +23,12 @@ Cherri has a built-in preprocessing mechanism called "pastables" for copy-pastin
 
 Use a `copy` statement to create a "Pasteable":
 
-```
+```cherri
 copy identifier {
     alert("Hello!")
 }
 ```
+{: .no-preview }
 
 ## Paste
 
@@ -36,7 +37,7 @@ Use a `paste` statement to paste the contents of the pasteable on that line befo
 {: .note }
 For efficiency, you cannot use `paste` before declaring the `copy` it's using.
 
-```ruby
+```cherri
 copy carbon {
     alert("Hello!")
 }

@@ -1,0 +1,71 @@
+{
+  "measured_on": "2026-12-01",
+  "baseline": {
+    "version": "v2.4.0",
+    "ref": "v2.4.0",
+    "commit": "2afd41f",
+    "commit_date": "2026-11-05"
+  },
+  "candidate": {
+    "version": "v3.0",
+    "ref": "main",
+    "commit": "33a0d43",
+    "commit_date": "2026-12-01"
+  },
+  "machine": {
+    "cpu": "Apple M1",
+    "os": "macOS 27.0.1",
+    "go": "go1.27.4"
+  },
+  "method": {
+    "warmup_runs": 2,
+    "measured_runs": 10,
+    "statistic": "fastest wall-clock time of the whole cherri process with signing skipped, runs of the two versions interleaved"
+  },
+  "workloads": [
+    {
+      "id": "small",
+      "label": "Small shortcut",
+      "included_categories": 0,
+      "actions": 29,
+      "baseline_actions": 28,
+      "baseline_median_ms": 17.6,
+      "baseline_min_ms": 17.1,
+      "candidate_median_ms": 11.3,
+      "candidate_min_ms": 10.9
+    },
+    {
+      "id": "typical",
+      "label": "Typical shortcut",
+      "included_categories": 0,
+      "actions": 725,
+      "baseline_actions": 700,
+      "baseline_median_ms": 27.5,
+      "baseline_min_ms": 25.9,
+      "candidate_median_ms": 17.1,
+      "candidate_min_ms": 16.7
+    },
+    {
+      "id": "large",
+      "label": "Large shortcut",
+      "included_categories": 0,
+      "actions": 4988,
+      "baseline_actions": 4816,
+      "baseline_median_ms": 124.9,
+      "baseline_min_ms": 110.7,
+      "candidate_median_ms": 47.3,
+      "candidate_min_ms": 44.4
+    },
+    {
+      "id": "categories",
+      "label": "Every standard library category",
+      "included_categories": 24,
+      "actions": 29,
+      "baseline_actions": 28,
+      "baseline_median_ms": 51.1,
+      "baseline_min_ms": 50.3,
+      "candidate_median_ms": 17.9,
+      "candidate_min_ms": 17.5
+    }
+  ]
+}

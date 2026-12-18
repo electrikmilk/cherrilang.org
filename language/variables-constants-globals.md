@@ -18,28 +18,29 @@ nav_order: 3
 
 Initialize a variable using the syntax below. Variables work just like they do in Shortcuts. This creates a **Set Variable** action and assigns the value to a **Text** action containing "value".
 
-```ruby
+```cherri
 @identifier = "value"
 ```
 
 Variables are not required to be assigned a value:
 
-```
+```cherri
 @identifier
 ```
+{: .no-preview }
 
 Identifiers may include any letter, digit, or underscore. This includes any Unicode letter from any language as well.
 
 ### Inline Variables
 
-```ruby
+```cherri
 @text = "value"
 @inserted = "Value: {@text}"
 ```
 
 ### Get Key
 
-```ruby
+```cherri
 @deviceOS = "OS: {Device['OS']}"
 
 @variable = {"Name":"test"}
@@ -48,7 +49,7 @@ Identifiers may include any letter, digit, or underscore. This includes any Unic
 
 ### Type Coercion
 
-```ruby
+```cherri
 @text = "five 5"
 @number = "Number: {@text.number}"
 ```
@@ -57,7 +58,7 @@ See [value types](types#value-types) and [content item types](types#content-item
 
 Note that you can get a key and also type coerce the value, for example:
 
-```ruby
+```cherri
 @variable = {"n":5}
 @getAs = @variable['Name'].number
 @number = "Number: {@variable['Name'].number}"
@@ -65,7 +66,7 @@ Note that you can get a key and also type coerce the value, for example:
 
 ### Variable as a Value
 
-```ruby
+```cherri
 @variable = 5
 @ref = @variable
 ```
@@ -80,7 +81,7 @@ Add to a variable using the standard `+=` syntax:
 
 Increment, decrement, multiply, or divide an existing number variable using the following syntax:
 
-```ruby
+```cherri
 @i = 0
 
 /* Add */
@@ -100,7 +101,7 @@ Increment, decrement, multiply, or divide an existing number variable using the 
 
 Append text to the end of an existing text variable using the following syntax:
 
-```ruby
+```cherri
 @text = "Existing text"
 @text += "Additional text"
 ```
@@ -109,7 +110,7 @@ Append text to the end of an existing text variable using the following syntax:
 
 Declare an array and use the following syntax to add values to it:
 
-```ruby
+```cherri
 @var = [5, 6]
 @var += "test"
 @var += 5
@@ -119,13 +120,13 @@ Declare an array and use the following syntax to add values to it:
 
 ## Constants
 
-```ruby
+```cherri
 const immutable = 5
 ```
 
 Constants are the implementation of Magic Variables, as they cannot be modified. When referenced, the output of the action assigned to the constant is used (magic variable) instead of inserting a reference to a variable to which the action output has been saved.
 
-```ruby
+```cherri
 const immutable = 5
 alert("{immutable}")
 
@@ -137,13 +138,13 @@ Constants can be used just like variables, except that they cannot be redefined 
 
 Array constants are not allowed, as creating an array value involves adding to a variable, and action outputs cannot be added to. Variable reference constants are also not allowed, as the value of a variable can change.
 
-**It is recommended to use constants when applicable, as it will produce a smaller Shortcut.**
+**It is recommended to use constants when applicable, as it will produce a smaller Shortcut.** See [best practices](best-practices#use-constants).
 
 ## Globals
 
 Globals are case-sensitive.
 
-```ruby
+```cherri
 @input = ShortcutInput
 @date = CurrentDate
 @clipboard = Clipboard
@@ -152,7 +153,7 @@ Globals are case-sensitive.
 
 However, you can also inline a global variable in text, just like other variables.
 
-```ruby
+```cherri
 @shortcutInput = "{ShortcutInput}"
 ```
 
@@ -162,7 +163,7 @@ The `Ask` global may be used for an action argument to prompt the user for input
 
 It cannot be used as a variable value, as there is no criteria for a variable value in Shortcuts to prompt the user; it must be an action argument or an inline variable reference in a string for them to complete or edit.
 
-```ruby
+```cherri
 wait(Ask)
 @prompt = "My name is {Ask}"
 ```
@@ -173,7 +174,7 @@ Keep in mind that Shortcuts may be picky about the usage of this global for an a
 
 The prompt for an `Ask` used for an action argument can be set using the following syntax:
 
-```ruby
+```cherri
 wait(Ask: 'How many seconds?')
 ```
 
@@ -181,7 +182,7 @@ wait(Ask: 'How many seconds?')
 
 You can declare a variable without a value:
 
-```ruby
+```cherri
 @emptyVar
 @nilVar = nil
 ```

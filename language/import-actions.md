@@ -16,19 +16,21 @@ Shortcuts has a local database that consists of the actions installed on the dev
 
 To use the actions for an app, use the following syntax of either the base bundle identifier (e.g., `com.apple.shortcuts`) or an application name in Shortcuts.
 
-```
+```cherri
 #import 'com.sindresorhus.Color-Picker'
 // or...
 #import 'Color Picker'
 ```
+{: .no-preview }
 
 ### Standard Actions
 
 To import the standard Shortcuts actions, use:
 
-```
+```cherri
 #import 'is.workflow.actions'
 ```
+{: .no-preview }
 
 It is generally recommended to use the standard actions, which are written mostly in Cherri, instead. These actions define standard Shortcuts actions in a way that is much easier to use.
 

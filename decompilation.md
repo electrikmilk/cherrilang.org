@@ -11,9 +11,9 @@ Beta
 
 Import and decompile a Shortcut from a file or iCloud link into Cherri code.
 
-Use the `--import=` argument with an iCloud link or a local, unsigned Shortcut file path.
+Use the `--import=` argument with an iCloud link or a local Shortcut file path. Both signed and unsigned Shortcut files are supported.
 
-```console
+```bash
 cherri --import={URL or PATH}
 ```
 
@@ -30,15 +30,13 @@ A file will then be saved with the Shortcut name in the iCloud API or the file n
 
 To change this, the `--output=` argument doubles as a way to set the output file for decompilation.
 
-```console
+```bash
 cherri --import={URL or PATH} --output=path/to/output.cherri
 ```
 
 ## Current Status
 
 This feature is currently in **Beta** and is not ready for production use, but most Shortcuts should be able to be converted into Cherri code.
-
-The import feature works best with an iCloud link, as decompiling signed Shortcut files is not supported for the time being.
 
 Keep in mind this is mainly meant to be a starting point, and you may in some cases need to do some modifications to get it working.
 
@@ -53,10 +51,14 @@ The Shortcut will still decompile, but you may see comments in the code or warni
 
 ## Signed Imports
 
-Future release
-{: .label .label-purple }
+New in Cherri 3
+{: .label .label-cherri-3 }
 
-Signed local Shortcuts will be supported in a future release.
+Signed Shortcut files can be imported directly. Cherri detects a signed file and extracts the Shortcut from it, so there is no need to unsign it first.
+
+```bash
+cherri --import=path/to/signed.shortcut
+```
 
 ## Toolkit Database
 

@@ -30,7 +30,7 @@ nav_order: 14
 
 Get the users external IP address.
 
-```
+```cherri
 enum IPTypes {
     'IPv4',
     'IPv6',
@@ -38,6 +38,7 @@ enum IPTypes {
 
 getExternalIP(IPTypes ?type = "IPv4"): text
 ```
+{: .no-preview }
 
 ---
 
@@ -45,7 +46,7 @@ getExternalIP(IPTypes ?type = "IPv4"): text
 
 Get the users local IP address.
 
-```
+```cherri
 enum IPTypes {
     'IPv4',
     'IPv6',
@@ -53,6 +54,7 @@ enum IPTypes {
 
 getLocalIP(IPTypes ?type = "IPv4"): text
 ```
+{: .no-preview }
 
 ---
 
@@ -60,9 +62,10 @@ getLocalIP(IPTypes ?type = "IPv4"): text
 
 Determine if the user is online. Alias for get Get External IP.
 
-```
+```cherri
 isOnline()
 ```
+{: .no-preview }
 
 ## Server
 
@@ -70,9 +73,10 @@ isOnline()
 
 Connect to file server at `url`.
 
-```
+```cherri
 connectToServer(text url)
 ```
+{: .no-preview }
 
 ---
 
@@ -80,7 +84,7 @@ connectToServer(text url)
 
 Run an SSH script using connection details.
 
-```
+```cherri
 enum SSHScriptAuthType {
     'Password',
     'SSH Key',
@@ -88,6 +92,50 @@ enum SSHScriptAuthType {
 
 runSSHScript(text script, variable input, text host, text port, text user, SSHScriptAuthType authType, text password)
 ```
+{: .no-preview }
+
+## VPN
+
+### Find VPNs
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Find VPNs, optionally sorted and limited.
+
+```cherri
+enum vpnSortBy {
+    'Name',
+    'Random',
+    'Server Address',
+}
+
+enum abcSortOrder {
+    'A to Z',
+    'Z to A',
+}
+
+findVPNs(vpnSortBy ?sortBy, abcSortOrder ?orderBy, number ?limit)
+```
+{: .no-preview }
+
+Requires version 27 or later.
+
+---
+
+### Get Current VPN
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Get the VPN that is currently connected.
+
+```cherri
+getCurrentVPN()
+```
+{: .no-preview }
+
+Requires version 27 or later.
 
 ## Wireless
 
@@ -95,7 +143,7 @@ runSSHScript(text script, variable input, text host, text port, text user, SSHSc
 
 Get a detail of the current Cellular network.
 
-```
+```cherri
 enum cellularDetail {
     'Carrier Name',
     'Radio Technology',
@@ -106,6 +154,35 @@ enum cellularDetail {
 
 getCellularDetail(cellularDetail detail)
 ```
+{: .no-preview }
+
+---
+
+### Get Ethernet Detail
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Get a detail of the current Ethernet network.
+
+```cherri
+enum ethernetDetail {
+    'Ethernet Standard',
+    'Hardware MAC Address',
+    'IPv4 Address',
+    'IPv6 Address',
+    'Interface Name',
+    'Is Connected',
+    'Link Speed',
+    'Router IP',
+    'Subnet Mask',
+}
+
+getEthernetDetail(ethernetDetail detail)
+```
+{: .no-preview }
+
+Requires version 27 or later.
 
 ---
 
@@ -113,7 +190,7 @@ getCellularDetail(cellularDetail detail)
 
 Get a detail of the current WiFi network.
 
-```
+```cherri
 enum wifiDetail {
     'Network Name',
     'BSSID',
@@ -128,15 +205,17 @@ enum wifiDetail {
 
 getWifiDetail(wifiDetail detail)
 ```
+{: .no-preview }
 ## HotSpot
 
 ### Get Hotspot Password
 
 Get the password for your personal hotspot.
 
-```
+```cherri
 getHotspotPassword(): text
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**
 
@@ -146,8 +225,9 @@ getHotspotPassword(): text
 
 Update the password to your personal hotspot.
 
-```
+```cherri
 setHotspotPassword(text newPassword)
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**

@@ -34,7 +34,7 @@ Beta
 
 Use `--import` with the iCloud URL or a local unsigned `.shortcut` file path:
 
-```console
+```bash
 cherri --import=https://www.icloud.com/shortcuts/abc123def456
 ```
 
@@ -57,17 +57,18 @@ The generated code will be functional but not yet idiomatic:
 
 **Before (fails):**
 
-```
+```cherri
 #define color blue
 #define glyph hand
 
 const location = getCurrentLocation()
 const weather = getCurrentWeather(location)
 ```
+{: .no-preview }
 
 **After (succeeds):**
 
-```ruby
+```cherri
 #include 'actions/location'
 
 #define color blue
@@ -84,14 +85,14 @@ If you encounter `rawAction(...)` for a standard Shortcuts action, it may be mis
 
 **Before:**
 
-```ruby
+```cherri
 @number = 42
 show("{@number}")
 ```
 
 **After:**
 
-```ruby
+```cherri
 const number = 42
 show("{number}")
 ```
@@ -102,7 +103,7 @@ If a value never changes, `const` produces a smaller Shortcut with better perfor
 
 **Before:**
 
-```ruby
+```cherri
 @price1 = 10
 @tax1 = @price1 * 0.08
 @total1 = @price1 + @tax1
@@ -114,7 +115,7 @@ If a value never changes, `const` produces a smaller Shortcut with better perfor
 
 **After:**
 
-```ruby
+```cherri
 function calculateTotal(number price): number {
     const tax = @price * 0.08
     const total = @price + tax
@@ -129,7 +130,7 @@ const total2 = calculateTotal(20)
 
 **Before:**
 
-```ruby
+```cherri
 const condition = true
 @result
 if condition == true {
@@ -142,7 +143,7 @@ show("{@result}")
 
 **After:**
 
-```ruby
+```cherri
 const condition = true
 const result = if condition == true {
     text("Yes")
@@ -158,17 +159,18 @@ If your shortcut has distinct sections, split them into separate files:
 
 **main.cherri:**
 
-```
+```cherri
 #include 'config.cherri'
 #include 'helpers.cherri'
 #include 'actions/network'
 
 // Main logic here
 ```
+{: .no-preview }
 
 **config.cherri:**
 
-```
+```cherri
 #define name My Shortcut
 #define color yellow
 #define glyph smileyFace
@@ -176,10 +178,11 @@ If your shortcut has distinct sections, split them into separate files:
 const API_URL = "https://api.example.com"
 const TIMEOUT = 30
 ```
+{: .no-preview }
 
 **helpers.cherri:**
 
-```
+```cherri
 function formatDate(date input): text {
     output("{formattedDate}")
 }
@@ -188,6 +191,7 @@ function validateInput(text input): bool {
     output("{isValid}")
 }
 ```
+{: .no-preview }
 
 ### Handle Third-Party Actions
 
@@ -195,7 +199,7 @@ If your shortcut uses app actions not in Cherri's standard library, keep them as
 
 **Raw action:**
 
-```ruby
+```cherri
 rawAction("net.shinyfrog.bear.create-note", {
     "title": "My Note",
     "text": "Content"
@@ -204,7 +208,7 @@ rawAction("net.shinyfrog.bear.create-note", {
 
 **Custom action definition:**
 
-```ruby
+```cherri
 action 'net.shinyfrog.bear.create-note' createBearNote(
     text title: 'title',
     text content: 'text'
@@ -219,10 +223,11 @@ See [Action Definitions](/language/action-definitions) for more details.
 
 If an action produces output that no subsequent action consumes, add `nothing()` to prevent Shortcuts from implicitly passing it forward as input:
 
-```
+```cherri
 heavyAction()
 nothing()
 ```
+{: .no-preview }
 
 ---
 
@@ -230,7 +235,7 @@ nothing()
 
 ### Compile
 
-```console
+```bash
 cherri my-shortcut.cherri
 ```
 
@@ -240,7 +245,7 @@ Fix any compilation errors before testing on device.
 
 Compile with `--debug` to generate a `.plist` file you can diff against the original:
 
-```console
+```bash
 cherri my-shortcut.cherri --debug
 ```
 
@@ -268,15 +273,16 @@ Add the appropriate `#include` at the top of the file. Check the [standard actio
 
 Add explicit type annotations:
 
-```
+```cherri
 @myVar: text
 ```
+{: .no-preview }
 
 ### Shortcut won't import on device
 
 Ensure the Shortcut is signed. On non-macOS platforms, add `--hubsign`:
 
-```console
+```bash
 cherri my-shortcut.cherri --hubsign
 ```
 

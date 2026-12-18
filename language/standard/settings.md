@@ -26,89 +26,82 @@ nav_order: 18
 
 ### Set Stage Manager
 
-```
+```cherri
 setStageManager(bool status, bool ?showDock = true, bool ?showRecentApps = true)
 ```
+{: .no-preview }
 
 ---
 
 ### Toggle Stage Manager
 
-```
+```cherri
 toggleStageManager(bool ?showDock = true, bool ?showRecentApps = true)
 ```
+{: .no-preview }
 
 ## Appearance
 
 ### Set Appearance to Dark
 
-```
+```cherri
 darkMode()
 ```
+{: .no-preview }
 
 ---
 
 ### Set Appearance to Light
 
-```
+```cherri
 lightMode()
 ```
+{: .no-preview }
 
 ---
 
 ### Toggle Appearance
 
-```
+```cherri
 toggleAppearance()
 ```
-
-## Device
-
-### Set Brightness
-
-```
-setBrightness(float brightness)
-```
-
----
-
-### Set Volume
-
-```
-setVolume(float volume)
-```
+{: .no-preview }
 
 ## Display
 
 ### Set Night Shift
 
-```
+```cherri
 setNightShift(bool status)
 ```
+{: .no-preview }
 
 ---
 
 ### Set True Tone
 
-```
+```cherri
 setTrueTone(bool status)
 ```
+{: .no-preview }
 
 ---
 
 ### Toggle Night Shift
 
-```
+```cherri
 toggleNightShift()
 ```
+{: .no-preview }
 
 ---
 
 ### Toggle True Tone
 
-```
+```cherri
 toggleTrueTone()
 ```
+{: .no-preview }
 
 ## Notifications
 
@@ -116,9 +109,10 @@ toggleTrueTone()
 
 Get the current Focus Mode.
 
-```
+```cherri
 getFocusMode()
 ```
+{: .no-preview }
 
 ---
 
@@ -126,7 +120,7 @@ getFocusMode()
 
 Set a default focus mode on or off. If setting to on, optionally set until with optional arguments for time or event.
 
-```
+```cherri
 enum focusModes {
     'Do Not Disturb',
     'Personal',
@@ -144,14 +138,16 @@ enum focusUntil {
 
 setFocusMode(focusModes ?focusMode = "Do Not Disturb", focusUntil ?until = "Turned Off", text ?time, variable ?event)
 ```
+{: .no-preview }
 
 ---
 
 ### Toggle Do Not Disturb
 
-```
+```cherri
 toggleDND()
 ```
+{: .no-preview }
 
 ---
 
@@ -159,7 +155,7 @@ toggleDND()
 
 Toggle a focus mode.
 
-```
+```cherri
 enum focusModes {
     'Do Not Disturb',
     'Personal',
@@ -170,22 +166,25 @@ enum focusModes {
 
 toggleFocusMode(focusModes ?focusMode = "Do Not Disturb")
 ```
+{: .no-preview }
 
 ---
 
 ### Turn Off Do Not Disturb
 
-```
+```cherri
 DNDOff()
 ```
+{: .no-preview }
 
 ---
 
 ### Turn On Do Not Disturb
 
-```
+```cherri
 DNDOn()
 ```
+{: .no-preview }
 
 ## Wallpaper
 
@@ -193,13 +192,14 @@ DNDOn()
 
 Get current device wallpaper.
 
-```
+```cherri
 getWallpaper()
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**
 
-**Requires version 16.2 or later.**
+Requires version 16.2 or later.
 
 ---
 
@@ -207,13 +207,14 @@ getWallpaper()
 
 Get device wallpapers.
 
-```
+```cherri
 getAllWallpapers(): array
 ```
+{: .no-preview }
 
 **Only supported on iOS/iPadOS.**
 
-**Requires version 16.2 or later.**
+Requires version 16.2 or later.
 
 ---
 
@@ -221,80 +222,23 @@ getAllWallpapers(): array
 
 Sets the device wallpaper to `input`.
 
-```
+```cherri
 setWallpaper(variable input)
 ```
+{: .no-preview }
 
-## Wireless
-
-### Set Bluetooth
-
-```
-setBluetooth(bool status)
-```
-
----
-
-### Set Cellular Data
-
-```
-setCellularData(bool status)
-```
-
----
-
-### Set Wifi
-
-```
-setWifi(bool status)
-```
-
----
-
-### Toggle Bluetooth
-
-```
-toggleBluetooth()
-```
-
-### Toggle Cellular Data
-
-```
-toggleCellularData()
-```
-
----
-
-### Toggle Wifi
-
-```
-toggleWifi()
-```
 ## Multitasking
-
-### Set Multitasking Mode
-
-```
-setMultitaskingMode(bool ?automaticallyShowAndHideDock = true)
-```### Get Multitasking Mode
-
-Get the current multitasking mode.
-
-```
-getMultitaskingMode(): text
-```
-
----
 
 ### Set Stage Manager Multitasking Mode
 
 Set the multitasking mode to Stage Manager. Applies to iPadOS and macOS only.
 
-```
+```cherri
 setStageManagerMultitasking(bool ?automaticallyShowAndHideDock, bool ?showRecentApps)
 ```
+{: .no-preview }
 
-**Requires version 26 or later.**
+Requires version 26 or later.
 
 ---
 
@@ -302,11 +246,12 @@ setStageManagerMultitasking(bool ?automaticallyShowAndHideDock, bool ?showRecent
 
 Set the multitasking mode to windowed. Applies to iPadOS and macOS only.
 
-```
+```cherri
 setWindowedMultitasking(bool ?automaticallyShowAndHideDock)
 ```
+{: .no-preview }
 
-**Requires version 26 or later.**
+Requires version 26 or later.
 
 ---
 
@@ -314,8 +259,9 @@ setWindowedMultitasking(bool ?automaticallyShowAndHideDock)
 
 Get the current multitasking mode.
 
-```
+```cherri
 getMultitaskingMode(): text
 ```
+{: .no-preview }
 
-**Requires version 26 or later.**
+Requires version 26 or later.

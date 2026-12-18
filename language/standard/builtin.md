@@ -23,9 +23,10 @@ For example, the [makeVCard()](/language/vcards) action is, in actuality, just a
 
 Checks if `text` occurs in `subject`.
 
-```
+```cherri
 containsText(text subject, text text, bool ?caseSensitive = true)
 ```
+{: .no-preview }
 
 This uses a [Match Text](/language/standard/documents#match-text) action to check if `text` is within `subject`.
 
@@ -33,9 +34,10 @@ This uses a [Match Text](/language/standard/documents#match-text) action to chec
 
 ## Base64 Encode File
 
-```
+```cherri
 embedFile(text filePath)
 ```
+{: .no-preview }
 
 This built-in action loads the file at `filePath` and encodes it to base 64 at compile time. This will result in a **Text** action containing the base64-encoded contents of the file, which Shortcuts can decode to display an image, play audio, etc.
 
@@ -43,11 +45,12 @@ For example, you could enter a file path for an audio file and use **Play Audio*
 
 Keep in mind you will likely need to decode the contents to use them.
 
-```
+```cherri
 const audioFile = embedFile("music/playme.mp3")
 const audio = base64Decode(audioFile)
 playSound(audio)
 ```
+{: .no-preview }
 
 ---
 
