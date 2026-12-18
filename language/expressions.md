@@ -87,6 +87,96 @@ const average = round((randomNumber(1, 10) + randomNumber(1, 10)) / 2)
 @device = {"name": getDeviceDetail("Device Name"), "battery": getBatteryLevel()}
 ```
 
+## Conditional values
+
+New in Cherri 3
+{: .label .label-cherri-3 }
+
+Use a condition as a value to set a constant or variable without writing an `if` statement. Cherri compiles it to an **If**
+action and uses its output.
+
+### Comparisons
+
+A comparison on its own is the Number `1` when it is true and `0` when it is false. Prefix a variable, constant or action
+call with `!` to get `1` when it has no value.
+
+```cherri
+@score = 80
+@name = ""
+
+const passed = @score >= 60
+const unnamed = !@name
+
+if passed == true {
+    show("Passed")
+}
+```
+
+{: .warning }
+`0` is still a value, so `if passed` is always true. Compare it instead, like `if passed == true`.
+
+### Ternary
+
+`condition ? value : value` is the first value when the condition is true, otherwise the second. The condition uses the
+same [operators as an `if` statement](/language/control-flow#conditional-operators), and a value on its own checks that
+it has any value.
+
+```cherri
+@score = 80
+@name = ""
+
+const grade = @score >= 60 ? "Pass" : "Fail"
+const range = @score <> 50 90 ? "Middle" : "Outside"
+const greeting = @name ? "Hello, {@name}!" : "Hello!"
+
+alert(@score > 90 && @name ? "Great job!" : "Keep going", grade)
+```
+
+Each branch is a single value, such as text, a number, a boolean, a dictionary, a variable, a constant, an action call or
+an expression. A branch cannot be an array, `nil`, or another conditional value. Use
+[control flow output](/language/control-flow#control-flow-output) for those.
+
+When both branches have the same type, the result has that type. Otherwise,
+[coerce it](/language/types#type-coercion) where a type is needed, like `result.text`.
+
+### Nil coalescing
+
+`value ?? fallback` is `value` when it has any value, otherwise `fallback`.
+
+```cherri
+#include 'actions/device'
+
+@name = ""
+
+const displayName = @name ?? "Guest"
+const device = getDeviceDetail("Device Name") ?? "Unknown device"
+
+show("{displayName} on {device}")
+```
+
+The left side cannot be a literal value, a comparison, a `!` negation or `Ask`. The fallback follows the same rules as a
+ternary branch, so `??` cannot be chained.
+
+### Where they work
+
+Use conditional values wherever a value is expected, including action arguments, array and dictionary items, compound
+assignment and repeat counts.
+
+```cherri
+@name = ""
+@count = 0
+
+@count += @name ? 2 : 1
+@names = [@name ?? "Guest"]
+
+repeat i for @count > 1 ? 3 : 1 {
+    show("{i}")
+}
+```
+
+A conditional value has to be written on one line. It cannot be used inside the `{}` of a string, in parentheses within an
+expression, or in an `else if` condition. Assign it to a constant first.
+
 ## Variables in arrays and dictionaries
 
 Use variables and constants as items in arrays and as values in dictionaries.

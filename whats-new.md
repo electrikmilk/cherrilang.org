@@ -100,6 +100,25 @@ rawAction("is.workflow.actions.notification", {
 
 ---
 
+## Ternaries and nil coalescing
+
+Use a condition as a value, choose between two values with a ternary, or fall back to another value with `??`.
+
+```cherri
+@score = 80
+@name = ""
+
+const passed = @score >= 60
+const grade = @score >= 60 ? "Pass" : "Fail"
+const displayName = @name ?? "Guest"
+
+show("{displayName}: {grade}")
+```
+
+[Learn more](/language/expressions#conditional-values){: .btn }
+
+---
+
 ## Native else if
 
 `else if` now compiles to the Shortcuts Otherwise If action. You can chain as many `else if` branches as you need.

@@ -70,6 +70,9 @@ if @intVar > 6 {
 - `<=` Less or Equal
 - `isToday` For date comparisons, check if a date is today.
 
+These operators also work outside of `if` statements, to create [conditional values](/language/expressions#conditional-values)
+like ternaries.
+
 ### Has Value/Does Not
 
 For these conditional operators, you can compare the reference, or if checking for no value, prepend with a `!`.

@@ -155,3 +155,6 @@ When used on an array variable, `+=` appends an item rather than performing nume
 
 Conditional operators (`==`, `!=`, `contains`, `>`, etc.) and logical operators (`&&`, `||`) are used in `if` statements
 and are covered in [Control Flow](/language/control-flow).
+
+They can also create a value, including with the ternary (`? :`) and nil coalescing (`??`) operators. See
+[Conditional values](/language/expressions#conditional-values).
