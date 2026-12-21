@@ -27,13 +27,15 @@ This makes the project relatively independent of Apple platforms, as while it st
 
 ## Signing Shortcuts on non-macOS Platforms
 
-Apple required signing in 2015; Shortcuts compiled since have required a macOS-specific binary that uses a proprietary archive format in order to run. Cherri is macOS-based, so as long as you are signed into iCloud, the `shortcuts` binary is currently bundled with macOS. Jellycuts, our playground site, and Linux binaries bypass this only through the HubSign signing service.
+Apple required signing in 2015; Shortcuts compiled since have required a macOS-specific binary that uses a proprietary archive format in order to run. Cherri is macOS-based, so as long as you are signed into iCloud, the `shortcuts` binary is currently bundled with macOS. Linux and Windows binaries bypass this only through a signing service, and Jellycuts and our playground site through HubSign.
 
-You can use the optional `--hubsign` argument on Windows and Unix-like systems to specify to use the remote service HubSign provided by [RoutineHub](https://routinehub.co) to sign the compiled Shortcut so you can then move it onto an Apple device through the iCloud web app or a file server. By default, on non-macOS platforms, this service is used.
+On Windows and Unix-like systems, choose a signing service with the `--signing-server=` argument, then move the signed Shortcut onto an Apple device through the iCloud web app or a file server. Your Shortcut is uploaded to the service you choose:
 
-HubSign requires a RoutineHub API key, which you provide using the `--routinehub-api-key=` argument. Without one, the compiler exits with an error instead of signing.
+- `--signing-server=shortcuty` uses [Shortcuty](https://github.com/Shortcuty/Signing-Server-API-Documentation), which needs no API key and only signs for `anyone`.
+- `--signing-server=hubsign` uses HubSign, provided by [RoutineHub](https://routinehub.co). It requires a RoutineHub API key, which you provide using the `--routinehub-api-key=` argument.
+- `--signing-server=URL` uses an alternative or local server running [shortcut-signing-server](https://github.com/scaxyz/shortcut-signing-server). See [signing](compiler/signing#other-servers) for servers that take a form upload.
 
-You can use an alternative or local server running [shortcut-signing-server](https://github.com/scaxyz/shortcut-signing-server) using the `--signing-server=` argument.
+Without one, the compiler lists these options and exits instead of signing.
 
 ## How Do I Get Reproducible Compiled Output?
 
@@ -47,7 +49,7 @@ cherri --derive-uuids main.cherri
 
 ## Can I Build & Run On...?
 
-Of course, you can still build and run the compiler on any platform that the Go programming language will compile on. Outside macOS, Cherri signs the compiled Shortcut using a [signing service](#signing-shortcuts-on-non-macos-platforms). The default service, HubSign, requires a RoutineHub API key, which you provide using the `--routinehub-api-key=` argument. Use `--skip-sign` to compile without signing.
+Of course, you can still build and run the compiler on any platform that the Go programming language will compile on. Outside macOS, choose a [signing service](#signing-shortcuts-on-non-macos-platforms) to sign the compiled Shortcut, or use `--skip-sign` to compile without signing.
 
 Cherri is developed and tested primarily on macOS, so I can't make any strong guarantees about other platforms.
 

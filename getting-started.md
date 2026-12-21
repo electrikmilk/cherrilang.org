@@ -88,9 +88,9 @@ cherri hello.cherri
 No output means success (Unix convention). The compiled `hello.shortcut` file is ready to transfer.
 
 {: .note }
-On macOS, Shortcuts are signed automatically. On Linux or Windows, Shortcuts are signed with RoutineHub's
-[HubSign](https://routinehub.co/membership) service, which requires a RoutineHub API key: add
-`--routinehub-api-key=KEY`. To use a custom server instead, add `--signing-server=URL`.
+On macOS, Shortcuts are signed automatically. On Linux or Windows, choose a
+[signing service](compiler/signing#signing-services), which your Shortcut is uploaded to: add
+`--signing-server=shortcuty`, or `--signing-server=hubsign` with a RoutineHub API key (`--routinehub-api-key=KEY`).
 
 ### Step 3: Transfer to your device
 
@@ -211,8 +211,8 @@ The `cherri` binary is not in your PATH. Make sure you've followed the installat
 
 ### "Shortcut won't import on my device"
 
-The Shortcut may not be signed. On non-macOS platforms, add `--routinehub-api-key=KEY` when compiling to sign with
-HubSign.
+The Shortcut may not be signed. On non-macOS platforms, add `--signing-server=shortcuty` when compiling, or use
+another [signing service](compiler/signing#signing-services).
 
 ### "Undefined action error"
 

@@ -280,10 +280,10 @@ Add explicit type annotations:
 
 ### Shortcut won't import on device
 
-Ensure the Shortcut is signed. On non-macOS platforms, add `--hubsign`:
+Ensure the Shortcut is signed. On non-macOS platforms, choose a [signing service](compiler/signing#signing-services):
 
 ```bash
-cherri my-shortcut.cherri --hubsign
+cherri my-shortcut.cherri --signing-server=shortcuty
 ```
 
 ---
