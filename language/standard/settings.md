@@ -118,7 +118,7 @@ getFocusMode()
 
 ### Set Focus Mode
 
-Set a default focus mode on or off. If setting to on, optionally set until with optional arguments for time or event.
+Turn a focus mode on. Optionally set until with optional arguments for time or event.
 
 ```cherri
 enum focusModes {
@@ -183,6 +183,28 @@ DNDOff()
 
 ```cherri
 DNDOn()
+```
+{: .no-preview }
+
+---
+
+### Turn Focus Off
+
+Future release
+{: .label .label-purple }
+
+Turn a focus mode off.
+
+```cherri
+enum focusModes {
+    'Do Not Disturb',
+    'Personal',
+    'Work',
+    'Sleep',
+    'Driving',
+}
+
+turnFocusOff(focusModes ?focusMode = "Do Not Disturb")
 ```
 {: .no-preview }
 
