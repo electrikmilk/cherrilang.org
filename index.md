@@ -14,6 +14,23 @@ nav_order: 1
 </div>
 </div>
 
+<div class="box cherri-3 get-started mb-6" markdown="1">
+
+## <svg class="heading-icon" aria-hidden="true" focusable="false"><use xlink:href="#svg-wand-sparkles"></use></svg> AI skill {#ai-skill}
+
+The Cherri skill helps your coding agent write Cherri code, with a quick syntax reference, a list of known gotchas, and
+lookups in your local clone of these docs. It works with any agent that supports the `SKILL.md` format. For example, to
+install it for Claude Code:
+
+```bash
+git clone https://github.com/electrikmilk/cherri-skill ~/.claude/skills/cherri
+```
+
+[View on GitHub](https://github.com/electrikmilk/cherri-skill){: .btn .btn-primary .label-cherri-3 }
+[View on RoutineHub](https://routinehub.co/skill/cherrilang/){: .btn }
+
+</div>
+
 ## Hello World Example
 
 ```cherri
@@ -372,19 +389,6 @@ makeVCard("Title", "Subtitle")
 <a href="https://glyphs.cherrilang.org" target="_blank" class="btn btn-primary">Generate an icon</a>
 </div>
 </div>
-
-## AI skill
-
-The Cherri skill helps your coding agent write Cherri code, with a quick syntax reference, a list of known gotchas, and
-lookups in your local clone of these docs. It works with any agent that supports the `SKILL.md` format. For example, to
-install it for Claude Code:
-
-```bash
-git clone https://github.com/electrikmilk/cherri-skill ~/.claude/skills/cherri
-```
-
-[View on GitHub](https://github.com/electrikmilk/cherri-skill){: .btn }
-[View on RoutineHub](https://routinehub.co/skill/cherrilang/){: .btn }
 
 <div class="box get-started">
 <h2 id="get-started">Ready to get started?</h2>
