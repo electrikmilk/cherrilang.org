@@ -373,6 +373,19 @@ makeVCard("Title", "Subtitle")
 </div>
 </div>
 
+## AI skill
+
+The Cherri skill helps your coding agent write Cherri code, with a quick syntax reference, a list of known gotchas, and
+lookups in your local clone of these docs. It works with any agent that supports the `SKILL.md` format. For example, to
+install it for Claude Code:
+
+```bash
+git clone https://github.com/electrikmilk/cherri-skill ~/.claude/skills/cherri
+```
+
+[View on GitHub](https://github.com/electrikmilk/cherri-skill){: .btn }
+[View on RoutineHub](https://routinehub.co/skill/cherrilang/){: .btn }
+
 <div class="box get-started">
 <h2 id="get-started">Ready to get started?</h2>
 <p class="text-grey-dk-000">Try Cherri in your browser, install it to build Shortcuts on your computer, or import a Shortcut you already have.</p>
