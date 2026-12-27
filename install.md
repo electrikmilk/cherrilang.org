@@ -76,7 +76,7 @@ Native AEA signing is only available on macOS, aside from third-party implementa
 service.
 
 The compiler should work on Windows, Linux, and most Unix-like systems that Go runs on. Commit checks build and test it
-on macOS, Ubuntu Linux, and Windows. Outside macOS, you can only sign Shortcuts using HubSign or a custom signing server.
+on macOS, Ubuntu Linux, and Windows. Outside macOS, you can only sign Shortcuts using a signing service.
 
 I haven't tried other systems, such as NetBSD, so I can't guarantee the binary will work on them. If Cherri works on
 your non-macOS, non-Linux system, feel free to reach out, and I will add it to the list of binaries for release.
@@ -86,9 +86,11 @@ web browser and signs Shortcuts when they are shared.
 
 <a href="https://playground.cherrilang.org/" class="btn btn-primary" target="_blank">Use the Cherri Playground</a>
 
-You can also build from source using the instructions below and use the `--hubsign` option to sign the compiled Shortcut
-using RoutineHub's HubSign service. HubSign requires a RoutineHub API key, which you provide using the
-`--routinehub-api-key=` option.
+Future release
+{: .label .label-purple }
+
+You can also build from source using the instructions below and use the `--signing-server=` option to sign the compiled
+Shortcut using a [signing service](compiler/signing#signing-services), such as `--signing-server=shortcuty`.
 
 ## Build from Source
 
