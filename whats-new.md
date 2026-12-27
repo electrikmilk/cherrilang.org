@@ -24,6 +24,8 @@ Three big upgrades to the language and its tools.
 </div>
 </div>
 
+<iframe class="mb-6" style="width: 100%; height: auto; aspect-ratio: 16 / 9;" src="https://www.youtube.com/embed/8lkO_HoijRU?si=mNk6gYB0KOwAQP_L" title="Cherri 3 presentation" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 ## Inline support
 
 Expressions now work wherever you need a value, including action arguments, conditions, repeat counts, arrays and dictionaries. Actions can be called inline, and variables can be used inside arrays, dictionaries and raw actions.
