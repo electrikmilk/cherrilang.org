@@ -17,11 +17,17 @@ We also pass it the output path (`-o`) for the Shortcut, which is defaulted to w
 
 And finally, we pass it the signing mode (`-m`,) which is set to `contacts` by default (`people-who-know-me`) but can be set to `anyone` by the user using the `-s=` or `--share=` argument. The signing mode does not apply to signing services.
 
+Future release
+{: .label .label-purple }
+
 If we are not running on Darwin (macOS kernel), or the `shortcuts` binary fails to sign the Shortcut, the compiler
 lists the signing options and exits. It does not send your Shortcut to a signing service unless you ask it to. Outside
 macOS, this happens before compiling.
 
 ## Signing services
+
+Future release
+{: .label .label-purple }
 
 The `--signing-server=` argument uses a remote signing service, even on macOS.
 
