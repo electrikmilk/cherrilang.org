@@ -181,8 +181,17 @@ DNDOff()
 
 ### Turn On Do Not Disturb
 
+Optionally set until with optional arguments for time or event.
+
 ```cherri
-DNDOn()
+enum focusUntil {
+    'Turned Off',
+    'Time',
+    'I Leave',
+    'Event Ends',
+}
+
+DNDOn(focusUntil ?until = "Turned Off", text ?time, variable ?event)
 ```
 {: .no-preview }
 

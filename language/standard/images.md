@@ -70,11 +70,12 @@ makeVideoFromGIF(variable gif, number ?loops = 1)
 
 ```cherri
 enum imageCombineMode {
+    'Horizontally',
     'Vertically',
     'In a Grid',
 }
 
-combineImages(variable images, imageCombineMode ?mode = "Vertically", number ?spacing = 1)
+combineImages(variable images, imageCombineMode ?mode = "Horizontally", text ?spacing = "0")
 ```
 {: .no-preview }
 
