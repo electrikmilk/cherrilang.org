@@ -27,9 +27,6 @@ This makes the project relatively independent of Apple platforms, as while it st
 
 ## Signing Shortcuts on non-macOS Platforms
 
-Future release
-{: .label .label-purple }
-
 Apple required signing in 2015; Shortcuts compiled since have required a macOS-specific binary that uses a proprietary archive format in order to run. Cherri is macOS-based, so as long as you are signed into iCloud, the `shortcuts` binary is currently bundled with macOS. Linux and Windows binaries bypass this only through a signing service, and Jellycuts and our playground site through HubSign.
 
 On Windows and Unix-like systems, choose a signing service with the `--signing-server=` argument, then move the signed Shortcut onto an Apple device through the iCloud web app or a file server. Your Shortcut is uploaded to the service you choose:
