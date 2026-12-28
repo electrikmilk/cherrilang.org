@@ -26,7 +26,7 @@ macOS, this happens before compiling.
 The `--signing-server=` argument uses a remote signing service, even on macOS.
 
 {: .warning }
-Your Shortcut is uploaded to the signing service. Publicly hosted services are operated by third parties, so how much you trust them with your Shortcut is up to you.
+Your Shortcut is uploaded to a publicly hosted signing service, operated by a third party.
 
 | Value | Service |
 |---|---|
