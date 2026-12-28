@@ -190,9 +190,6 @@ DNDOn()
 
 ### Turn Focus Off
 
-Future release
-{: .label .label-purple }
-
 Turn a focus mode off.
 
 ```cherri

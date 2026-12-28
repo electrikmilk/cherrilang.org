@@ -86,9 +86,6 @@ web browser and signs Shortcuts when they are shared.
 
 <a href="https://playground.cherrilang.org/" class="btn btn-primary" target="_blank">Use the Cherri Playground</a>
 
-Future release
-{: .label .label-purple }
-
 You can also build from source using the instructions below and use the `--signing-server=` option to sign the compiled
 Shortcut using a [signing service](compiler/signing#signing-services), such as `--signing-server=shortcuty`.
 

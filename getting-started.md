@@ -87,9 +87,6 @@ cherri hello.cherri
 
 No output means success (Unix convention). The compiled `hello.shortcut` file is ready to transfer.
 
-Future release
-{: .label .label-purple }
-
 {: .note }
 On macOS, Shortcuts are signed automatically. On Linux or Windows, choose a
 [signing service](compiler/signing#signing-services), which your Shortcut is uploaded to: add
@@ -213,9 +210,6 @@ nothing()  // discard unused output
 The `cherri` binary is not in your PATH. Make sure you've followed the installation steps correctly, or use the full path to the binary.
 
 ### "Shortcut won't import on my device"
-
-Future release
-{: .label .label-purple }
 
 The Shortcut may not be signed. On non-macOS platforms, add `--signing-server=shortcuty` when compiling, or use
 another [signing service](compiler/signing#signing-services).

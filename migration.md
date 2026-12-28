@@ -280,9 +280,6 @@ Add explicit type annotations:
 
 ### Shortcut won't import on device
 
-Future release
-{: .label .label-purple }
-
 Ensure the Shortcut is signed. On non-macOS platforms, choose a [signing service](compiler/signing#signing-services):
 
 ```bash
