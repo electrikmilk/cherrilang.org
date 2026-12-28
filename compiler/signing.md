@@ -32,7 +32,7 @@ When not using a custom service, your Shortcut is uploaded to a publicly hosted 
 |---|---|
 | `shortcuty` | [Shortcuty](https://github.com/Shortcuty/Signing-Server-API-Documentation). No API key needed, and it only signs for `anyone`, so `--share=contacts` is an error. |
 | `hubsign` | RoutineHub's [HubSign](https://routinehub.co/membership), which requires a RoutineHub API key provided using the `--routinehub-api-key=` argument. |
-| A URL | A server running [shortcut-signing-server](https://github.com/scaxyz/shortcut-signing-server), even a local one in theory (not tested). |
+| Custom URL | A server running [shortcut-signing-server](https://github.com/scaxyz/shortcut-signing-server), even a local one in theory (not tested), or a custom server that takes a [form upload](#other-servers). |
 
 ```bash
 cherri file.cherri --signing-server=shortcuty
