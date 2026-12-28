@@ -225,7 +225,7 @@ Signing is done by Apple's tool and is not included.</p>
 
 ## Introducing Cherri 3
 
-Watch the presentation, about 40 minutes.
+A presentation about the Cherri 3 project update, about 40 minutes long.
 
 <iframe class="mb-6" style="width: 100%; height: auto; aspect-ratio: 16 / 9;" src="https://www.youtube.com/embed/8lkO_HoijRU?si=mNk6gYB0KOwAQP_L" title="Cherri 3 presentation" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
