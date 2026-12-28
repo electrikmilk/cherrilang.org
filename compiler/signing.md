@@ -40,13 +40,11 @@ cherri file.cherri --signing-server=hubsign --routinehub-api-key=KEY
 cherri file.cherri --signing-server=https://example.com/sign
 ```
 
-### Other servers
+### Custom servers
 
-You can run your own server locally on a non-macOS platform, likely using Docker-OSX; however, this has not been officially tested. 
+You can run your own local signing server or a public server with no built-in support.
 
-A request is retried, up to 3 attempts, if the service is rate limited, returns a server error, or answers with a web
-page that has a `200` or `403` status, such as a Cloudflare challenge. Any other web page, such as a `404` from a wrong
-URL, fails right away.
+To have similar speed to local macOS signing, you could run one locally on a non-macOS platform, likely using Docker-OSX; however, this has not been officially tested.
 
 By default, a server URL is sent the JSON that shortcut-signing-server takes. Add `--signing-api=form` to upload the
 Shortcut as form data instead, in a field named `file`.
@@ -54,3 +52,9 @@ Shortcut as form data instead, in a field named `file`.
 ```bash
 cherri file.cherri --signing-server=https://example.com/sign --signing-api=form
 ```
+
+### Retries
+
+A request is retried, up to 3 attempts, if the service is rate-limited, returns a server error, or answers with a web
+page that has a `200` or `403` status, such as a Cloudflare challenge. Any other web page, such as a `404` from a wrong
+URL, fails right away.
