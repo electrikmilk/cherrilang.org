@@ -24,8 +24,6 @@ Three big upgrades to the language and its tools.
 </div>
 </div>
 
-<iframe class="mb-6" style="width: 100%; height: auto; aspect-ratio: 16 / 9;" src="https://www.youtube.com/embed/8lkO_HoijRU?si=mNk6gYB0KOwAQP_L" title="Cherri 3 presentation" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-
 ## Inline support
 
 Expressions now work wherever you need a value, including action arguments, conditions, repeat counts, arrays and dictionaries. Actions can be called inline, and variables can be used inside arrays, dictionaries and raw actions.
@@ -224,6 +222,12 @@ Signing is done by Apple's tool and is not included.</p>
 - **Better includes** - Include paths resolve relative to the file that includes them.
 - **Faster includes** - Including files no longer rescans everything already included, so compile time grows in step with the number of includes. A project that includes 1,600 files compiles in under half a second, down from 23 seconds in Cherri 2.4, and a file that includes every standard library category compiles about {{ categories_percent_faster }}% faster.
 - **Package fixes and improvements** - Installing a package also installs its dependencies, and a package's files and includes stay inside its own folder.
+
+## Introducing Cherri 3
+
+A presentation about the Cherri 3 project update, about 40 minutes long.
+
+<iframe class="mb-6" style="width: 100%; height: auto; aspect-ratio: 16 / 9;" src="https://www.youtube.com/embed/8lkO_HoijRU?si=mNk6gYB0KOwAQP_L" title="Cherri 3 presentation" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 [View full release notes](https://github.com/electrikmilk/cherri/releases){: .btn .btn-primary .hero-button }
 {: .text-center .fs-5 }
