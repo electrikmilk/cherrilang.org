@@ -44,7 +44,6 @@ The default value can also be a dictionary. A question with a dictionary default
 
 const config = dictionary(settings)
 ```
-{: .no-preview }
 
 ## Storing Question Values
 
@@ -57,4 +56,3 @@ alert("Welcome")
 
 const test = text(store)
 ```
-{: .no-preview }
