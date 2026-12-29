@@ -157,6 +157,13 @@ However, you can also inline a global variable in text, just like other variable
 @shortcutInput = "{ShortcutInput}"
 ```
 
+The properties you read from `Device`, `CurrentApp` and `CurrentDate` are checked when compiling. An unknown property is an error that lists the available properties.
+
+```cherri
+@deviceOS = Device['OS']
+@invalid = Device['Nope'] // Error: Invalid device property 'Nope'
+```
+
 ## Ask Each Time
 
 The `Ask` global may be used for an action argument to prompt the user for input, or it can be used in an inline text variable to prompt for input or to complete text.
